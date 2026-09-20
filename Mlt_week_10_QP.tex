@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+
+\usepackage{hyperref}
+\hypersetup{
+    pdfauthor={SHIVA YADAV},
+    pdftitle={IITM BS MLT - Week 10 Practice Questions},
+    pdfsubject={Machine Learning Techniques (Roll No: 25f1000035)},
+    pdfkeywords={IIT Madras, Machine Learning Techniques, MLT, Week 10, 25f1000035, Shiva Yadav},
+    pdfcreator={SHIVA YADAV (25f1000035)}
+}
+
+% Set text color to black
+\color{black}
+
+% Page style configuration
+\pagestyle{fancy}
+\fancyhf{} % Clear header and footer
+\fancyfoot[R]{\textcolor{gray!60}{\small 25f1000035}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Ensure footer appears on first page too
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[R]{\textcolor{gray!60}{\small 25f1000035}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\begin{document}
+
+\begin{center}
+    {\huge \textsf{\textbf{Week\_10\_mlt\_questions}}}
+\end{center}
+\vspace{1em}
+
+\noindent{\Large \textsf{\textbf{2024 Apr 28 ET}}}
+\vspace{0.8em}
+
+\noindent 1. \textbf{(MSQ)} Given a two-dimensional data set where points from class 1 are:
+\[
+\{(-2, 3),\, (-1, 1),\, (-1, 2),\, (-1, 4)\}
+\]
+And points from class 0 are:
+\[
+\{(1, 3),\, (1, 4),\, (2, 4),\, (2, 2)\}
+\]
+Which of the following statements are true?
+\begin{enumerate}[label=(\alph*)]
+    \item The given data points from classes 1 and 0 can be linearly separated using a Hard-margin SVM.
+    \item A perceptron model and a hard margin SVM can give different decision boundary for this dataset.
+    \item A Soft-margin SVM would be a more robust choice than a Hard-margin SVM for this dataset as the dataset is not linearly separable.
+    \item The width of the separation between the two supporting hyperplanes is 4. (Hint: Calculate width using formulae $\dfrac{2}{\|\mathbf{w}\|}$)
+\end{enumerate}
+
+\hfill [Ans: a, b]
+
+\vspace{2em}
+\noindent{\Large \textsf{\textbf{2024 Sep 01 ET}}}
+\vspace{0.8em}
+
+\noindent 2. A hard-margin SVM is trained on a linearly separable dataset with a positive margin. The features are in $\mathbb{R}^2$. The optimal weight vector is $\begin{bmatrix} 3 \\ 4 \end{bmatrix}$. Find the distance between the two supporting hyperplanes.
+
+\hfill [Ans: 0.4]
+
+\vspace{1.5em}
+
+\noindent 3. \textbf{Comprehension:} \\
+Consider a linearly separable dataset with a positive margin. The symbol $\alpha_i^*$ in the context of SVMs has its usual meaning. Are the following statements true or false?
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item The weight vector output by the perceptron algorithm on this dataset can be expressed as a linear combination of the data-points where the coefficients of the linear combination are integers.
+
+    \hfill [Ans: TRUE]
+
+    \item In the case of a hard-margin SVM, if $\alpha_i^* \geq 0$, the point $\mathbf{x}_i$ is a support vector.
+
+    \hfill [Ans: TRUE]
+
+    \item If a soft-margin SVM is trained on this dataset, the optimal weight vector it returns will be the same as the one returned by a hard-margin SVM, irrespective of the value of the hyperparameter $C$.
+
+    \hfill [Ans: FALSE]
+\end{enumerate}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Dec 22 ET}}}
+\vspace{0.8em}
+
+\noindent 4. Consider the following optimization problem involving the variable $\mathbf{x} \in \mathbb{R}^2$:
+\[
+\min_{\mathbf{x}} x_1^2 + 2x_2 \quad \text{subject to} \quad x_1 - x_2 \geq 3.
+\]
+What is the output of the following expression for $\mathbf{x}' = \begin{bmatrix} 1 \\ 4 \end{bmatrix}$? Here, $L(\mathbf{x}', \lambda)$ is the Lagrangian function for this optimization problem evaluated at $\mathbf{x}'$.
+\[
+\max_{\lambda \geq 0} L(\mathbf{x}', \lambda)
+\]
+\begin{enumerate}[label=(\alph*)]
+    \item $(x'_1)^2 + 2(x'_2)$
+    \item $\infty$
+    \item $-\infty$
+    \item $0$
+    \item None of these
+\end{enumerate}
+
+\hfill [Ans: b]
+
+\vspace{1.5em}
+
+\noindent 5. If we remove all the non-support vectors from the dataset, what will be the impact on the model using SVM algorithm?
+\begin{enumerate}[label=(\alph*)]
+    \item Model will overfit.
+    \item The model will not be changed.
+    \item Model will underfit.
+    \item Accuracy of the model will increase.
+\end{enumerate}
+
+\hfill [Ans: b]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Aug 31 ET}}}
+\vspace{0.8em}
+
+\noindent 6. Consider a dataset $D = \{(x_i, y_i) : (-1, -1), (-2, -1), (2, +1), (1, +1)\}$, where $x_i \in \mathbb{R}$ denotes the features and $y_i \in \{+1, -1\}$ denotes the class label. Suppose we fit a hard-margin linear SVM for this dataset, then which of the following points are likely to be support vectors?
+\begin{enumerate}[label=(\alph*)]
+    \item $(-1, -1)$ and $(2, +1)$
+    \item $(-1, -1)$ and $(1, +1)$
+    \item $(-2, -1)$ and $(2, +1)$
+    \item $(-2, -1)$ and $(1, +1)$
+\end{enumerate}
+
+\hfill [Ans: b]
+
+\vspace{1.5em}
+
+\noindent 7. \textbf{(MSQ)} Given a two-dimensional dataset where points from class 1 are: $\{(-2, 3), (-1, 1)\}$ and points from class 0 are: $\{(1, 3), (1, 4)\}$. Which of the following statements are true?
+\begin{enumerate}[label=(\alph*)]
+    \item The given data points from classes 1 and 0 can be linearly separated using a hard-margin SVM.
+    \item A perceptron model and a hard-margin SVM can give different decision boundary for this dataset.
+    \item A soft-margin SVM would be a more robust choice than a hard-margin SVM for this dataset as the dataset is not linearly separable.
+    \item The width of the separation between the two supporting hyperplanes is 4.
+\end{enumerate}
+
+\hfill [Ans: a, b]
+
+\vspace{2em}
+\noindent{\Large \textsf{\textbf{2025 Dec 18 ET}}}
+\vspace{0.8em}
+
+\noindent 8. Consider an SVM classifier with separating hyperplane defined by $w^T x = 0$, where the weight vector is $w^T = \begin{bmatrix} 2 & -3 & 1 \end{bmatrix}$. Compute the perpendicular distance from the point $x^T = \begin{bmatrix} 1 & 2 & -1 \end{bmatrix}$ to the hyperplane. Enter your answer correct to three decimal places.
+
+\hfill [Ans: 1.333 to 1.339]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 May 06 ET}}}
+\vspace{0.8em}
+
+\noindent 9. Consider a hard-margin SVM trained on a linearly separable dataset. The optimal Lagrange multipliers are $\alpha = \begin{bmatrix} 2 & 0 & 3 & 0 \end{bmatrix}^T$. The training dataset $(\{(\mathbf{x}_i, y_i)\}_{i=1}^{4} \subset \mathbb{R}^2)$ is given by
+\[
+D = \{((1,2),+1),\, ((2,2),+1),\, ((2,-1),-1),\, ((1,-2),-1)\}.
+\]
+Given the test point $\mathbf{x}_{\text{test}} = (1,1)$, determine the predicted label $\hat{y} \in \{+1,-1\}$. Enter the answer as either 1 or $-1$.
+
+\textbf{Hint:} The prediction for a test point $\mathbf{x}_{\text{test}}$ is given by $\hat{y} = \text{sign}\!\left((\mathbf{w}^*)^T \mathbf{x}_{\text{test}}\right)$.
+
+\hfill [Ans: 1]
+
+\vspace{1.5em}
+
+\noindent 10. Consider the two decision trees shown in the figure.
+
+\begin{center}
+    \includegraphics[width=0.62\textwidth]{w10_q10_trees.png}
+\end{center}
+
+\vspace{1em}
+Which of the following statements is correct?
+\begin{enumerate}[label=(\alph*)]
+    \item Tree 1 has higher information gain than Tree 2
+    \item Tree 2 has higher information gain than Tree 1
+    \item Both trees have equal information gain
+    \item Cannot be determined without further splits
+\end{enumerate}
+
+\hfill [Ans: a]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 Sep 13 ET}}}
+\vspace{0.8em}
+
+\noindent 11. Consider a scenario where we use leave-one-out cross-validation (LOOCV) with a Support Vector Machine (SVM) for binary classification. Given a dataset $\mathcal{D} = \{(x_1,y_1),\ldots,(x_N,y_N)\}$, the cross-validation error for a sample $(x_n, y_n)$ is $e_n = 1$ if $\hat{y}_n \neq y_n$ and $0$ otherwise, where $\hat{y}_n$ is the prediction for $x_n$ produced by the SVM trained on $\mathcal{D} \setminus \{(x_n, y_n)\}$. The overall cross-validation error is
+\[
+E_{\text{CV}} = \frac{1}{N} \sum_{n=1}^{N} e_n.
+\]
+Let $K$ be the number of support vectors obtained by training on the full dataset $\mathcal{D}$. Which statement is true regarding the relationship between $E_{\text{CV}}$ and $K$?
+\begin{enumerate}[label=(\alph*)]
+    \item $E_{\text{CV}} \leq \dfrac{K}{N}$
+    \item $E_{\text{CV}} \geq \dfrac{K}{N}$
+    \item $E_{\text{CV}} = \dfrac{K}{N}$
+    \item $E_{\text{CV}}$ is independent of $K$
+\end{enumerate}
+
+\hfill [Ans: a]
+
+\end{document}

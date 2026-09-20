@@ -1,0 +1,254 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{hyperref}
+\hypersetup{
+    pdfauthor={SHIVA YADAV},
+    pdftitle={IITM BS MLT - Week 12 Practice Questions},
+    pdfsubject={Machine Learning Techniques (Roll No: 25f1000035)},
+    pdfkeywords={IIT Madras, Machine Learning Techniques, MLT, Week 12, 25f1000035, Shiva Yadav},
+    pdfcreator={SHIVA YADAV (25f1000035)}
+}
+
+% Set text color to black
+\color{black}
+
+% Page style configuration
+\pagestyle{fancy}
+\fancyhf{} % Clear header and footer
+\fancyfoot[R]{\textcolor{gray!60}{\small 25f1000035}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Ensure footer appears on first page too
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[R]{\textcolor{gray!60}{\small 25f1000035}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\begin{document}
+
+\begin{center}
+    {\huge \textsf{\textbf{Week\_12\_mlt\_questions}}}
+\end{center}
+\vspace{1em}
+
+\noindent{\Large \textsf{\textbf{2024 Apr 28 ET}}}
+\vspace{0.8em}
+
+\noindent 1. \textbf{(SA)} Consider a simple neural network with one hidden layer. The network has the following architecture: Input layer with 3 neurons. Hidden layer with 2 neurons, using the sigmoid activation function. Output layer with 1 neuron, using the linear activation function. The weights and biases for the network are as follows:
+\begin{itemize}[itemsep=0.3em]
+    \item \textbf{Hidden Layer:}
+    \begin{itemize}[itemsep=0.2em]
+        \item Neuron 1: Weights: $[0.5, -0.2, 0.8]$, Bias: $0.1$
+        \item Neuron 2: Weights: $[0.4, 0, 0.2]$, Bias: $-0.4$
+    \end{itemize}
+    \item \textbf{Output Layer:}
+    \begin{itemize}[itemsep=0.2em]
+        \item Neuron 1: Weights: $[0.2, 0.4]$, Bias: $-0.3$
+    \end{itemize}
+\end{itemize}
+Assume that the input values are $[0.6, 0.3, 0.8]$. Calculate output of Neuron 1 in hidden layer.
+
+\hfill [Ans: 0.70 to 0.80]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Sep 01 ET}}}
+\vspace{0.8em}
+
+\noindent 2. \textbf{Comprehension:} \\
+The convex surrogates for the 0-1 loss are displayed below:
+
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{w12_q2_plot.png}
+\end{center}
+
+\noindent Based on the above data, answer the given subquestions.
+
+\vspace{0.8em}
+\noindent\textbf{(i)} \textbf{(SA)} Enter the number corresponding to the logistic loss.
+
+\hfill [Ans: 3]
+
+\vspace{1.2em}
+\noindent\textbf{(ii)} \textbf{(SA)} Enter the number corresponding to the (SVM) hinge loss.
+
+\hfill [Ans: 2]
+
+\vspace{1.2em}
+\noindent\textbf{(iii)} \textbf{(SA)} Enter the number corresponding to the perceptron loss.
+
+\hfill [Ans: 4]
+
+\vspace{1.2em}
+\noindent\textbf{(iv)} \textbf{(SA)} Enter the number corresponding to the squared loss.
+
+\hfill [Ans: 1]
+
+\vspace{1.2em}
+\noindent\textbf{(v)} \textbf{(MCQ)} Which of the following statements is true? $\ln = \log_e$.
+\begin{enumerate}[label=(\alph*)]
+    \item The logistic loss and the (SVM) hinge loss intersect when $(\mathbf{w}^T\mathbf{x})y = \ln(e - 1)$.
+    \item The logistic loss and the (SVM) hinge loss do not intersect.
+    \item The logistic loss and the (SVM) hinge loss intersect when $(\mathbf{w}^T\mathbf{x})y = \ln(1 - \frac{1}{e})$.
+    \item The logistic loss and the (SVM) hinge loss intersect when $(\mathbf{w}^T\mathbf{x})y = \frac{1}{e}$.
+\end{enumerate}
+
+\hfill [Ans: a]
+
+\newpage
+\noindent 3. \textbf{Comprehension:} \\
+Consider the following architecture of a neural network for a binary classification problem:
+
+\vspace{0.5em}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Layer type} & \textbf{Number of neurons} \\
+\hline
+Input & 5 \\
+\hline
+Hidden layer-1 & 10 \\
+\hline
+Hidden layer-2 & 10 \\
+\hline
+Output & 1 \\
+\hline
+\end{tabular}
+\end{center}
+\vspace{0.5em}
+
+\noindent Based on the above data, answer the given subquestions.
+
+\vspace{0.8em}
+\noindent\textbf{(i)} \textbf{(SA)} How many learnable parameters does this network have? Ignore the biases in the computation.
+
+\hfill [Ans: 160]
+
+\vspace{1.2em}
+\noindent\textbf{(ii)} \textbf{(MCQ)} What is the most appropriate choice of activation function for the output layer if the binary cross-entropy loss is used?
+\begin{enumerate}[label=(\alph*)]
+    \item Sigmoid
+    \item Linear
+    \item ReLU
+\end{enumerate}
+
+\hfill [Ans: a]
+
+\vspace{1.2em}
+\noindent\textbf{(iii)} \textbf{(MCQ)} For a particular data-point, the activations after the first hidden layer in the forward pass is given to be
+\[
+[0.2, \; 0.1, \; 1.5, \; 0.3, \; 0.1, \; 0, \; 0.8, \; 1.2, \; 1, \; 0]^T.
+\]
+What is the activation function used in the first hidden layer?
+\begin{enumerate}[label=(\alph*)]
+    \item ReLU
+    \item Sigmoid
+\end{enumerate}
+
+\hfill [Ans: a]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Apr 13 ET}}}
+\vspace{0.8em}
+
+\noindent 4. \textbf{(SA)} Consider a single-layer neural network comprising two neurons in the hidden layer. The parameters are given as below:
+\begin{align*}
+    w_1^{(1)} &= \frac{1}{2}, \quad w_2^{(1)} = \frac{1}{2} \\
+    w_1^{(2)} &= 1, \quad w_2^{(2)} = -1 \\
+    w^{\text{out}} &= [2 \quad -2]^T,
+\end{align*}
+where $w_i^{(j)}$ represents the weight associated with the $j^{\text{th}}$ neuron for the $i^{\text{th}}$ input feature. Suppose we are solving the regression problem, then determine the output of the neural network using ReLU as the activation function for the input $x = [1 \quad 3]^T$.
+
+\hfill [Ans: 4]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Aug 31 ET}}}
+\vspace{0.8em}
+
+\noindent 5. \textbf{(MCQ)} Suppose we are solving a binary classification task using a neural network with the following architecture:
+\begin{itemize}[itemsep=0.2em]
+    \item Input: $x = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$
+    \item Hidden layer: 2 neurons (ReLU activation)
+    \item Output layer: 1 neuron (sigmoid activation)
+\end{itemize}
+The weight parameters of the network are given as:
+\[
+W^{(1)} = \begin{bmatrix} w_1^{(1)} & w_2^{(1)} \\ w_1^{(2)} & w_2^{(2)} \end{bmatrix} = \begin{bmatrix} 2 & -1 \\ 1 & 1 \end{bmatrix}, \quad W^{(\text{out})} = [w_1^{(\text{out})} \quad w_2^{(\text{out})}]^T = [1 \quad 2]^T,
+\]
+where $w_i^{(j)}$ represents the weight associated with the $j^{\text{th}}$ neuron for the $i^{\text{th}}$ input feature. What are the predicted probabilities?
+\begin{enumerate}[label=(\alph*)]
+    \item $P(\text{class } 1) = 0.119, \quad P(\text{class } 0) = 0.881$
+    \item $P(\text{class } 1) = 0.269, \quad P(\text{class } 0) = 0.731$
+    \item $P(\text{class } 1) = 0.731, \quad P(\text{class } 0) = 0.269$
+    \item $P(\text{class } 1) = 0.993, \quad P(\text{class } 0) = 0.007$
+\end{enumerate}
+
+\hfill [Ans: d]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Dec 18 ET}}}
+\vspace{0.8em}
+
+\noindent 6. \textbf{Comprehension:} \\
+Consider the following neural network, which takes a single real-valued input $x$, passes it through two hidden ReLU units, and produces a scalar regression output. ReLU and the sigmoid activation is given by:
+\begin{align*}
+    \text{ReLU}(x) &= \max(0, x) \\
+    \sigma(x) &= \frac{1}{1 + e^{-x}}.
+\end{align*}
+The network structure is shown below:
+
+\begin{center}
+    \includegraphics[width=0.48\textwidth]{w12_q6_diagram.png}
+\end{center}
+
+\noindent Assume the following weights:
+\[
+w_1^{(1)} = 0.2, \quad w_1^{(2)} = -0.4, \quad w_1^{(\text{out})} = 1.0, \quad w_2^{(\text{out})} = -0.5.
+\]
+
+\noindent Based on the above data, answer the given subquestions.
+
+\vspace{0.8em}
+\noindent\textbf{(i)} \textbf{(SA)} For input $x = 0.5$, compute the regression output $\hat{y}$. Enter the answer correct to one decimal place.
+
+\hfill [Ans: 0.1]
+
+\vspace{1.2em}
+\noindent\textbf{(ii)} \textbf{(SA)} Suppose the target value for this input is $y = 1.2$. Compute the squared loss $L = (\hat{y} - y)^2$. Enter the answer correct to two decimal places.
+
+\hfill [Ans: 1.19 to 1.23]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 May 06 ET}}}
+\vspace{0.8em}
+
+\noindent 7. \textbf{(SA)} Consider a regression problem in which we use a neural network with the following architecture:
+\begin{itemize}[itemsep=0.2em]
+    \item Input layer has 5 neurons
+    \item Three hidden layers, each with 10 neurons
+    \item Output layer with one neuron
+\end{itemize}
+Find the total number of parameters in the network. Ignore the biases.
+
+\hfill [Ans: 260]
+
+\vspace{1.8em}
+
+\noindent{\Large \textsf{\textbf{2026 Sep 13 ET}}}
+\vspace{0.8em}
+
+\noindent 8. \textbf{(SA)} You build a fully-connected feed-forward neural network for a classification task. The input is a 5-dimensional vector; the network has two hidden layers of 10 neurons each, followed by an output layer of 3 neurons. Every layer is densely (fully) connected to the next. Ignoring all bias terms, compute the total number of weight parameters in the network. (Enter $-1$ if it cannot be determined.)
+
+\hfill [Ans: 180]
+
+\end{document}

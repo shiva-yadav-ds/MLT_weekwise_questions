@@ -1,0 +1,541 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+
+\usepackage{hyperref}
+\hypersetup{
+    pdfauthor={SHIVA YADAV},
+    pdftitle={IITM BS MLT - Week 6 Practice Questions},
+    pdfsubject={Machine Learning Techniques (Roll No: 25f1000035)},
+    pdfkeywords={IIT Madras, Machine Learning Techniques, MLT, Week 6, 25f1000035, Shiva Yadav},
+    pdfcreator={SHIVA YADAV (25f1000035)}
+}
+
+% Set text color to black
+\color{black}
+
+% Page style configuration
+\pagestyle{fancy}
+\fancyhf{} % Clear header and footer
+\fancyfoot[R]{\textcolor{gray!60}{\small 25f1000035}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Ensure footer appears on first page too
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[R]{\textcolor{gray!60}{\small 25f1000035}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\begin{document}
+
+\begin{center}
+    {\huge \textsf{\textbf{Week\_6\_mlt\_questions}}}
+\end{center}
+\vspace{1em}
+
+\noindent{\Large \textsf{\textbf{2024 Mar 24 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 1. \textbf{Comprehension:} \\
+Consider a regression problem where you are tasked with predicting the sale prices of houses based on their square footage. You decide to experiment with two different models:
+\begin{align*}
+\text{Model } P : & \quad \hat{y}_i = w_0 + w_1 x \\
+\text{Model } Q : & \quad \hat{y}_i = w_0 + w_1 x + w_2 x^2
+\end{align*}
+The training dataset consists of information on 200 houses, and you use the models to make predictions on a test dataset of 50 houses. The Mean Squared Error (MSE) is chosen as the evaluation metric. Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item Considering the specific context of predicting house prices based on square footage, which model is more likely to provide accurate predictions on the training dataset?
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+        \item Model P
+        \item Model Q
+        \item Both models are equally likely to provide accurate predictions
+        \item It depends on the distribution of house prices in the dataset
+    \end{enumerate}
+    \hfill [Ans: b]
+
+    \item Identify the factors that could influence the model's performance on the training dataset in this housing price prediction scenario. Select all correct statements: (MSQ)
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+        \item Model P may struggle to capture non-linear relationships present in houseprice data.
+        \item Model Q might be sensitive to outliers in the square footage variable.
+        \item The choice between Model P and Model Q depends on the budget constraints of potential homebuyers.
+        \item Model Q will always perform well on the test dataset.
+    \end{enumerate}
+    \hfill [Ans: a, b]
+\end{enumerate}
+\vspace{1.5em}
+
+\noindent 2. Given a design matrix $X \in \mathbb{R}^{d \times n}$ and a target vector $Y \in \mathbb{R}^{n \times 1}$, where $d$ represents the number of features, $n$ represents the number of data points, and the data is defined as:
+\[
+X = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}
+\]
+\[
+Y = \begin{bmatrix} 3 \\ 5 \end{bmatrix}
+\]
+Calculate the coefficients $\beta$ for Ridge regression with $\lambda = 1$.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\beta = [0.5, 0.5]$
+    \item $\beta = [1, 0.5]$
+    \item $\beta = [0.54, 0.88]$
+    \item $\beta = [0.67, 0.33]$
+    \item None of these
+\end{enumerate}
+\hfill [Ans: c]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Apr 28 ET}}}
+\vspace{0.8em}
+
+\noindent 3. Consider the following two models fitted on a one-dimensional dataset:
+\begin{align*}
+\text{Model 1: } & \quad \hat{y} = w_0 + w_1 x \\
+\text{Model 2: } & \quad \hat{y} = w_1 x^2 + w_2 x + w_3
+\end{align*}
+If both models are trained on the same one-dimensional dataset and evaluated on the same test dataset, which model is more likely to have higher bias and lower variance?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Model 1
+    \item Model 2
+    \item Both models are equally sensitive to outliers
+    \item Insufficient data
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\noindent{\Large \textsf{\textbf{2024 Aug 04 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 4. \textbf{Comprehension:} \\
+A dataset for ridge regression has 1000 data-points. $k$-fold cross validation is performed to estimate the value of $\lambda$ in ridge regression with $k = 4$. For a given value of $\lambda$: \\
+Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item How many models have to be trained?
+    \vspace{0.3em}
+
+    \hfill [Ans: 4]
+
+    \item While training each of these models, how many data-points does the training set have?
+    \vspace{0.3em}
+
+    \hfill [Ans: 750]
+\end{enumerate}
+
+\newpage
+\noindent 5. \textbf{Comprehension:} \\
+Consider the following image of the parameter space in a regression problem with regularization. $f$ is the sum of squared errors (SSE) and $\lambda$ is the regularization parameter. The weight vector is $\mathbf{w} = [w_1 \quad w_2]^T$. The contours of $f$ and the regularization term in the loss are displayed below:
+
+\begin{center}
+    \includegraphics[width=0.48\textwidth]{w6_q5_plot.png}
+\end{center}
+
+\noindent Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=0.8em]
+    \item What kind of a regression problem is this?
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+        \item Ridge regression
+        \item LASSO regression
+    \end{enumerate}
+    \hfill [Ans: b]
+
+    \item What is the optimal value of $w_1$?
+    \vspace{0.3em}
+
+    \hfill [Ans: 1]
+
+    \item What is the optimal value of $w_2$?
+    \vspace{0.3em}
+
+    \hfill [Ans: 0]
+
+    \item Which of the following statements is true?
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+        \item Feature-1 can be discarded.
+        \item Feature-2 can be discarded.
+        \item Any one of the two features can be discarded.
+        \item Both features are equally important and neither of them can be discarded.
+    \end{enumerate}
+    \hfill [Ans: b]
+
+    \item Which of the following statements are true? Exactly two options are correct. (MSQ)
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+        \item $c_1 > c_2$
+        \item $c_1 < c_2$
+        \item Total loss at optimal point is $c_1 + \lambda$
+        \item Total loss at optimal point is $c_2 + \lambda$
+    \end{enumerate}
+    \hfill [Ans: a, c]
+\end{enumerate}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Sep 01 ET}}}
+\vspace{0.8em}
+
+\noindent 6. Consider a regression problem that has a training and test dataset. Ridge regression is applied on the problem for various values of $\lambda$. The training and test loss are plotted against some function of $\lambda$, which we call $f(\lambda)$. Note that the continuous curves are obtained by connecting the points using a smooth curve. What is the most appropriate choice of $f(\lambda)$? Recall that the regularized loss is the sum of the SSE and the regularization term. Note that SSE is the sum of squared errors.
+
+\begin{center}
+    \includegraphics[width=0.45\textwidth]{w6_q6_plot.png}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\frac{1}{\lambda}$
+    \item $\lambda$
+    \item $\lambda^2$
+    \item $\log(\lambda)$
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\noindent{\Large \textsf{\textbf{2024 Dec 01 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 7. \textbf{Comprehension:} \\
+Consider the following linear regression model
+\[
+y_i \mid x_i = w^T x_i + \epsilon_i,
+\]
+where the noise $\epsilon \sim \text{Normal}(0, 1)$. \\
+Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item For some $\lambda > 0$, where $\lambda \in \mathbb{R}$, MSE of $\hat{w}_{ML}$ is greater than MSE of $\hat{w}_{Ridge}$.
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+        \item TRUE
+        \item FALSE
+    \end{enumerate}
+    \hfill [Ans: a]
+
+    \item Consider the Bayesian formulation of the linear regression problem, where the prior for $w$ is assumed to be
+    \[
+    w \sim \text{Laplace}(0, 2/\lambda).
+    \]
+    Then, which among the following is true? \\
+    \textbf{Hint:} If $X \sim \text{Laplace}(\mu, b)$, then $f_X(x) = \frac{1}{2b} e^{-|x - \mu|/b}$.
+    \begin{enumerate}[label=(\alph*), itemsep=3pt, topsep=2pt]
+        \item $\hat{w}_{MAP} = \arg\min_w \sum_{i=1}^n (w^T x_i - y_i)^2 + \lambda \|w\|_2^2$, where $\|w\|_2^2 = \sum_{i=1}^d w_i^2$
+        \item $\hat{w}_{MAP} = \arg\max_w \sum_{i=1}^n (w^T x_i - y_i)^2 + \lambda \|w\|_2^2$, where $\|w\|_2^2 = \sum_{i=1}^d w_i^2$
+        \item $\hat{w}_{MAP} = \arg\min_w \sum_{i=1}^n (w^T x_i - y_i)^2 + \lambda \|w\|_1$, where $\|w\|_1 = \sum_{i=1}^d |w_i|$
+        \item $\hat{w}_{MAP} = \arg\max_w \sum_{i=1}^n (w^T x_i - y_i)^2 + \lambda \|w\|_1$, where $\|w\|_1 = \sum_{i=1}^d |w_i|$
+    \end{enumerate}
+    \hfill [Ans: c]
+\end{enumerate}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Dec 22 ET}}}
+\vspace{0.8em}
+
+\noindent 8. Consider a logistic regression model trained to detect spam emails. Emails containing harmful phishing links are labeled as spam (1), while regular emails are labeled as not spam (0). \\
+A good spam detector should correctly identify almost all emails with phishing links. Even a single phishing email incorrectly classified as not spam could expose users to significant risks. However, the detector may classify some regular emails as spam. This trade-off is acceptable to ensure safety. \\
+To ensure user safety, if the threshold is set to a low value to prioritize the detection of phishing emails, type 1. If the threshold is set to a high value to minimize false positives (misclassifying regular emails as spam), type 0.
+\vspace{0.3em}
+
+\hfill [Ans: 1]
+\vspace{1em}
+
+\noindent 9. Is the following statement true or false? For a fixed size of the training and the test set, increasing the complexity of the model always leads to an increment in the test error.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item TRUE
+    \item FALSE
+\end{enumerate}
+\hfill [Ans: b]
+\vspace{1em}
+
+\noindent 10. Consider a supervised ML problem where a model is trained using a training dataset, and its performance is evaluated on both the training and validation datasets. During training, the model's loss is plotted over time for both the datasets. Assume that the loss $L(t)$ is decreasing as the model learns. \\
+The following graph shows two curves, Curve (A) and Curve (B), representing the loss for the training and validation datasets, respectively:
+
+\begin{center}
+    \includegraphics[width=0.28\textwidth]{w6_q10_plot.png}
+\end{center}
+
+\noindent Identify the curves corresponding to the training and validation datasets. Select all correct statements. (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Curve (A) represents the training loss.
+    \item Curve (B) represents the training loss.
+    \item Curve (A) represents the validation loss.
+    \item Curve (B) represents the validation loss.
+\end{enumerate}
+\hfill [Ans: a, d]
+\vspace{1em}
+
+\noindent 11. Which of the following options are correct? Select all that apply. (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Underfitted models generally have less bias and high variance.
+    \item A decision tree with the maximum possible length may lead to overfitting.
+    \item Weak learners are those whose performance is slightly better than the random classifier.
+    \item All the estimators in bagging can be trained parallelly.
+\end{enumerate}
+\hfill [Ans: b, c, d]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Mar 16 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 12. Below is the constrained version of the ridge regression optimization problem:
+\[
+\min_{w \in \mathbb{R}^d} \sum_{i=1}^n (w^T x_i - y_i)^2
+\]
+\[
+\text{subject to } \|w\|^2 \le \theta.
+\]
+Following are the weight vectors to be considered, along with the mean squared error (MSE) produced by each:
+\begin{align*}
+w_1 &= [1 \quad 1 \quad 1 \quad 1]^T, \quad MSE = 2 \\
+w_2 &= [0 \quad 2 \quad 1 \quad 3]^T, \quad MSE = 7 \\
+w_3 &= [1 \quad 2 \quad 0 \quad 1]^T, \quad MSE = 1 \\
+w_4 &= [2 \quad 1 \quad 1 \quad 2]^T, \quad MSE = 8
+\end{align*}
+If $\theta = 10$, which of the following weight vectors will be selected as the final weight vector by ridge regression?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $w_1$
+    \item $w_2$
+    \item $w_3$
+    \item $w_4$
+\end{enumerate}
+\hfill [Ans: c]
+\vspace{1.5em}
+
+\noindent 13. Let $\hat{w}_R$ and $\hat{w}$ be the ridge coefficient estimate and the least squares estimate, respectively, of the linear regression problem. Which of the following holds true? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=4pt, topsep=3pt]
+    \item For $\lambda = 0, \quad \frac{\|\hat{w}_R\|^2}{\|\hat{w}\|^2} = 1$
+    \item For $\lambda = 0, \quad \frac{\|\hat{w}_R\|^2}{\|\hat{w}\|^2} = 0$
+    \item For $\lambda = \infty, \quad \frac{\|\hat{w}_R\|^2}{\|\hat{w}\|^2} = 0$
+    \item For $\lambda = \infty, \quad \frac{\|\hat{w}_R\|^2}{\|\hat{w}\|^2} = 1$
+\end{enumerate}
+\hfill [Ans: a, c]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Apr 13 ET}}}
+\vspace{0.8em}
+
+\noindent 14. What is the role of the regularization term in ridge regression?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item It ensures that the dataset is normally distributed.
+    \item It penalizes large coefficients to reduce overfitting.
+    \item It forces more coefficients to be exactly zero, performing feature selection.
+    \item It increases the variance of the model.
+\end{enumerate}
+\hfill [Ans: b]
+\vspace{1.5em}
+
+\noindent 15. Consider that the three weight vectors $w_1, w_2,$ and $w_3$ are learned for a four-dimensional dataset using a linear regression model or regularized linear regression model (Not in any particular order).
+\begin{align*}
+w_1 &= [-0.41 \quad 0.26 \quad 0.54 \quad 0.17]^T \\
+w_2 &= [-0.81 \quad 0.89 \quad 0.93 \quad 0.52]^T \\
+w_3 &= [0 \quad 0 \quad 0.08 \quad 0.2]^T
+\end{align*}
+Select the most appropriate match for these weight vectors.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $w_1 \to \text{Linear regression}, \ w_2 \to \text{Ridge regression}, \ w_3 \to \text{Lasso regression}$
+    \item $w_1 \to \text{Ridge regression}, \ w_2 \to \text{Linear regression}, \ w_3 \to \text{Lasso regression}$
+    \item $w_1 \to \text{Lasso regression}, \ w_2 \to \text{Ridge regression}, \ w_3 \to \text{Linear regression}$
+    \item $w_1 \to \text{Lasso regression}, \ w_2 \to \text{Linear regression}, \ w_3 \to \text{Ridge regression}$
+\end{enumerate}
+\hfill [Ans: b]
+\vspace{1.5em}
+
+\noindent 16. A set of data points is generated by the following process:
+\[
+y_i = w_0 + w_1 x_i + w_2 x_i^2 + w_3 x_i^3 + \epsilon, \quad \text{where } \epsilon \text{ is a Gaussian noise.}
+\]
+We use two models to fit the data: \\
+$\text{Model 1: } \hat{y} = a_0 + a_1 x$ \\
+$\text{Model 2: } \hat{y} = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + a_4 x^4 + a_5 x^5$. \\
+For a fixed number of training examples, select the correct options from the following: (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Model 1 will have a higher bias than Model 2.
+    \item Model 2 will have a lower variance than Model 1.
+    \item Model 1 is more likely to underfit.
+    \item Model 1 is more likely to overfit.
+\end{enumerate}
+\hfill [Ans: a, c]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Aug 03 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 17. In the Bayesian modeling for linear regression, we assume $y \mid x \sim \text{Normal}(w^T x, \sigma^2 I)$ and $w \sim \text{Normal}(0, \gamma^2 I)$. Under this setup, the maximum aposteriori (MAP) estimator of the weights $\hat{w}_{\text{MAP}}$ is given by:
+\[
+\hat{w}_{\text{MAP}} = \arg\min_w \left\{ \|y - X^T w\|^2 + \lambda \|w\|^2 \right\}.
+\]
+Using the given information, find the expression for the regularization parameter $\lambda$.
+\begin{center}
+\begin{tabular}{ll}
+(a) $\lambda = \sigma^2 \cdot \gamma^2$ \qquad\qquad\qquad\qquad & (b) $\lambda = \frac{\gamma^2}{\sigma^2}$ \\[0.6em]
+(c) $\lambda = \frac{\sigma^2}{\gamma^2}$ \qquad\qquad\qquad\qquad & (d) $\lambda = \frac{1}{\sigma^2 + \gamma^2}$
+\end{tabular}
+\end{center}
+\vspace{-0.5em}
+\hfill [Ans: c]
+\vspace{1em}
+
+\noindent 18. You are evaluating the performance of a linear regression model using different hyperparameter settings (learning rate and number of iterations). Below are the results:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Setting & Learning Rate & Iterations & Training Error & Validation Error \\
+\hline
+1 & 0.05 & 1000 & 150 & 160 \\
+2 & 0.10 & 800 & 145 & 150 \\
+3 & 0.15 & 500 & 140 & 190 \\
+4 & 0.25 & 350 & 170 & 180 \\
+\hline
+\end{tabular}
+\end{center}
+Which hyperparameter setting would you choose based on the training and validation errors? Why?
+\begin{enumerate}[label=(\alph*), itemsep=1pt, topsep=2pt]
+    \item Setting 3, because it has the lowest training error, indicating the best fit to the training data.
+    \item Setting 2, because it has the lowest validation error and a relatively low training error, indicating a good generalization.
+    \item Setting 1, because it has the highest number of iterations and therefore likely to be more stable.
+    \item Setting 4, because it uses the highest learning rate and converges the fastest.
+\end{enumerate}
+\hfill [Ans: b]
+\vspace{1em}
+
+\noindent 19. Consider the linear regression model $y = w^T x + \epsilon$, where $\epsilon \sim \mathcal{N}(0, \sigma^2)$. \\
+\textbf{Note:} Here $\hat{w}_{\text{MLE}}$ is the Maximum Likelihood Estimator (MLE) of $w$, $\hat{w}_{\text{MAP}}$ is the Maximum A Posteriori (MAP) estimator of $w$, and $\mathbb{E}(\|\hat{w} - w\|^2)$ is the Mean Squared Error (MSE) between an estimator $\hat{w}$ and the true parameter $w$. \\
+Which of the following statements is/are true?
+\begin{enumerate}[label=(\alph*), itemsep=1pt, topsep=2pt]
+    \item The estimator $\hat{w}_{\text{MLE}}$ always has a lower mean squared error (MSE) than $\hat{w}_{\text{MAP}}$ because it is unbiased.
+    \item The estimator $\hat{w}_{\text{MAP}}$ always provides better estimates than $\hat{w}_{\text{MLE}}$ because it uses prior information.
+    \item The estimator $\hat{w}_{\text{MAP}}$ can achieve lower MSE than $\hat{w}_{\text{MLE}}$ for some $\lambda > 0$, where $\lambda \in \mathbb{R}$.
+    \item The MSE of $\hat{w}_{\text{MLE}}$ and $\hat{w}_{\text{MAP}}$ is always equal when the sample size is small.
+\end{enumerate}
+\hfill [Ans: c]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Aug 31 ET}}}
+\vspace{0.8em}
+
+\noindent 20. \textbf{Comprehension:} \\
+Consider a linear regression problem with design matrix $X \in \mathbb{R}^{d \times n}$ and target vector $Y \in \mathbb{R}^{n \times 1}$, where $n$ is the number of data points and $d$ is the number of features. Let $w \in \mathbb{R}^{d \times 1}$ denote the vector of regression coefficients:
+\[
+X = \begin{bmatrix} 2 & 0 \\ 1 & 1 \end{bmatrix}, \quad Y = \begin{bmatrix} 1 \\ 3 \end{bmatrix}.
+\]
+Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item Calculate $\hat{w}_{ML}$ and $\hat{w}_{Ridge}$ for the regularization parameter $\lambda = 10$.
+    \begin{enumerate}[label=(\alph*), itemsep=3pt, topsep=2pt]
+        \item $\hat{w}_{ML} = \begin{bmatrix} -1 \\ 2 \end{bmatrix}, \quad \hat{w}_{Ridge} = \begin{bmatrix} 0.20 \\ 1.49 \end{bmatrix}$
+        \item $\hat{w}_{ML} = \begin{bmatrix} -1 \\ 3 \end{bmatrix}, \quad \hat{w}_{Ridge} = \begin{bmatrix} 0.37 \\ 1.34 \end{bmatrix}$
+        \item $\hat{w}_{ML} = \begin{bmatrix} -1 \\ 3 \end{bmatrix}, \quad \hat{w}_{Ridge} = \begin{bmatrix} 0.09 \\ 0.31 \end{bmatrix}$
+        \item $\hat{w}_{ML} = \begin{bmatrix} -1 \\ 2 \end{bmatrix}, \quad \hat{w}_{Ridge} = \begin{bmatrix} 0.37 \\ 1.34 \end{bmatrix}$
+    \end{enumerate}
+    \hfill [Ans: c]
+
+    \item Repeat the ridge regression coefficients for $\lambda = 0.1$. How do the estimate for $w$ change as $\lambda$ decreases?
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=2pt]
+        \item The coefficients shrinks towards zero.
+        \item The coefficients increases in magnitude.
+        \item The coefficients remain unchanged.
+    \end{enumerate}
+    \hfill [Ans: b]
+\end{enumerate}
+\vspace{1.5em}
+
+\noindent{\Large \textsf{\textbf{2025 Dec 18 ET}}}
+\vspace{0.8em}
+
+\noindent 21. In Bayesian linear regression, suppose the prior distribution over the weight vector is
+\[
+w \sim \mathcal{N}(0, \alpha^{-1} I).
+\]
+Which of the following optimization problems is equivalent to finding the Maximum A Posteriori (MAP) estimate of $w$?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=2pt]
+    \item $\|y - Xw\|$
+    \item $\|y - Xw\|^2 + \alpha \|w\|$
+    \item $\|y - Xw\|^2 + \alpha \|w\|^2$
+    \item $\|y - Xw\|^2 - \alpha \|w\|^2$
+\end{enumerate}
+\hfill [Ans: c]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 Apr 06 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 22. In Ridge Regression, the optimal weight vector is given by $\hat{w} = (XX^T + \lambda I)^{-1} Xy$. The regularization parameter $\lambda$ is determined using 5-fold cross-validation. The following table summarizes the average Training Error and Validation Error (Mean Squared Error) obtained for various values of $\lambda$:
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+$\lambda$ Value & Avg. Training Error (MSE) & Avg. Validation Error (MSE) \\
+\hline
+0.001 & 1.25 & 8.40 \\
+0.1 & 2.10 & 4.20 \\
+1.0 & 3.45 & 3.15 \\
+10.0 & 5.80 & 3.20 \\
+100.0 & 12.40 & 11.90 \\
+\hline
+\end{tabular}
+\end{center}
+Based on the cross-validation results provided, what is the most appropriate choice for $\lambda$?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=2pt]
+    \item 0.001
+    \item 0.1
+    \item 1.0
+    \item 10.0
+    \item 100
+\end{enumerate}
+\hfill [Ans: c]
+\vspace{1.5em}
+
+\noindent{\Large \textsf{\textbf{2026 Aug 14 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 23. Let the training data be $(x_i, y_i)_{i=1}^n$, where $x_i \in \mathbb{R}^d$ and $y_i \in \mathbb{R}$. Consider the ridge regression estimator defined, for a fixed $\lambda > 0$, as
+\[
+\widehat{w} = \arg\min_{w \in \mathbb{R}^d} \left[ \frac{1}{2} \sum_{i=1}^n (w^T x_i - y_i)^2 + \frac{\lambda}{2} \|w\|^2 \right].
+\]
+To obtain the maximum a posteriori (MAP) estimator, the following probabilistic model is assumed:
+\begin{itemize}[itemsep=0pt, topsep=2pt]
+    \item Prior: $w \sim \mathcal{N}(0, \sigma^2 I)$ where $w \in \mathbb{R}^d$, $0 \in \mathbb{R}^d$ is the zero vector, $I \in \mathbb{R}^{d \times d}$ is the identity matrix, and $\sigma^2 > 0$ is the prior variance.
+    \item Likelihood: Conditioned on $w$, the labels are mutually independent, with
+    \[
+    y_i \mid x_i, w \sim \mathcal{N}(w^T x_i, 1), \quad i = 1, \dots, n.
+    \]
+\end{itemize}
+Let $\widehat{w}_{MAP}$ denote the maximum a posteriori estimate of $w$. \\
+For which value of $\lambda$ do the two optimization problems become identical? (Equivalently, for which value of $\lambda$ does $\widehat{w}_{MAP} = \widehat{w}_R$ hold for every dataset?)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=2pt]
+    \item $\lambda = \sigma^2$
+    \item $\lambda = \frac{1}{2\sigma^2}$
+    \item $\lambda = 1$
+    \item $\lambda = \frac{1}{\sigma^2}$
+\end{enumerate}
+\hfill [Ans: d]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 Sep 13 ET}}}
+\vspace{0.8em}
+
+\noindent 24. Consider the effect of each operation below on a model's bias and variance. Which of the following statements are correct? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Regularising the weights in a linear/logistic regression model increases bias and decreases variance.
+    \item Increasing the maximum depth of a decision tree increases bias and decreases variance.
+    \item Increasing the number of hidden units in a neural network decreases bias and increases variance.
+    \item Removing all the non-support-vectors from the training set of an SVM leaves both bias and variance unchanged.
+\end{enumerate}
+\hfill [Ans: a, c, d]
+\vspace{1.5em}
+
+\noindent 25. Consider one-dimensional ridge regression with no bias term. Given
+\[
+\sum_i x_i^2 = 10 \quad \text{and} \quad \sum_i x_i y_i = 4,
+\]
+with $\lambda = 10$, compute the optimal $w_{\text{ridge}}$. Note that $x_i$ is $i^{\text{th}}$ data point and $y_i$ is $i^{\text{th}}$ label. (Round to 2 decimal places.)
+\vspace{0.3em}
+
+\hfill [Ans: 0.19 to 0.21]
+
+\end{document}

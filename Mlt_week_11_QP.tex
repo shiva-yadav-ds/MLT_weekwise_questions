@@ -1,0 +1,483 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{hyperref}
+\hypersetup{
+    pdfauthor={SHIVA YADAV},
+    pdftitle={IITM BS MLT - Week 11 Practice Questions},
+    pdfsubject={Machine Learning Techniques (Roll No: 25f1000035)},
+    pdfkeywords={IIT Madras, Machine Learning Techniques, MLT, Week 11, 25f1000035, Shiva Yadav},
+    pdfcreator={SHIVA YADAV (25f1000035)}
+}
+
+% Set text color to black
+\color{black}
+
+% Page style configuration
+\pagestyle{fancy}
+\fancyhf{} % Clear header and footer
+\fancyfoot[R]{\textcolor{gray!60}{\small 25f1000035}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Ensure footer appears on first page too
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[R]{\textcolor{gray!60}{\small 25f1000035}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\begin{document}
+
+\begin{center}
+    {\huge \textsf{\textbf{Week\_11\_mlt\_questions}}}
+\end{center}
+\vspace{1em}
+
+\noindent{\Large \textsf{\textbf{2024 Apr 28 ET}}}
+\vspace{0.8em}
+
+\noindent 1. \textbf{(MSQ)} Consider the following dataset on which the soft margin SVM is applied.
+
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{w11_q1_plot.png}
+\end{center}
+
+\noindent Which of the following statements is/are true about this dataset?
+\begin{enumerate}[label=(\alph*)]
+    \item Points $\{F, A, C, I\}$ are the only support vectors.
+    \item Points $\{A, N\}$ are a subset of support vectors.
+    \item Points $\{F, A, N\}$ are a subset of support vectors.
+    \item Points except $\{F, A, C, I, N\}$ do not play any role in determining optimal weightvector.
+    \item Points except $\{F, A, C, I\}$ do not play any role in determining optimal weightvector.
+\end{enumerate}
+
+\hfill [Ans: b, c, d]
+
+\vspace{1.5em}
+
+\noindent 2. \textbf{(MSQ)} Consider a soft-margin Support Vector Machine (SVM) for a binary classification problem with a dataset in a two-dimensional space. The optimization problem for the soft-margin SVM is formulated as:
+\[
+\text{Minimize } \frac{1}{2}\|\mathbf{w}\|^2 + C\sum_{i=1}^{N}\xi_i
+\]
+subject to the constraints:
+\[
+y_i(\mathbf{w} \cdot \mathbf{x}_i + b) \geq 1 - \xi_i \quad \text{and} \quad \xi_i \geq 0 \text{ for all } i
+\]
+where $C$ is a positive constant. Let $w^*$, $\xi^*$ be the optimal solutions, and $\alpha^*$, $\beta^*$ be the optimal dual solutions of the soft-margin SVM problem.
+
+Which of the following statements about the soft-margin SVM is \textbf{correct}?
+\begin{enumerate}[label=(\alph*)]
+    \item If $i^{\text{th}}$ data point lies on one of the supporting hyperplanes, then $\alpha_i^* = 0$.
+    \item If $i^{\text{th}}$ data point lies on the correct supporting hyperplane, it does \textbf{not} pay any bribes.
+    \item A smaller value of $C$ allows for a larger margin, potentially leading to less misclassifications on the training data.
+    \item For a dataset with $n$ data-points, there are $2n$ constraints for soft-margin SVM.
+    \item As $C$ approaches $\infty$ the soft-margin SVM is equal to the hard-margin SVM.
+    \item $C$ can be negative, as long as the bribe ($\xi$) each data point pays is non-negative.
+\end{enumerate}
+
+\hfill [Ans: b]
+
+\newpage
+\noindent 3. \textbf{Comprehension:} \\
+Consider the following two-dimensional dataset with two classes: $+1$ for blue points and $-1$ for red points. An AdaBoost algorithm was run on this dataset using decision stumps as weak learners.
+
+\begin{center}
+    \includegraphics[width=0.42\textwidth]{w11_q3_plot.png}
+\end{center}
+
+\noindent When training the new weak learner $h_t(x)$ (decision stump at $t^{\text{th}}$ iteration), we choose the split that minimizes the weighted miss-classification error with respect to current weights $D_t$ i.e.\ choose $h_t$ that minimizes $\sum_{i=1}^n D_t(i)\mathbf{1}(h_t(x_i) \neq y_i)$. Based on the above data, answer the below given question.
+
+\vspace{0.8em}
+\noindent\textbf{(i)} Consider the following two-dimensional dataset with two classes: $+1$ for blue points and $-1$ for red points. An AdaBoost algorithm was run on this dataset using decision stumps as weak learners. To train the second decision stump, which pair of points will be assigned equal weights to create the training data-set?
+\begin{enumerate}[label=(\alph*)]
+    \item $[2,2]^T,\, [1,2]^T$
+    \item $[2,2]^T,\, [1,4]^T$
+    \item $[1,1]^T,\, [1,4]^T$
+    \item $[3,1]^T,\, [3,4]^T$
+\end{enumerate}
+
+\hfill [Ans: a]
+
+\vspace{1.2em}
+
+\noindent\textbf{(ii)} Consider a single iteration of the AdaBoost algorithm that was run on three sample points, starting with uniform weights on the sample points. The labels are either $+1$ or $-1$. In the table below, some values have been omitted.
+
+\vspace{0.5em}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Data point} & \textbf{True label} & \textbf{Predicted label} & \textbf{Initial weight} & \textbf{Updated weight} \\
+\hline
+$x_1$ & ? & $1$ & $\dfrac{1}{3}$ & $\dfrac{1}{2}$ \\[6pt]
+\hline
+$x_2$ & $-1$ & $-1$ & $\dfrac{1}{3}$ & ? \\[6pt]
+\hline
+$x_3$ & $-1$ & ? & $\dfrac{1}{3}$ & $\dfrac{1}{4}$ \\[6pt]
+\hline
+\end{tabular}
+\end{center}
+\vspace{0.5em}
+Based on the above data, what will be the updated weight for point $x_2$? Enter your answer correct to two decimal places.
+
+\hfill [Ans: 0.25]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Sep 01 ET}}}
+\vspace{0.8em}
+
+\noindent 4. \textbf{(MCQ)} Match the characteristics given below with the appropriate ensemble technique.
+\begin{enumerate}
+    \item Decision stumps
+    \item Deep decision trees
+    \item Parallel execution
+    \item Sequential execution
+\end{enumerate}
+\begin{enumerate}[label=(\alph*)]
+    \item Bagging $\to$ (2), (3); Boosting $\to$ (1), (4)
+    \item Bagging $\to$ (1), (4); Boosting $\to$ (2), (3)
+    \item Bagging $\to$ (1), (3); Boosting $\to$ (2), (4)
+    \item Bagging $\to$ (2), (4); Boosting $\to$ (1), (3)
+\end{enumerate}
+
+\hfill [Ans: a]
+
+\vspace{1.5em}
+
+\noindent 5. \textbf{Comprehension:} \\
+Consider a soft-margin SVM with $C = 3$ that has been trained on a dataset with features in $\mathbb{R}^2$. The decision boundary and the supporting hyperplanes are displayed below. Four points from the training dataset are also displayed. Green data-points belong to class $1$ and red data-points belong to class $-1$. Symbols $\xi$ and $\alpha$ have their usual meanings. Assume that $\mathbf{w}, \xi_i, \alpha_i$ represent the optimal values.
+
+\begin{center}
+    \includegraphics[width=0.58\textwidth]{w11_q5_plot.png}
+\end{center}
+
+\noindent Based on the above data, answer the given subquestions.
+
+\vspace{0.5em}
+\begin{enumerate}[label=(\roman*), itemsep=0.8em]
+    \item What is $\xi_1$? \hfill [Ans: 2]
+
+    \item What is $\xi_2$? \hfill [Ans: 1]
+
+    \item What is $\xi_3$? \hfill [Ans: 0]
+
+    \item What is $\alpha_1$? If it cannot be determined exactly, enter $-1$. \hfill [Ans: 3]
+
+    \item What is $\alpha_3$? If it cannot be determined exactly, enter $-1$. \hfill [Ans: 0]
+
+    \item What is $\alpha_4$? If it cannot be determined exactly, enter $-1$. \hfill [Ans: $-1$]
+\end{enumerate}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Dec 22 ET}}}
+\vspace{0.8em}
+
+\noindent 6. \textbf{(MCQ)} In each round of AdaBoost, the weight for a particular training observation is decreased from round $t$ to round $t + 1$ if the observation was:
+\begin{enumerate}[label=(\alph*)]
+    \item classified incorrectly by the weak learner trained in the round.
+    \item classified correctly by the weak learner trained in the round.
+    \item classified incorrectly by a majority of the weak learners trained up to the round.
+    \item classified correctly by a majority of the weak learners trained up to the round.
+\end{enumerate}
+
+\hfill [Ans: b]
+
+\vspace{1.5em}
+
+\noindent 7. \textbf{(MSQ)} Which of the following options are correct? Select all that apply.
+\begin{enumerate}[label=(\alph*)]
+    \item Underfitted models generally have less bias and high variance.
+    \item A decision tree with the maximum possible length may lead to overfitting.
+    \item Weak learners are those whose performance is slightly better than the random classifier.
+    \item All the estimators in bagging can be trained parallelly.
+\end{enumerate}
+
+\hfill [Ans: b, c, d]
+
+\newpage
+\noindent 8. \textbf{Comprehension:} \\
+Consider a soft-margin SVM that has been trained on a dataset in $\mathbb{R}^2$. A subset of the data points and the decision boundary (solid line) is shown below:
+
+\vspace{0.5em}
+\noindent For each point, consider $\xi_i$ to represent the slack variable or the ``minimum bribe'' required to move the point onto the correct supporting hyperplane. Answer the given sub-questions based on the figure:
+
+\begin{center}
+    \includegraphics[width=0.52\textwidth]{w11_q8_plot.png}
+\end{center}
+
+\vspace{0.5em}
+\begin{enumerate}[label=(\roman*), itemsep=0.8em]
+    \item What is the value of $\xi_4$? \hfill [Ans: 1]
+
+    \item What is the value of $\xi_1$? \hfill [Ans: 0]
+
+    \item What is the value of $\xi_2$? \hfill [Ans: 0]
+
+    \item What is the value of $\xi_6$? \hfill [Ans: 2]
+
+    \item Which of the following is correct? \textbf{(MSQ)}
+    \begin{enumerate}[label=(\alph*)]
+        \item $\xi_7 > 2$
+        \item $1 < \xi_5 < 2$
+        \item $\xi_7 < 0$
+        \item $1 < \xi_7 < 2$
+    \end{enumerate}
+    \hfill [Ans: a, b]
+\end{enumerate}
+
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Apr 13 ET (QIM4)}}}
+\vspace{0.8em}
+
+\noindent 9. \textbf{(MSQ)} Let $w^*$, $\xi^*$ be the optimal primal solutions, and $\alpha^*$, $\beta^*$ be the optimal dual solutions of the soft-margin SVM problem. Select the options which are \textbf{always true}.
+\begin{enumerate}[label=(\alph*)]
+    \item If $\alpha_i^* = C$, the $i^{\text{th}}$ point is incorrectly classified by $w^*$.
+    \item If $\alpha_i^* = 0$, the $i^{\text{th}}$ point is correctly classified by $w^*$.
+    \item If the $i^{\text{th}}$ data point lies on one of the supporting hyperplanes, then $\alpha_i^* = 0$.
+    \item If the $i^{\text{th}}$ data point lies on one of the supporting hyperplanes, it does not pay any bribes.
+    \item If the $i^{\text{th}}$ data point lies between the supporting hyperplanes, it always pays a positive bribe.
+\end{enumerate}
+
+\hfill [Ans: b, d, e]
+
+\vspace{1.5em}
+
+\noindent 10. \textbf{(MCQ)} Weak learners used in the ensemble method typically perform slightly better than random guessing.
+\begin{enumerate}[label=(\alph*)]
+    \item TRUE
+    \item FALSE
+\end{enumerate}
+
+\hfill [Ans: a (TRUE)]
+
+\vspace{1.5em}
+
+\noindent 11. \textbf{Comprehension:} \\
+Consider a single iteration of the AdaBoost algorithm run on five sample points \\
+$\{x_1, x_2, x_3, x_4, x_5\}$ with labels $1$ or $-1$, starting with uniform weights. Two classifiers $h_1$ and $h_2$ predict the labels as shown in the below table:
+
+\vspace{0.5em}
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Data point} & \textbf{True label} & \textbf{Predicted label($h_1$)} & \textbf{Predicted label($h_2$)} \\
+\hline
+$x_1$ & $1$  & $-1$ & $1$  \\
+\hline
+$x_2$ & $-1$ & $1$  & $1$  \\
+\hline
+$x_3$ & $-1$ & $-1$ & $1$  \\
+\hline
+$x_4$ & $1$  & $1$  & $-1$ \\
+\hline
+$x_5$ & $-1$ & $-1$ & $1$  \\
+\hline
+\end{tabular}
+\end{center}
+\vspace{0.5em}
+
+\noindent Based on the above data, answer the given subquestions.
+
+\vspace{0.8em}
+\noindent\textbf{(i)} \textbf{(MCQ)} Which classifier has the lower training error?
+\begin{enumerate}[label=(\alph*)]
+    \item $h_1$
+    \item $h_2$
+\end{enumerate}
+
+\hfill [Ans: a ($h_1$)]
+
+\vspace{1em}
+\noindent\textbf{(ii)} \textbf{(MCQ)} The classifier with the lower training error rate is used in the next round of the AdaBoost algorithm. Determine the classifier $h^*$ obtained at the end of this round.
+\begin{enumerate}[label=(\alph*)]
+    \item $h^*(x) = sign(0.202 * h_2)$
+    \item $h^*(x) = sign(0.202 * h_1)$
+    \item $h^*(x) = sign(-0.69 * h_1)$
+    \item $h^*(x) = sign(-0.69 * h_2)$
+\end{enumerate}
+
+\hfill [Ans: b]
+
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Aug 31 ET (QDF4)}}}
+\vspace{0.8em}
+
+\noindent 12. \textbf{(MSQ)} Consider a 1D dataset which consists of 2 positive data points (points with label $1$) $\{1, 2\}$ and 3 negative data points (points with label $-1$) $\{-3, -2, -1\}$. Suppose that we want to learn a soft-margin linear SVM for this data set. Consider the formulation of the soft-margin SVM:
+\[
+\min_{w,\epsilon} \frac{1}{2}\|w\|^2 + C\sum_{i=1}^{n} \epsilon_i, \qquad C \geq 0
+\]
+\[
+\text{subject to } (w^T x_i)y_i + \epsilon_i \geq 1, \quad \forall i
+\]
+\[
+\epsilon_i \geq 0, \quad \forall i.
+\]
+
+Select the correct options from the following:
+\begin{enumerate}[label=(\alph*)]
+    \item Number of support vectors for $C = 0$ is 0.
+    \item Number of support vectors for $C = 0$ is 2.
+    \item Number of support vectors for $C = \infty$ is 5.
+    \item Number of support vectors for $C = \infty$ is 2.
+\end{enumerate}
+
+\hfill [Ans: a, d]
+
+\vspace{1.5em}
+
+\noindent 13. \textbf{(SA)} A random forest model consists of three decision trees. For a given test point, each tree outputs the following class probabilities for class $+1$ and class $-1$:
+\begin{align*}
+    \text{Tree 1:} \quad & P(+1) = 0.7, \quad P(-1) = 0.3 \\
+    \text{Tree 2:} \quad & P(+1) = 0.4, \quad P(-1) = 0.6 \\
+    \text{Tree 3:} \quad & P(+1) = 0.8, \quad P(-1) = 0.2
+\end{align*}
+
+The random forest predicts the final label by averaging the class probabilities across the trees and selecting the class with the higher average probability. What is the final predicted label for the test point? (Give the answer as $1$ for class $+1$ or $-1$ for class $-1$.)
+
+\hfill [Ans: 1]
+
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Dec 18 ET}}}
+\vspace{0.8em}
+
+\noindent 14. \textbf{(MSQ)} In a random forest classifier with $p$ total features, each split is chosen by evaluating a randomly selected subset of $m$ features. Consider how changing $m$ affects the behavior of the forest. Which of the following statements are correct?
+\begin{enumerate}[label=(\alph*)]
+    \item Increasing $m$ reduces the correlation between any two trees in the forest.
+    \item Decreasing $m$ reduces the correlation between any two trees in the forest.
+    \item If $m$ is too small, individual trees may underfit the data.
+    \item Increasing $m$ always decreases the variance of the random forest model.
+    \item Decreasing $m$ makes trees more similar to each other.
+\end{enumerate}
+
+\hfill [Ans: b, c]
+
+\vspace{1.5em}
+
+\noindent 15. \textbf{Comprehension:} \\
+Consider the following one-dimensional dataset with binary labels $y \in \{+1, -1\}$.
+
+\vspace{0.5em}
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Points} & $x$ & $y$ \\
+\hline
+1 & 1 & $+1$ \\
+\hline
+2 & 2 & $+1$ \\
+\hline
+3 & 3 & $-1$ \\
+\hline
+4 & 4 & $-1$ \\
+\hline
+5 & 5 & $+1$ \\
+\hline
+\end{tabular}
+\end{center}
+\vspace{0.5em}
+
+\noindent AdaBoost uses decision stumps as weak learners. Assume the initial distribution of the dataset assigns equal weights to all data points, i.e.,
+\[
+D_0(i) = \frac{1}{5}, \quad \text{for } i = 1, 2, 3, 4, 5.
+\]
+At iteration $t = 1$, AdaBoost chooses the decision stump
+\[
+h_1(x) = \begin{cases} +1, & x < 3, \\ -1, & x \geq 3. \end{cases}
+\]
+
+\noindent Based on the above data, answer the given subquestions.
+
+\vspace{0.8em}
+\noindent\textbf{(i)} \textbf{(MCQ)} Which point will be misclassified by the first decision stump?
+\begin{enumerate}[label=(\alph*)]
+    \item Points 4
+    \item Points 5
+    \item Points 3
+    \item Points 1
+\end{enumerate}
+
+\hfill [Ans: b]
+
+\vspace{1em}
+\noindent\textbf{(ii)} \textbf{(MSQ)} After AdaBoost updates the sample weights for iteration $t = 2$, which pair of points will have the smallest (and equal) weights while training the second stump $h_2$?
+\begin{enumerate}[label=(\alph*)]
+    \item Points 1 and 2
+    \item Points 3 and 4
+    \item Points 3 and 5
+    \item Points 1 and 5
+\end{enumerate}
+
+\hfill [Ans: a, b]
+
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 May 06 ET}}}
+\vspace{0.8em}
+
+\noindent 16. \textbf{(MCQ)} Which of the following statements is correct?
+\begin{enumerate}[label=(\alph*)]
+    \item Bagging reduces variance, Boosting reduces bias
+    \item Bagging reduces bias, Boosting reduces variance
+    \item Both reduce only variance
+    \item Both reduce only bias
+\end{enumerate}
+
+\hfill [Ans: a]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 Sep 13 ET}}}
+\vspace{0.8em}
+
+\noindent 17. \textbf{(MCQ)} For an optimal soft-margin SVM solution (no bias term), a training point satisfies $0 < \alpha_i^* < C$. Here $\xi_i$ denotes the slack variable for this point, and $\beta_i$ is the Lagrange multiplier on the constraint $\xi_i \geq 0$. Which statement is necessarily true?
+\begin{enumerate}[label=(\alph*)]
+    \item The point is misclassified by $w^*$.
+    \item $\xi_i^* > 0$.
+    \item $y_i(w^{*\top} x_i) = 1$ and $\xi_i^* = 0$.
+    \item $\beta_i^* = 0$.
+\end{enumerate}
+
+\hfill [Ans: c]
+
+\vspace{1.5em}
+
+\noindent 18. \textbf{(SA)} \textit{Note: coordinates of $x_1$ vector are intentionally not provided.}
+
+Consider a soft-margin SVM for binary classification in $\mathbb{R}^3$ with \textbf{no bias term} and regularisation parameter $C = 10$. The training set has three points:
+\[
+x_1,\,(y_1 = +1), \quad x_2 = (0.2,\,0.3,\,0.4),\,(y_2 = +1), \quad x_3 = (0.15,\,0.28,\,0.35),\,(y_3 = -1).
+\]
+At the optimal solution $w^*$ the margin positions are
+\begin{align*}
+    y_1(w^{*\top} x_1) &= 1.5, \\
+    y_2(w^{*\top} x_2) &= 0.36, \\
+    y_3(w^{*\top} x_3) &= -0.306.
+\end{align*}
+Compute the perpendicular distance between the two margin hyperplanes $w^\top x = +1$ and $w^\top x = -1$. \textit{(Round to 2 decimal places.)}
+
+\hfill [Ans: 2.71 to 2.73]
+
+\vspace{1.5em}
+
+\noindent 19. \textbf{(MSQ)} Which of the following statements about bagging are correct?
+\begin{enumerate}[label=(\alph*)]
+    \item Bagging reduces the variance of the ensemble's prediction.
+    \item Bagging substantially reduces the bias of the base learner.
+    \item Bagging tends to help most when the base learners are diverse (weakly correlated with one another).
+    \item Bagging tends to help most with high-variance, low-bias base learners such as deep, unpruned decision trees.
+    \item Averaging all base learner reduces variance, if every base learner produces identical predictions.
+\end{enumerate}
+
+\hfill [Ans: a, c, d]
+
+\end{document}

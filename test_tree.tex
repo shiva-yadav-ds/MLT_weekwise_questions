@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{tikz}
+\usepackage{xcolor}
+\begin{document}
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=3.2cm, level distance=1.4cm},
+    level 2/.style={sibling distance=2.0cm, level distance=1.4cm},
+    every node/.style={align=center},
+    decision/.style={draw=purple!70!black, rectangle, minimum height=0.7cm, minimum width=1.5cm, fill=purple!6, text=black},
+    leaf/.style={draw=purple!70!black, rectangle, minimum height=0.7cm, minimum width=0.8cm, fill=purple!6, text=black},
+    branch/.style={fill=gray!20, inner sep=2pt, font=\small, text=black},
+    edge from parent/.style={draw=black!80, thick, ->}
+]
+\node[decision] { < 0.5$}
+    child {
+        node[decision] { > 0.5$}
+        child {
+            node[leaf] {bash$}
+            edge from parent node[branch, left=3pt] {Yes}
+        }
+        child {
+            node[leaf] {$}
+            edge from parent node[branch, right=3pt] {No}
+        }
+        edge from parent node[branch, left=3pt] {Yes}
+    }
+    child {
+        node[leaf] {$}
+        edge from parent node[branch, right=3pt] {No}
+    };
+\end{tikzpicture}
+\end{center}
+\end{document}

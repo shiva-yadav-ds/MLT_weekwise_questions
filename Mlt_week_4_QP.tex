@@ -1,0 +1,406 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+
+\usepackage{hyperref}
+\hypersetup{
+    pdfauthor={SHIVA YADAV},
+    pdftitle={IITM BS MLT - Week 4 Practice Questions},
+    pdfsubject={Machine Learning Techniques (Roll No: 25f1000035)},
+    pdfkeywords={IIT Madras, Machine Learning Techniques, MLT, Week 4, 25f1000035, Shiva Yadav},
+    pdfcreator={SHIVA YADAV (25f1000035)}
+}
+
+% Set text color to black
+\color{black}
+
+% Page style configuration
+\pagestyle{fancy}
+\fancyhf{} % Clear header and footer
+\fancyfoot[R]{\textcolor{gray!60}{\small 25f1000035}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Ensure footer appears on first page too
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[R]{\textcolor{gray!60}{\small 25f1000035}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\begin{document}
+
+\begin{center}
+    {\huge \textsf{\textbf{Week\_4\_mlt\_questions}}}
+\end{center}
+\vspace{1em}
+
+\noindent{\Large \textsf{\textbf{Jan 2024 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 1. \textbf{Comprehension:} \\
+Assume that you have a dataset of six points $\{x_1, x_2, x_3, x_4, x_5, x_6\}$, all of which are non-negative. You hypothesise that the data points are iid random variables with the following density:
+\[
+f(x; \lambda) = \begin{cases}
+\lambda e^{-\lambda x}, & x \ge 0 \\
+0, & x < 0
+\end{cases}
+\]
+Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item What is the log-likelihood of this dataset under this distribution? $\ln$ represents the natural logarithm or $\log_e$.
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+        \item $\displaystyle \prod_{i=1}^6 \lambda e^{-\lambda x_i}$
+        \item $\displaystyle \sum_{i=1}^6 \lambda e^{-\lambda x_i}$
+        \item $\displaystyle \prod_{i=1}^6 [\ln(\lambda) - \lambda x_i]$
+        \item $\displaystyle \sum_{i=1}^6 [\ln(\lambda) - \lambda x_i]$
+    \end{enumerate}
+    \hfill [Ans: d]
+
+    \item You are given the actual values of these observations:
+    \[
+    x_1 = 1, \quad x_2 = 2, \quad x_3 = 3, \quad x_4 = 4, \quad x_5 = 5, \quad x_6 = 6
+    \]
+    What is the maximum likelihood estimate for $\lambda$? Enter your answer correct to three decimal places.
+    \vspace{0.3em}
+
+    \hfill [Ans: 0.25 to 0.35]
+\end{enumerate}
+
+\newpage
+\noindent 2. For the given Beta distribution, choose the correct option. (MSQ)
+
+\begin{center}
+    \includegraphics[width=0.35\textwidth]{q2_plot.png}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Red line denotes the mean for the given Beta distribution, i.e. $\text{mean} = \frac{2}{7}$
+    \item Green line denotes the mean for the given Beta distribution, i.e. $\text{mean} = \frac{2}{7}$
+    \item Red line denotes the mode for the given Beta distribution, i.e. $\text{mode} = \frac{1}{5}$
+    \item Green line denotes the mode for the given Beta distribution, i.e. $\text{mode} = \frac{1}{5}$
+\end{enumerate}
+\hfill [Ans: b, c]
+\vspace{1.5em}
+
+\noindent 3. Consider a dataset with 100 total data points. Each data point is classified as either type A or type B. We model this using a Bernoulli distribution, where $p$ is the probability of a data point being type A. If the maximum likelihood estimate (MLE) of $p$ based on the dataset is 0.4, how many data points of type B are there in this dataset?
+\vspace{0.3em}
+
+\hfill [Ans: 60]
+
+\newpage
+\noindent{\Large \textsf{\textbf{May 2024 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 4. The EM algorithm is run on a dataset of 100 points modeled using a GMM with three components. Let $\lambda_k^i$ be the values obtained in the E-step in the final iteration. Here, $i$ is the index of the data-point and $k$ is the index of a component. Also, let $\pi_1 = 0.3, \pi_2 = 0.5, \pi_3 = 0.2$ be the estimates of the mixture probabilities. $x_p$ represent one of the data-points, for some constant $p$. If $\lambda_1^p + \lambda_3^p = 0.2$, what is the probability that the second component generated $x_p$ given that we have seen the data-point?
+\vspace{0.3em}
+
+\hfill [Ans: 0.8]
+\vspace{1.5em}
+
+\noindent 5. \textbf{Comprehension:} \\
+In the context of Bayesian estimation, consider a Beta prior for the parameter $p$ of a Bernoulli distribution:
+\[
+p \sim \text{Beta}(4, 3)
+\]
+The dataset has 8 ones and 5 zeros.
+
+\noindent Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item What is the posterior?
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+        \item $\text{Beta}(12, 8)$
+        \item $\text{Beta}(11, 7)$
+        \item $\text{Br}(0.5)$
+        \item $\text{Beta}(8, 5)$
+    \end{enumerate}
+    \hfill [Ans: a]
+
+    \item If we use the expected value of the posterior as a point-estimate for the parameter of the Bernoulli distribution, what is $\hat{p}$?
+    \vspace{0.3em}
+
+    \hfill [Ans: 0.6]
+\end{enumerate}
+
+\newpage
+\noindent 6. \textbf{Comprehension:} \\
+Consider a dataset of $n$ data-points all of which are non-negative integers. These data-points are sampled from a Poisson distribution, whose probability mass function is given below:
+\[
+f(x; \lambda) = \frac{e^{-\lambda} \lambda^x}{x!}, \quad \lambda > 0
+\]
+Here $\lambda$ is a parameter.
+
+\noindent Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item Find the log-likelihood of the dataset under this distribution.
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+        \item $\displaystyle \sum_{i=1}^n [-\lambda + x_i \log \lambda - \log(x_i!)]$
+        \item $\displaystyle \prod_{i=1}^n \frac{e^{-\lambda} \lambda^{x_i}}{x_i!}$
+        \item $\displaystyle \sum_{i=1}^n [-\lambda + \lambda \log x_i - \log(x_i!)]$
+        \item $\displaystyle \prod_{i=1}^n [-\lambda + x_i \log \lambda - \log(x_i!)]$
+    \end{enumerate}
+    \hfill [Ans: a]
+
+    \item Consider a dataset that has 25 data-points. The data-point $x_i$ and its frequency is given in the following table:
+    \begin{center}
+    \begin{tabular}{|c|c|}
+    \hline
+    $x_i$ & Frequency \\
+    \hline
+    0 & 1 \\
+    1 & 4 \\
+    2 & 6 \\
+    3 & 9 \\
+    4 & 5 \\
+    \hline
+    \end{tabular}
+    \end{center}
+    In case the table is not clear: the value 0 appears once in the dataset, the value 1 appears four times in the dataset, and so on. Find the maximum likelihood estimate for the parameter $\lambda$ of the Poisson distribution given this dataset.
+    \vspace{0.3em}
+
+    \hfill [Ans: 2.52]
+\end{enumerate}
+
+\newpage
+\noindent{\Large \textsf{\textbf{Sep 2024 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 7. Let $X_1, X_2, \dots, X_n$ be $n$ i.i.d. samples with parameter $\theta$, which follows one of the following PDFs:
+
+\noindent For $\theta = -1$, we have
+\[
+f(x \mid \theta) = \begin{cases}
+5x^4, & \text{if } 0 < x < 1 \\
+0, & \text{otherwise}
+\end{cases}
+\]
+
+\noindent For $\theta = 1$, we have
+\[
+f(x \mid \theta) = \begin{cases}
+1, & \text{if } 0 < x < 1 \\
+0, & \text{otherwise}
+\end{cases}
+\]
+Suppose we wish to find the maximum likelihood estimate of $\theta$, then which among the following are true? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item If $\displaystyle \prod_{i=1}^n 5x_i^4 < 1$, then $\hat{\theta}_{MLE} = 1$
+    \item If $\displaystyle \prod_{i=1}^n 5x_i^4 > 1$, then $\hat{\theta}_{MLE} = 1$
+    \item If $\displaystyle \prod_{i=1}^n 5x_i^4 < 1$, then $\hat{\theta}_{MLE} = -1$
+    \item If $\displaystyle \prod_{i=1}^n 5x_i^4 > 1$, then $\hat{\theta}_{MLE} = -1$
+\end{enumerate}
+\hfill [Ans: a, d]
+\vspace{1.5em}
+
+\noindent 8. Consider a GMM for 5 points:
+\[
+x_1 = 1, \quad x_2 = 1.2, \quad x_3 = 2, \quad x_4 = 1.5, \quad x_5 = 0.5
+\]
+At some time-step in the EM algorithm, following are the values of $\lambda_k^i$ for the $k$-th mixture after the E-step:
+\[
+\lambda_k^1 = 0.3, \quad \lambda_k^2 = 0.1, \quad \lambda_k^3 = 2.5, \quad \lambda_k^4 = 0.6, \quad \lambda_k^5 = 0.8
+\]
+What is the estimate of $\mu_k$ after the M-step? Enter your answer correct to two decimal places.
+\vspace{0.3em}
+
+\hfill [Ans: 1.50 to 1.60]
+\vspace{1.5em}
+
+\noindent 9. Consider a dataset with 100 total data points. Each data point is classified as either type A or type B. We model this using a Bernoulli distribution, where $p$ is the probability of a data point being type A. If the maximum likelihood estimate (MLE) of $p$ based on the dataset is 0.4, how many data points of type B are there in this dataset?
+\vspace{0.3em}
+
+\hfill [Ans: 60]
+
+\newpage
+\noindent{\Large \textsf{\textbf{Jan 2025 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 10. Suppose you toss a coin four times and observe no heads. You then give the coin to your friend, who tosses it until the first head occurs. Your friend tosses the coin a total of five times. Let $p$ denote the probability that the coin comes up heads. Find the maximum likelihood estimate of $p$.
+\vspace{0.3em}
+
+\hfill [Ans: 0.10 to 0.12]
+\vspace{1.5em}
+
+\noindent 11. Suppose we fit a Gaussian Mixture Model with $K = 2$ for the following dataset:
+\[
+D = \{x_1 = 1, x_2 = 3, x_3 = 2, x_4 = 5\}.
+\]
+At the beginning of the $t$-th time step of the EM algorithm, we have $\theta^{(t)}$ as follows:
+\begin{align*}
+\pi_1 &= 0.5, \quad \pi_2 = 0.5 \\
+\mu_1 &= 1, \quad \mu_2 = 3 \\
+\sigma_1^2 &= 1, \quad \sigma_2^2 = 1
+\end{align*}
+What is the probability that $x_1$ belongs to the first component? Enter the answer correct to two decimal places.
+\vspace{0.3em}
+
+\hfill [Ans: 0.86 to 0.90]
+\vspace{1.5em}
+
+\noindent 12. \textbf{Comprehension:} \\
+Suppose that 100 items are sampled from a manufacturing process and 10 are found to be defective. Let $p$ denote the proportion of defective items. Assume that the prior distribution for $p$ is $\text{Beta}(1, 1)$.
+
+\noindent Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item Select the correct options from the following:
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+        \item Posterior distribution for $p$ is $\text{Beta}(91, 11)$.
+        \item Posterior distribution for $p$ is $\text{Beta}(11, 91)$.
+        \item Posterior distribution for $p$ is $\text{Bernoulli}(0.1)$.
+        \item Posterior distribution for $p$ is $\text{Bernoulli}(0.9)$.
+    \end{enumerate}
+    \hfill [Ans: b]
+
+    \item Find the posterior mean. Enter the answer correct to two decimal places.
+    \vspace{0.3em}
+
+    \hfill [Ans: 0.10 to 0.11]
+\end{enumerate}
+
+\newpage
+\noindent{\Large \textsf{\textbf{May 2025 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 13. You are presented with a dataset that has latent variables that influences your data. You are asked to use Expectation-Maximization algorithm to best capture the data. How would you define the steps in the EM (Expectation and Maximization) algorithm?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item E-step: Estimate the latent variables in the dataset, M-step: Maximize the likelihood over the model parameters.
+    \item E-step: Estimate the number of latent variables in the dataset, M-step: Maximize the likelihood over the model parameters.
+    \item E-step: Estimate the likelihood over the model parameters, M-step: Maximize the number of latent variables in the dataset.
+    \item E-step: Estimate the likelihood over the model parameters, M-step: Maximize the number of parameters in the model.
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\noindent 14. Which of the following statements is/are true? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item EM algorithm converges to a global optimum.
+    \item Lloyd's algorithm converges to a local optimum.
+    \item Poor initialization does not affect the clusters produced by EM algorithm.
+    \item Poor initialization leads to a slower convergence of Lloyd's algorithm.
+    \item Lloyd's algorithm is sensitive to the number of clusters ($k$).
+\end{enumerate}
+\hfill [Ans: b, d, e]
+\vspace{1.5em}
+
+\noindent 15. Let $X_1, X_2, \dots, X_n$ be an i.i.d. sample drawn from a Pareto distribution with the following probability density function:
+\[
+f(x \mid \theta) = \theta x^{-\theta - 1}, \quad x \ge 1, \quad \theta > 1.
+\]
+You are given the following sample of 5 observations:
+\[
+X = \{2.5, 1.8, 3.2, 2.0, 2.7\}.
+\]
+What is the maximum likelihood estimator of $\theta$ for the above sample? Enter the answer correct to three decimal places.
+\vspace{0.3em}
+
+\hfill [Ans: 1.147 to 1.150]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Apr 28 ET}}}
+\vspace{0.8em}
+
+\noindent 16. Consider a dataset of $n$ observations $\{x_1, x_2, \dots, x_n\}$, where each $x_i$ follows a Bernoulli distribution with parameter $p$, i.e., $x_i \sim \text{Bernoulli}(p)$ for $i = 1, 2, \dots, n$. However, you have reason to believe that the parameter $p$ might differ for two distinct groups within the dataset. You suspect that there are two groups in the dataset, each with its own parameter ($p_1$ and $p_2$). Now, develop an algorithm to estimate the parameters $p_1$ and $p_2$ using maximum likelihood estimation. Then, apply your algorithm to a dataset with the following observations and corresponding group labels: $\{0, 1, 1, 0, 1\}$ and $\{1, 0, 1, 0, 1\}$ for group 1 and group 2 respectively.
+
+\noindent Calculate the maximum likelihood estimates of $p_1$ and rounded to two decimal places.
+\vspace{0.3em}
+
+\hfill [Ans: 0.6]
+\vspace{1.5em}
+
+\noindent{\Large \textsf{\textbf{2024 Sep 01 ET}}}
+\vspace{0.8em}
+
+\noindent 17. Consider a dataset for an unsupervised learning problem in which each data-point is either 1 or 0. This dataset is modeled using a Bernoulli distribution with parameter $p$. The MLE for $p$ is 0.25. If the number of ones in the dataset is 10, find the number of zeros.
+\vspace{0.3em}
+
+\hfill [Ans: 30]
+\vspace{1.5em}
+
+\noindent{\Large \textsf{\textbf{2024 Dec 22 ET}}}
+\vspace{0.8em}
+
+\noindent 18. A train running between two stations A and B will be late on any day by a random amount $X$, where $X \sim \text{Uniform}[0, \theta]$. Suppose the train is late by random amounts (in minutes)
+\[
+10, 55, 17, 20, 49, 51, 15, 4, 32, 35
+\]
+independently on 10 days. Consider a $\text{Uniform}[0, 60]$ prior for the parameter $\theta$. Find the maximum aposteriori (MAP) estimate of $\theta$.
+
+\noindent Recall that $\hat{\theta}_{MAP} = \arg\max_\theta f(\theta \mid \{X_1, \dots, X_n\})$, where $f$ is the posterior distribution.
+\vspace{0.3em}
+
+\hfill [Ans: 55]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Apr 13 ET}}}
+\vspace{0.8em}
+
+\noindent 19. A coin is flipped 1000 times, and it lands on heads 150 times. You use a $\text{Beta}(10, 40)$ prior to estimate the true probability of heads. Given these observations, calculate the posterior mean of the probability of heads. Enter the answer correct to three decimal places.
+
+\noindent Note:
+\begin{itemize}[itemsep=2pt, topsep=2pt]
+    \item Pdf of Beta distribution is $f(\theta; \alpha, \beta) = \frac{\theta^{\alpha - 1}(1-\theta)^{\beta - 1}}{B(\alpha, \beta)}$, $0 \le \theta \le 1, \alpha, \beta \ge 0$, where $B(\alpha, \beta)$ is the Beta function.
+    \item The mean of the Beta distribution is: $E[\theta] = \frac{\alpha}{\alpha + \beta}$.
+\end{itemize}
+\vspace{0.3em}
+
+\hfill [Ans: 0.148 to 0.154]
+\vspace{1.5em}
+
+\noindent{\Large \textsf{\textbf{2025 Aug 31 ET}}}
+\vspace{0.8em}
+
+\noindent 20. A machine's lifetime (in hours) is modeled as a random variable $X \sim \text{Exponential}(\lambda)$. Suppose the observed lifetimes (in hours) of the machine over 8 trials are:
+\[
+5.2, \quad 0.8, \quad 3.4, \quad 2.5, \quad 1.1, \quad 4.0, \quad 6.3, \quad 2.9
+\]
+Assume that the parameter $\lambda$ has a prior distribution given by $\lambda \sim \text{Uniform}(0, 2)$. Find the maximum a posteriori (MAP) estimate of $\lambda$. Enter the answer correct to two decimal places.
+
+\noindent Recall that:
+\[
+\hat{\lambda}_{\text{MAP}} = \arg\max_\lambda f(\lambda \mid \{X_1, \dots, X_n\}),
+\]
+where $f$ is the posterior distribution.
+\vspace{0.3em}
+
+\hfill [Ans: 0.28 to 0.34]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Dec 18 ET}}}
+\vspace{0.8em}
+
+\noindent 21. Suppose we have a $\text{Uniform}(1, 10)$ prior for the parameter $\theta$. Then, the value of the maximum likelihood estimate (MLE) is equal to the value of the maximum a posteriori (MAP) estimate.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item True
+    \item False
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\noindent{\Large \textsf{\textbf{2026 May 06 ET}}}
+\vspace{0.8em}
+
+\noindent 22. A coin is flipped 100 times, and it lands on heads 60 times. You use a $\text{Beta}(10, 40)$ prior to estimate the true probability of heads. Given these observations, calculate the posterior mean of the probability of heads. Enter the answer correct to three decimal places.
+
+\noindent Note:
+\begin{itemize}[itemsep=2pt, topsep=2pt]
+    \item Pdf of Beta distribution is $f(\theta; \alpha, \beta) = \frac{\theta^{\alpha - 1}(1-\theta)^{\beta - 1}}{B(\alpha, \beta)}$, $0 \le \theta \le 1, \alpha, \beta \ge 0$, where $B(\alpha, \beta)$ is the Beta function.
+    \item The mean of the Beta distribution is: $E[\theta] = \frac{\alpha}{\alpha + \beta}$.
+\end{itemize}
+\vspace{0.3em}
+
+\hfill [Ans: 0.44 to 0.49]
+
+\end{document}
