@@ -1,0 +1,6 @@
+# Crawlers read robots.txt at the HOST ROOT, not a project subdirectory.
+# For GitHub project Pages, submit this sitemap directly in Search Console.
+User-agent: *
+Allow: /
+
+Sitemap: https://shiva-yadav-ds.github.io/MLT_weekwise_questions/sitemap.xml

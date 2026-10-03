@@ -68,28 +68,14 @@ function init() {
  * Render Centered Week Cards (6 Left, 6 Right List, no duplicate titles)
  */
 function renderCenterGallery() {
-  weeksGrid.innerHTML = "";
-  WEEKS_DATA.forEach(week => {
-    const card = document.createElement("div");
-    card.className = "week-card";
-    card.setAttribute("data-week-id", week.id);
-    card.innerHTML = `
-      <div class="week-card-left">
-        <span class="week-index">${week.id < 10 ? '0' + week.id : week.id}</span>
-        <span class="week-label">Week-${week.id}</span>
-      </div>
-      <div class="week-card-right">
-        <span class="card-format-tag">PDF</span>
-        <span class="week-open-arrow" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </span>
-      </div>
-    `;
-    card.addEventListener("click", () => selectWeek(week.id));
-    weeksGrid.appendChild(card);
+  // Links and their text are rendered in HTML so they work without JavaScript.
+  weeksGrid.querySelectorAll("a[data-week-id]").forEach(card => {
+    card.addEventListener("click", event => {
+      // Preserve normal new-tab behavior and the dedicated week overview URL.
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      selectWeek(Number(card.dataset.weekId));
+    });
   });
 }
 
@@ -181,6 +167,7 @@ function selectWeek(weekId) {
   // Update PDF viewer
   pdfFrame.src = `${week.pdf}#view=FitH&toolbar=1`;
   currentWeekTitle.textContent = `Week-${week.id}`;
+  pdfFrame.title = `IITM MLT Week ${week.id} questions and answer key`;
 
   // Update active state in Drawer buttons
   document.querySelectorAll("[data-nav-week-id]").forEach(btn => {
@@ -215,7 +202,7 @@ function returnToCenter() {
   document.body.classList.remove("pdf-active");
   appViewport.classList.remove("state-split");
   currentWeekId = null;
-  pdfFrame.src = "";
+  pdfFrame.removeAttribute("src");
 
   // Reset active classes
   document.querySelectorAll("[data-nav-week-id]").forEach(btn => btn.classList.remove("active"));

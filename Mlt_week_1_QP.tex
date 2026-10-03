@@ -229,7 +229,7 @@ Based on the above data, answer the given subquestions.
 \noindent{\Large \textsf{\textbf{May 2025 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 14. Consider a dataset $X$ of shape $(d, n)$, with $d > n$. The $k$-th principal component of the dataset can be written as $\mathbf{w}_k = \sum_{i=1}^n \alpha_i \mathbf{x}_i$, where the vector $\mathbf{x}_i$ is the $i$-th data point. The $k$-th largest eigenvalue and the corresponding eigenvector of $X^T X$ are $10$ and $\left[ \frac{\sqrt{2}}{\sqrt{54}}, \, \frac{\sqrt{3}}{\sqrt{54}}, \, \frac{\sqrt{4}}{\sqrt{54}}, \, \frac{\sqrt{6}}{\sqrt{54}} \right]^T$, respectively. What will be the value of $\alpha_2$? Enter the answer correct to two decimal places.
+\noindent 14. Consider a dataset $X$ of shape $(d, n)$, with $d > n$. The $k$-th principal component of the dataset can be written as $\mathbf{w}_k = \sum_{i=1}^n \alpha_i \mathbf{x}_i$, where the vector $\mathbf{x}_i$ is the $i$-th data point. The $k$-th largest eigenvalue and the corresponding eigenvector of $X^T X$ are $10$ and $\left[ \frac{2}{\sqrt{54}}, \, \frac{3}{\sqrt{54}}, \, \frac{4}{\sqrt{54}}, \, \frac{6}{\sqrt{54}} \right]^T$, respectively. What will be the value of $\alpha_2$? Enter the answer correct to two decimal places.
 
 \hfill [Ans: 0.12 to 0.13]
 \vspace{1.5em}
@@ -380,6 +380,412 @@ compute the variance captured along the first principal component.
     \item 3
     \item 4
     \item 6
+\end{enumerate}
+\hfill [Ans: c]
+
+% Additional non-duplicate questions from MLT- Week 1 PYQs.pdf.
+% Existing questions 1--24 are retained above without modification.
+\newpage
+\noindent{\Large \textsf{\textbf{Oct 2022 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 25. Let $X$ be a data matrix of shape $(d, n)$ for a centered dataset. The first principal component of the dataset is $\left[\frac{\sqrt{5}}{2},\,\frac{2}{3}\right]^T$. What will the scalar proxy of the point $[2, 3]^T$ be on the first principal component?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\frac{2\sqrt{5}}{3} + 6$
+    \item $\frac{2\sqrt{5} + 2}{3}$
+    \item $\frac{2\sqrt{5}}{9} + 2$
+    \item $\frac{2\sqrt{5}}{3} + 2$
+\end{enumerate}
+\hfill [Ans: d]
+\vspace{1.5em}
+
+\noindent 26. Consider a centered dataset of 100 points in $\mathbb{R}^{10}$. Standard PCA is performed on this dataset. Consider the following ratio:
+\[
+\theta = \frac{\text{variance along the first principal component}}{\text{sum of variances along all ten principal components}}.
+\]
+What is the minimum value of $\theta$?
+
+\hfill [Ans: 0.1]
+\vspace{1.5em}
+
+\noindent 27. Consider a centered dataset of 1000 points in $\mathbb{R}^{10}$. Standard PCA is performed on this dataset. What is the maximum number of principal components that can be retained so that the compression ratio does not fall below 1.64? The compression ratio is defined as:
+\[
+\frac{\text{size of original dataset}}{\text{size of reconstructed dataset}}.
+\]
+Assume that each real number occupies one unit of storage space. Note that we are interested in the reconstructions and not just in the scalar projections. So, the reconstructed dataset will also be in $\mathbb{R}^{10}$.
+
+\hfill [Ans: 6]
+
+\newpage
+\noindent 28. \textbf{Comprehension:} \\
+Consider a dataset that has 4 points in $\mathbb{R}^2$ that lie on a line passing through the origin:
+\[
+D = \left\{\begin{bmatrix}-4 \\ -2\end{bmatrix},\,
+\begin{bmatrix}-2 \\ -1\end{bmatrix},\,
+\begin{bmatrix}2 \\ 1\end{bmatrix},\,
+\begin{bmatrix}4 \\ 2\end{bmatrix}\right\}.
+\]
+Based on the above data, answer the given subquestions.
+\vspace{0.3em}
+\begin{enumerate}[label=\roman*., itemsep=0.4em]
+    \item Is this dataset centered?
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=2pt]
+        \item Yes
+        \item No
+    \end{enumerate}
+    \hfill [Ans: a]
+
+    \item Choose all representatives $\mathbf{w}$ for this dataset such that $\|\mathbf{w}\| = 1$. (MSQ)
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=2pt]
+        \item $\frac{1}{\sqrt{5}}\begin{bmatrix}2 \\ 1\end{bmatrix}$
+        \item $\frac{1}{\sqrt{5}}\begin{bmatrix}-2 \\ -1\end{bmatrix}$
+        \item $\begin{bmatrix}-2 \\ -1\end{bmatrix}$
+        \item $\begin{bmatrix}4 \\ 2\end{bmatrix}$
+    \end{enumerate}
+    \hfill [Ans: a, b]
+
+    \item If standard PCA is performed on this dataset, what is the variance along the first principal component?
+
+    \hfill [Ans: 12.5]
+
+    \item If standard PCA is performed on this dataset, what is the variance along the second principal component?
+
+    \hfill [Ans: 0]
+\end{enumerate}
+
+\newpage
+\noindent{\Large \textsf{\textbf{Jul 2023 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 29. Select all true statements regarding standard PCA applied on a centered dataset. (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item The variance of the dataset along the first principal component is maximum.
+    \item The variance of the dataset along the first principal component is minimum.
+    \item The first principal component is the unit norm eigenvector corresponding to the largest eigenvalue of the covariance matrix.
+    \item The first principal component is the unit norm eigenvector corresponding to the smallest eigenvalue of the covariance matrix.
+\end{enumerate}
+\hfill [Ans: a, c]
+\vspace{1.5em}
+
+\noindent 30. Consider a dataset of 2000 points all of which lie in $\mathbb{R}^{30}$. If all these points lie in a four-dimensional low subspace then after applying the PCA algorithm which of the following statements is/are true? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item The covariance matrix corresponding to this dataset has 30 non-zero eigenvalues.
+    \item The covariance matrix corresponding to this dataset has only four non-zero eigenvalues.
+    \item The residues will become zero after four rounds.
+    \item By utilizing four principal component vectors and their corresponding coefficients, we have the ability to reconstruct the complete dataset using representatives.
+\end{enumerate}
+\hfill [Ans: b, c, d]
+\vspace{1.5em}
+
+\noindent 31. \textbf{Comprehension:} \\
+Standard PCA has been performed on a centered dataset in $\mathbb{R}^3$. The first two principal components are given below:
+\[
+\mathbf{w}_1 = \frac{1}{\sqrt{5}}\begin{bmatrix}1 \\ 0 \\ 2\end{bmatrix},\quad
+\mathbf{w}_2 = \frac{1}{\sqrt{6}}\begin{bmatrix}-2 \\ 1 \\ 1\end{bmatrix}.
+\]
+Consider the following data point in the dataset: $[1\quad 2\quad 1]^T$. $(a, b)$ is the representation of this point in the coordinate system formed by the two principal components given above. The first and second coordinates correspond to PC-1 and PC-2 respectively. Based on the above data, answer the given subquestions.
+\vspace{0.3em}
+\begin{enumerate}[label=\roman*., itemsep=0.4em]
+    \item What is the value of $a$? Enter your answer correct to three decimal places.
+
+    \hfill [Ans: 1.342]
+
+    \item What is the value of $b$? Enter your answer correct to two decimal places.
+
+    \hfill [Ans: 0.41]
+\end{enumerate}
+
+\newpage
+\noindent{\Large \textsf{\textbf{Oct 2023 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 32. Which of the following statements are true regarding applying standard PCA on a centered dataset? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item The variance of the dataset along the first principal component is maximum.
+    \item Eigenvectors are always orthogonal to each other in PCA.
+    \item The first principal component is the eigenvector corresponding to the largest eigenvalue of the covariance matrix.
+    \item The first principal component is the eigenvector corresponding to the smallest eigenvalue of the covariance matrix.
+\end{enumerate}
+\hfill [Ans: a, b, c]
+\vspace{1.5em}
+
+\noindent 33. Consider a dataset that has 4 points in $\mathbb{R}^2$ that lie on a line passing through the origin:
+\[
+D = \left\{\begin{bmatrix}-10 \\ -30\end{bmatrix},\,
+\begin{bmatrix}-5 \\ -15\end{bmatrix},\,
+\begin{bmatrix}5 \\ 15\end{bmatrix},\,
+\begin{bmatrix}10 \\ 30\end{bmatrix}\right\}.
+\]
+If normal PCA is performed on this dataset, what is the variance along the first principal component?
+
+\hfill [Ans: 625]
+\vspace{1.5em}
+
+\noindent 34. Consider a dataset of 50 points all of which lie in $\mathbb{R}^5$. The eigenvalues of the covariance matrix are given below:
+\[
+1.7,\quad 1.4,\quad 0.25,\quad 0.20,\quad 0.005.
+\]
+If we run the PCA algorithm on this dataset, and retain the top-$k$ principal components, what is a good choice of $k$? (Hint: A good choice means it captures at least 95\% of variance.)
+
+\hfill [Ans: 4]
+
+\newpage
+\noindent{\Large \textsf{\textbf{Oct 2025 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 35. Consider a dataset consisting of 5000 points in $\mathbb{R}^{50}$. If all these points lie in a 6-dimensional linear subspace, then which of the following will be true after applying PCA? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item There will be 50 non-zero eigenvalues of the covariance matrix.
+    \item There will be 6 non-zero eigenvalues of the covariance matrix.
+    \item Using the first 5 principal components, the dataset can be reconstructed with zero residue.
+    \item The variance captured by the top 6 principal components equals the total variance of the dataset.
+\end{enumerate}
+\hfill [Ans: b, d]
+\vspace{1.5em}
+
+\noindent 36. Consider a mean-centered dataset consisting of 150 patients from the health-care domain with 6 features. The dataset is represented as a $150 \times 6$ matrix $X$. PCA is performed on this dataset, and it is observed that the reconstruction error (residue) vanishes completely after $k$ components. A domain expert provides the following insights about the columns of $X$, denoted by $\mathbf{c}_1, \mathbf{c}_2, \ldots, \mathbf{c}_6$:
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item The set $\{\mathbf{c}_1,\mathbf{c}_2,\mathbf{c}_3\}$ is linearly independent.
+    \item The following relationships hold:
+    \[
+    \mathbf{c}_4 = 2\mathbf{c}_1 - \mathbf{c}_2,\quad
+    \mathbf{c}_5 = \mathbf{c}_2 + \mathbf{c}_3,\quad
+    \mathbf{c}_6 = 4\mathbf{c}_1 - 3\mathbf{c}_3.
+    \]
+\end{enumerate}
+What is the value of $k$?
+
+\hfill [Ans: 3]
+\vspace{1.5em}
+
+\noindent 37. Consider a dataset $X \in \mathbb{R}^{d \times n}$ with sample size $n = 100$ (i.e., $X$ has $d$ features and 100 examples), where $d \gg 100$. Suppose the first five eigenvalues of the matrix $X^T X$ are:
+\[
+10,\quad 5,\quad 3,\quad 2,\quad 1,
+\]
+and all remaining eigenvalues are zero. What is the proportion of variance explained along the first principal component? Enter your answer correct to two decimal places.
+
+\hfill [Ans: 0.47]
+
+\newpage
+\noindent 38. \textbf{Comprehension:} \\
+Consider the following 2D dataset shown in Figure 1. PCA is to be applied on this dataset. Based on the above data, answer the given subquestions.
+\begin{center}
+    \includegraphics[width=0.60\textwidth]{w1_q38_plot.png}
+\end{center}
+\begin{enumerate}[label=\roman*., itemsep=0.4em]
+    \item What is the covariance matrix of the dataset?
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=2pt]
+        \item $\begin{bmatrix}5 & 4 \\ 4 & 5\end{bmatrix}$
+        \item $\begin{bmatrix}2.5 & 2 \\ 2 & 2.5\end{bmatrix}$
+        \item $\begin{bmatrix}3.5 & 2.5 \\ 2.5 & 3.5\end{bmatrix}$
+        \item $\begin{bmatrix}4 & 3 \\ 3 & 4\end{bmatrix}$
+    \end{enumerate}
+    \hfill [Ans: b]
+
+    \item If standard PCA is performed on this dataset, what is the variance along the first principal component? Enter the answer correct to one decimal place.
+
+    \hfill [Ans: 4.5]
+
+    \item If standard PCA is performed on this dataset, what is the variance along the second principal component? Enter the answer correct to one decimal place.
+
+    \hfill [Ans: 0.5]
+\end{enumerate}
+
+\newpage
+\noindent{\Large \textsf{\textbf{Mar 2026 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 39. Consider a centered dataset $D$ in $\mathbb{R}^4$ such that every data point $(x_1, x_2, x_3, x_4)$ in $D$ satisfies the equation
+\[
+2x_1 + x_2 - x_3 + 2x_4 = 0.
+\]
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\frac{1}{\sqrt{10}}(2,1,-1,2)$
+    \item $\frac{1}{\sqrt{10}}(-2,-1,1,-2)$
+    \item $\frac{1}{\sqrt{6}}(1,0,2,1)$
+    \item $\frac{1}{3}(2,0,1,2)$
+\end{enumerate}
+\hfill [Ans: a, b]
+
+\noindent{\small\textit{Source note: This is an MSQ, but the selection criterion is missing in the supplied reference.}}
+\vspace{1.5em}
+
+\noindent 40. \textbf{Comprehension:} \\
+Consider a cube of edge-length 2 centered at the origin with its corners represented as
+\[
+(\pm 1,\pm 1,\pm 1).
+\]
+These eight points make up a dataset $D$. Based on the above data, answer the given subquestions.
+\vspace{0.3em}
+\begin{enumerate}[label=\roman*., itemsep=0.4em]
+    \item Find the covariance matrix $C$ of the dataset. Enter the sum of all the entries of $C$ as the answer.
+
+    \hfill [Ans: 3]
+
+    \item Let $\mathbf{v} \in \mathbb{R}^3$ be some unit vector. Find the variance of the dataset along the direction $\mathbf{v}$.
+
+    \hfill [Ans: 1]
+\end{enumerate}
+\vspace{1.5em}
+
+\noindent 41. \textbf{Comprehension:} \\
+Standard PCA is performed on a centered dataset in $\mathbb{R}^3$. The first three principal components are:
+\[
+\mathbf{w}_1 = \frac{1}{\sqrt{2}}(1,1,0),\quad
+\mathbf{w}_2 = \frac{1}{\sqrt{2}}(-1,1,0),\quad
+\mathbf{w}_3 = (0,0,1).
+\]
+The first two principal components are retained and the third is discarded. The coordinate representation of the data point $(1,2,3)$ after projection onto the first two principal components is $(a,b)$. Based on the above data, answer the given subquestions.
+\vspace{0.3em}
+\begin{enumerate}[label=\roman*., itemsep=0.4em]
+    \item Find $a$. Enter your answer correct to three decimal places.
+
+    \hfill [Ans: 2.121]
+
+    \item Find $b$. Enter your answer correct to three decimal places.
+
+    \hfill [Ans: 0.707]
+\end{enumerate}
+
+\newpage
+\noindent{\Large \textsf{\textbf{Jul 2026 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 42. Consider a mean-centered dataset $D$ consisting of 5000 points in $\mathbb{R}^{10}$ with features $x_1,\allowbreak x_2,\allowbreak\ldots,\allowbreak x_{10}$. Every data point satisfies $x_1=x_2=x_3$, $x_9=0$, $x_{10}=0$. The independent base feature $x_1$ has variance 100. The remaining features $x_4,\allowbreak x_5,\allowbreak x_6,\allowbreak x_7,\allowbreak x_8$ are mutually uncorrelated, uncorrelated with $x_1$, and each has variance 10. Standard PCA is performed on this dataset. Let
+\[
+\lambda_1 \geq \lambda_2 \geq \cdots \geq \lambda_{10}
+\]
+denote the eigenvalues of the covariance matrix in descending order. Which of the following statements is strictly true?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Exactly 3 eigenvalues are zero: $\lambda_8=\lambda_9=\lambda_{10}=0$, and\\
+    $\mathrm{PC}_1=(1,0,0,0,0,0,0,0,0,0)$.
+    \item Exactly 4 eigenvalues are zero: $\lambda_7=\lambda_8=\lambda_9=\lambda_{10}=0$, and\\
+    $\mathrm{PC}_1=\frac{1}{\sqrt{3}}(1,1,1,0,0,0,0,0,0,0)$.
+    \item Exactly 4 eigenvalues are zero: $\lambda_7=\lambda_8=\lambda_9=\lambda_{10}=0$, and\\
+    $\mathrm{PC}_1=(1,0,0,0,0,0,0,0,0,0)$.
+    \item Exactly 2 eigenvalues are zero: $\lambda_9=\lambda_{10}=0$, and $\mathrm{PC}_1$ lies somewhere in the subspace spanned by $x_1,x_2,x_3$.
+\end{enumerate}
+\hfill [Ans: b]
+\vspace{1.5em}
+
+\noindent 43. Let $\mathbf{x}_1,\mathbf{x}_2,\ldots,\mathbf{x}_n \in \mathbb{R}^d$. Define
+\[
+\mathbf{v}^* = \underset{\mathbf{v}\in\mathbb{R}^d}{\arg\min}\sum_{i=1}^n\|3\mathbf{x}_i-2\mathbf{v}\|^2.
+\]
+Which of the following is the correct expression for $\mathbf{v}^*$?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\mathbf{v}^*=\frac{1}{n}\sum_{i=1}^n\mathbf{x}_i$
+    \item $\mathbf{v}^*=\frac{3}{2}\cdot\frac{1}{n}\sum_{i=1}^n\mathbf{x}_i$
+    \item $\mathbf{v}^*=\frac{3}{n}\sum_{i=1}^n\mathbf{x}_i$
+    \item $\mathbf{v}^*=\frac{2}{3}\cdot\frac{1}{n}\sum_{i=1}^n\mathbf{x}_i$
+\end{enumerate}
+\hfill [Ans: b]
+
+\newpage
+\noindent 44. Let $D=\{\mathbf{x}^{(1)},\ldots,\mathbf{x}^{(n)}\}$ be a dataset of $n$ observations where each $\mathbf{x}^{(i)}\in\mathbb{R}^{100}$. It is given that
+\[
+\sum_{i=1}^n\mathbf{x}^{(i)}=0.
+\]
+The covariance matrix computed from $D$ has eigenvalues $\lambda_i=100\,2^{-i}$, $1\leq i\leq100$. Let $\mathbf{u}\in\mathbb{R}^{100}$ be the direction of maximum variance with $\mathbf{u}^T\mathbf{u}=1$. Find the value of
+\[
+\frac{1}{n}\sum_{i=1}^n(\mathbf{u}^T\mathbf{x}^{(i)})^2.
+\]
+\hfill [Ans: 100]
+\vspace{1.5em}
+
+\noindent 45. If the function is called as \texttt{compute\_metric(45, 75)}, what value will the function return?
+
+\hfill [Ans: 15]
+
+\noindent{\small\textit{Source note: The function definition is missing in the supplied reference.}}
+\vspace{2em}
+
+\noindent{\Large \textsf{\textbf{Dec 2022 End Term}}}
+\vspace{0.8em}
+
+\noindent 46. \textbf{Comprehension:} \\
+Upon performing standard PCA on a centered dataset in $\mathbb{R}^3$, we get the principal components to be:
+\[
+\mathbf{w}_1=[1\quad0\quad0]^T,\quad
+\mathbf{w}_2=[0\quad1\quad0]^T,\quad
+\mathbf{w}_3=[0\quad0\quad1]^T.
+\]
+$C$ is the covariance matrix of the centered dataset. The off-diagonal entries are hidden from your view:
+\[
+C=\begin{bmatrix}15&a&b\\a&9&c\\b&c&3\end{bmatrix}.
+\]
+$[x_1\quad x_2\quad x_3]^T$ denotes a data point. Here, $x_1,x_2,x_3$ are the three features. Note: The word standard indicates that no kernel has been used. Based on the above data, answer the given subquestions.
+\vspace{0.3em}
+\begin{enumerate}[label=\roman*., itemsep=0.4em]
+    \item What is the variance along the first principal component?
+
+    \hfill [Ans: 15]
+
+    \item The off-diagonal elements of $C$ correspond to the covariance between a pair of features $(x_i,x_j)$ with $i\neq j$. Which of the following statements about the features of this dataset is true?
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=2pt]
+        \item Each pair of features has a strong positive correlation. For instance, if $x_1$ increases, then $x_2$ also increases.
+        \item Each pair of features has a strong negative correlation. For instance, if $x_1$ increases, then $x_2$ decreases.
+        \item Each pair of features is uncorrelated. For instance, if $x_1$ increases, we can say nothing about the trend of $x_2$.
+        \item Unless we know the exact values of the off-diagonal elements $a,b,c$, we cannot comment about the correlation among features.
+    \end{enumerate}
+    \hfill [Ans: c]
+\end{enumerate}
+
+\newpage
+\noindent{\Large \textsf{\textbf{Apr 2023 End Term}}}
+\vspace{0.8em}
+
+\noindent 47. Standard PCA was applied on a centered dataset in $\mathbb{R}^6$. All the eigenvalues of the covariance matrix of this centered dataset are given below in decreasing order with $\lambda>1$:
+\[
+\lambda^5,\quad\lambda^4,\quad\lambda^3,\quad\lambda^2,\quad\lambda,\quad1.
+\]
+If the sum of the variances along the first principal components is exactly 88.88\% of the total variance, what is the value of $\lambda$? Enter the nearest integer as your answer. Note that the total variance is the sum of the variances along each principal component. Hint: $\lambda^2+\lambda+1$.
+
+\hfill [Ans: 2]
+
+\noindent{\small\textit{Source note: The number of retained principal components is not specified in the supplied reference.}}
+\vspace{2em}
+
+\noindent{\Large \textsf{\textbf{Sep 2023 End Term}}}
+\vspace{0.8em}
+
+\noindent 48. When PCA is applied to a certain mean-centered dataset in $\mathbb{R}^5$, the eigenvalues of the covariance matrix are $10,15,9,0,0$ and the corresponding eigenvectors are
+\begin{gather*}
+\left[\sqrt{\frac12},\,\sqrt{\frac12},\,0,0,0\right]^T,\quad
+\left[-\sqrt{\frac12},\,\sqrt{\frac12},\,0,0,0\right]^T,\quad
+[0,0,1,0,0]^T,\\
+\left[0,0,0,\sqrt{\frac12},-\sqrt{\frac12}\right]^T,\quad
+\left[0,0,0,-\sqrt{\frac12},\sqrt{\frac12}\right]^T.
+\end{gather*}
+What is the variance of the dataset?
+
+\hfill [Ans: 34]
+
+\newpage
+\noindent{\Large \textsf{\textbf{Dec 2023 End Term}}}
+\vspace{0.8em}
+
+\noindent 49. Consider the dataset $D=\{(-1,-1),(0,1),(1,1)\}$. What is the first principal component (i.e., the direction corresponding to the largest eigenvalue of the covariance matrix) for the above dataset? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\begin{bmatrix}1\\0\end{bmatrix}$
+    \item $\begin{bmatrix}0\\1\end{bmatrix}$
+    \item $\begin{bmatrix}1\\1\end{bmatrix}$
+    \item $\begin{bmatrix}-1\\0\end{bmatrix}$
+\end{enumerate}
+\hfill [Ans: a, d]
+\vspace{1.5em}
+
+% Shared context recovered from MLT- Week 2 PYQs.pdf, page 19 (Dec 2023 End Term).
+\noindent 50. A team was given a dataset $X\in\mathbb{R}^{d\times n}$ where $d$ denotes the number of features and $n$ denotes the number of samples. They found that there are 10 samples in the dataset and each sample contains 100 features. Assume that the data points $\mathbf{x}_4$ to $\mathbf{x}_{10}$ are all linear combinations of the linearly independent data points $(\mathbf{x}_1,\mathbf{x}_2,\mathbf{x}_3)$.
+
+Suppose the team applies linear PCA on the dataset and reconstructs the data points with zero error using $k$ principal components (directions). For which value of $k$ would the reconstruction error become zero?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item 1
+    \item 2
+    \item 3
+    \item 5
+    \item 10
+    \item 100
 \end{enumerate}
 \hfill [Ans: c]
 

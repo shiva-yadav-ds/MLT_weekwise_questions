@@ -422,9 +422,479 @@ Consider the following points on the real line: $x_1 = 1, x_2 = 4, x_3 = 7, x_4 
 \end{enumerate}
 \hfill [Ans: c]
 
+% Additional non-duplicate questions from MLT- Week 3 PYQs.pdf.
+% Existing questions 1--18 are retained above without modification.
+\newpage
+\noindent{\Large \textsf{\textbf{Oct 2022 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 19. Consider the scenario where you observe that 8 of your friends $\{f_1,\ldots,f_8\}$ have scored the following marks in a quiz: $\{6,3,-5,-4,2,-3,5,-2\}$, respectively. Which of the cluster initializations given below will result in clusters where your friends with positive marks are in one cluster and the rest are in another after executing one step of Lloyd's algorithm?
+\begin{align*}
+I_1 &: z_1=z_2=z_3=z_4=z_5=z_6=z_7=2,\quad z_8=1,\\
+I_2 &: z_1=z_2=z_3=z_4=1,\quad z_5=z_6=z_7=z_8=2.
+\end{align*}
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $I_1$: No, $I_2$: No
+    \item $I_1$: Yes, $I_2$: Yes
+    \item $I_1$: Yes, $I_2$: No
+    \item $I_1$: No, $I_2$: Yes
+    \item Insufficient information
+\end{enumerate}
+\hfill [Ans: b]
+\vspace{1.5em}
+
+\noindent 20. Consider the following dataset:
+\[
+\begin{aligned}
+\mathbf{x}_1&=\begin{bmatrix}0\\2\end{bmatrix}, &
+\mathbf{x}_2&=\begin{bmatrix}2\\0\end{bmatrix}, &
+\mathbf{x}_3&=\begin{bmatrix}0\\0\end{bmatrix}, &
+\mathbf{x}_4&=\begin{bmatrix}0\\-2\end{bmatrix},\\[0.5em]
+\mathbf{x}_5&=\begin{bmatrix}-2\\0\end{bmatrix}, &
+\mathbf{x}_6&=\begin{bmatrix}0\\1\end{bmatrix}, &
+\mathbf{x}_7&=\begin{bmatrix}0\\-1\end{bmatrix}.
+\end{aligned}
+\]
+For $k=3$, assume that the following cluster assignment is given to us, which shows the clusters assigned to all data points except $\mathbf{x}_3$:
+\[
+\mathbf{z}=\{3,1,?,2,1,3,2\}.
+\]
+What should be the cluster assigned to the data point $\mathbf{x}_3$?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item 1
+    \item 2
+    \item 3
+\end{enumerate}
+\hfill [Ans: a]
+
+\newpage
+\noindent 21. Consider the data points shown in the following image:
+\begin{center}
+    \includegraphics[width=0.78\textwidth]{w3_q21_plot.png}
+\end{center}
+Consider that in the initialization step of $K$-means with $k=2$, the data points $\mathbf{x}_1$ and $\mathbf{x}_6$ got selected as initial cluster centers. That is, $\mu_1^0=(0,0)$ and $\mu_2^0=(3,0)$. As per these cluster centers, the data points were then assigned to either cluster 1 or cluster 2. After this assignment, what will be the value of the objective function ($\mathrm{Obj}$)? Further, as per the assignment of data points, the cluster centers will be recomputed for the next iteration. What will be the values of $\mu_1^1$ and $\mu_2^1$?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\mathrm{Obj}=7$, $\mu_1^1=(1,0)$, $\mu_2^1=(3.33,0)$
+    \item $\mathrm{Obj}=17$, $\mu_1^1=(1,0)$, $\mu_2^1=(3.25,0)$
+    \item $\mathrm{Obj}=7$, $\mu_1^1=(0,0)$, $\mu_2^1=(3.25,0)$
+    \item $\mathrm{Obj}=17$, $\mu_1^1=(0,0)$, $\mu_2^1=(3.33,0)$
+\end{enumerate}
+\hfill [Ans: c]
+\vspace{1.5em}
+
+\noindent 22. \textbf{Comprehension:} \\
+Consider the following dataset:
+\[
+\begin{aligned}
+\mathbf{x}_1&=\begin{bmatrix}0\\2\end{bmatrix}, &
+\mathbf{x}_2&=\begin{bmatrix}2\\0\end{bmatrix}, &
+\mathbf{x}_3&=\begin{bmatrix}0\\0\end{bmatrix},\\[0.5em]
+\mathbf{x}_4&=\begin{bmatrix}0\\-2\end{bmatrix}, &
+\mathbf{x}_5&=\begin{bmatrix}-2\\0\end{bmatrix}, &
+\mathbf{x}_6&=\begin{bmatrix}4\\0\end{bmatrix}.
+\end{aligned}
+\]
+With $k=2$, as per $k$-means++, what is the probability of the following points (in the given order) being chosen as initial cluster centers? Enter your answers correct to three decimal places.
+\vspace{0.5em}
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item What is the probability of the points $\mathbf{x}_2,\mathbf{x}_1$ (in that order) being chosen as initial cluster centers?
+
+    \hfill [Ans: 0.033]
+
+    \item What is the probability of the points $\mathbf{x}_2,\mathbf{x}_3$ (in that order) being chosen as initial cluster centers?
+
+    \hfill [Ans: 0.017]
+
+    \item What is the probability of the points $\mathbf{x}_2,\mathbf{x}_5$ (in that order) being chosen as initial cluster centers?
+
+    \hfill [Ans: 0.067]
+\end{enumerate}
+
+\newpage
+\noindent{\Large \textsf{\textbf{Jul 2023 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 23. Consider the following hard $K$-means clustering problem with four points: $P(1,1)$, $Q(2,1)$, $R(4,3)$, and $S(5,4)$. Consider the number of clusters to be $k=2$ and the initial centroids to be $C_1=(0,0)$ and $C_2=(4,4)$. After how many iterations will the algorithm terminate and what will be the final centroids? Use the Euclidean distance metric to calculate distance.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $2$, $(1,1)$, $(4,4)$
+    \item $3$, $(1,1)$, $(4,4)$
+    \item $2$, $(1.5,1)$, $(4.5,3.5)$
+    \item $4$, $(1.5,1)$, $(4.5,3.5)$
+\end{enumerate}
+\hfill [Ans: c]
+\vspace{1.5em}
+
+\noindent 24. Which of the following clusters cannot be obtained as final clusters using Lloyd's algorithm? Assume that Lloyd's algorithm was run on these datasets with $k=2$. (MSQ)
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\begin{minipage}[t]{0.47\textwidth}
+    \vspace{0pt}(a)\\
+    \includegraphics[width=0.95\linewidth]{w3_q24_opt_a.png}
+\end{minipage} &
+\begin{minipage}[t]{0.47\textwidth}
+    \vspace{0pt}(b)\\
+    \includegraphics[width=0.95\linewidth]{w3_q24_opt_b.png}
+\end{minipage}\\[0.5em]
+\begin{minipage}[t]{0.47\textwidth}
+    \vspace{0pt}(c)\\
+    \includegraphics[width=0.95\linewidth]{w3_q24_opt_c.png}
+\end{minipage} &
+\begin{minipage}[t]{0.47\textwidth}
+    \vspace{0pt}(d)\\
+    \includegraphics[width=0.95\linewidth]{w3_q24_opt_d.png}
+\end{minipage}
+\end{tabular}
+\end{center}
+\hfill [Ans: a, b, d]
+
+\newpage
+\noindent 25. Consider the following dataset in $\mathbb{R}$:
+\[
+\{-3,-1,0,1,4,299,300,301\}.
+\]
+Lloyd's algorithm ($K=2$) is run on this dataset with the points $-10$ and $310$ as the initial cluster centers. Let $a,b$ be the final cluster centers on convergence. What is the value of the product $ab$?
+
+\hfill [Ans: 60]
+\vspace{2em}
+
+\noindent{\Large \textsf{\textbf{Oct 2023 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 26. In the $K$-means algorithm, cluster centroids ($\mu_k$) are updated at each iteration to minimize the sum of squared distances between data points and their assigned centroids. The formula used for this update is:
+\[
+\mu_k=\frac{\sum_i\mathbf{x}_i\mathbf{1}(z_i=k)}{\sum_i\mathbf{1}(z_i=k)}.
+\]
+Here $\mathbf{x}_i$ represents the $i$-th data point in the dataset, and $z_i$ represents the cluster assignment for $\mathbf{x}_i$, where $z_i$ is an integer indicating the cluster index $k$.
+
+Suppose you have a dataset of 9 two-dimensional data points and are performing $K$-means clustering with $K=3$ clusters. After the first iteration, clusters $C_1,C_2,C_3$ have the following data points:
+\begin{align*}
+C_1 &: \{(2,2),(3,3),(4,4)\},\\
+C_2 &: \{(6,6),(7,7),(8,8)\},\\
+C_3 &: \{(10,10),(11,11),(12,12)\}.
+\end{align*}
+After the second iteration, which of the following options represents the updated cluster centroid $\mu_k$ for $C_1$ using the provided formula?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\mu_1=(2.5,2.5)$
+    \item $\mu_1=(4.5,4.5)$
+    \item $\mu_1=(3,3)$
+    \item $\mu_1=(5.5,5.5)$
+\end{enumerate}
+\hfill [Ans: c]
+\vspace{1.5em}
+
+\newpage
+\noindent 27. Consider 9 data points $\mathbf{x}_1,\ldots,\mathbf{x}_9$:
+\[
+\begin{gathered}
+(2,3),(1,2),(3,1),(5,6),(7,8),\\
+(9,9),(6,7),(10,10),(11,11).
+\end{gathered}
+\]
+Suppose we aim to form 3 clusters from these points using the $K$-means algorithm. After the first iteration, clusters $C_1,C_2,C_3$ have the following data points:
+\begin{align*}
+C_1 &: \{(1,2),(3,1)\},\\
+C_2 &: \{(2,3),(5,6),(6,7)\},\\
+C_3 &: \{(9,9),(7,8),(10,10),(11,11)\}.
+\end{align*}
+After the second iteration, to which cluster will the data point $(2,3)$ be reassigned?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $C_1$
+    \item $C_2$
+    \item $C_3$
+    \item It remains in the same cluster as in the first iteration.
+\end{enumerate}
+\hfill [Ans: a]
+
+\noindent 28. \textbf{Comprehension:} \\
+A $k$-means++ algorithm with $k=3$ was applied to the following 2D points:
+\[
+(2,2),(3,3),(4,4),(10,10),(12,12),(13,13).
+\]
+$(2,2)$ is chosen as the first cluster mean. Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item Which point has the highest probability of being chosen as the second cluster mean? Use Manhattan distance to compute the distances.
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+        \item $(4,4)$
+        \item $(12,12)$
+        \item $(10,10)$
+        \item $(13,13)$
+    \end{enumerate}
+    \hfill [Ans: d]
+
+    \item Assume that $(3,3)$, $(10,10)$, and $(12,12)$ are the cluster means. You introduce a new data point $(-5,10)$. Which cluster mean is the data point $(-5,10)$ closest to when using the Euclidean distance method?
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+        \item $(3,3)$
+        \item $(10,10)$
+        \item $(12,12)$
+        \item None of these
+    \end{enumerate}
+    \hfill [Ans: a]
+\end{enumerate}
+\noindent{\small\textit{Source note: The supplied reference corrects the quizpractice.space answer keys for both subquestions.}}
+\vspace{2em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{Feb 2024 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 29. Consider Lloyd's algorithm used for $k$-means clustering and choose the correct statements. (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $K$-means algorithm may get stuck at local minima.
+    \item It guarantees finding the optimal clustering (global minimum) in every run.
+    \item In practice, $k$ should be as large as possible.
+    \item If the resources are limited and the dataset is huge, it will be good to prefer $K$-means over $K$-means++.
+\end{enumerate}
+\hfill [Ans: a, d]
+
+\noindent{\Large \textsf{\textbf{Oct 2025 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 30. Which among the following is true with respect to Lloyd's algorithm? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item It always converges.
+    \item It may fail to converge for an initialization while it may converge for another initialization.
+    \item It is sensitive to outliers.
+    \item The solution produced is always the optimal.
+\end{enumerate}
+\hfill [Ans: a, c]
+\vspace{1.5em}
+
+\noindent 31. Consider the dataset consisting of the following points:
+\[
+(0,0),(0,2),(2,0),(2,2).
+\]
+We want to run the $K$-means++ algorithm with $K=2$. Suppose the first cluster center chosen is $(0,0)$. Which of the following statements are correct? (MSQ)
+
+\noindent\textbf{Hint:} The score of a data point $\mathbf{x}$ is given by
+\[
+S(\mathbf{x})=\min_{j=1,2,\ldots,l-1}\|\mathbf{x}-\mu_j^0\|^2,
+\]
+where $\mu_j^0$ is the initial cluster center.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item The points $(0,2)$, $(2,0)$, and $(2,2)$ have equal probability of being chosen as the second cluster center.
+    \item The probability of selecting $(2,2)$ as the second cluster center is twice that of selecting $(0,2)$.
+    \item If $(2,2)$ is chosen as the second cluster center, the algorithm will always converge in one iteration.
+    \item The tie-breaking rule will affect the final cluster centers.
+\end{enumerate}
+\hfill [Ans: b, c, d]
+
+\newpage
+\noindent 32. \textbf{Comprehension:} \\
+Consider the following data points shown in Figure 2. Based on the above data, answer the given subquestions.
+\begin{center}
+    \includegraphics[width=0.60\textwidth]{w3_q32_plot.png}
+\end{center}
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item Perform $K$-means clustering with $K=2$ and initial cluster centers at $(-2,3)$ and $(2,-1)$. What are the final means of clusters after convergence?
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+        \item $(-1.75,2.5)$ and $(1.5,-1.5)$
+        \item $(-2,3)$ and $(2,-1)$
+        \item $(-1.33,3.66)$ and $(0,-1.33)$
+        \item $(1.33,1)$ and $(2.66,2)$
+    \end{enumerate}
+    \hfill [Ans: a]
+
+    \item Suppose we introduce a new data point $(0,0)$ to the existing dataset and perform $K$-means with the same initial cluster centers. How many iterations would it require now for convergence?
+
+    \hfill [Ans: 1]
+\end{enumerate}
+
+\newpage
+\noindent{\Large \textsf{\textbf{Mar 2026 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 33. Consider a clustering problem with 100 data points and two clusters ($k=2$). As initialization, a subset of the dataset comprising the first fifty data points, call this $D_1$, are assigned to cluster 1 and the remaining points, call this $D_2$, are assigned to cluster 2. $K$-means is run for this configuration and it converges after 10 iterations. Consider the following scenarios:
+
+\noindent\textbf{Scenario 1:} After convergence, it is observed that all points in $D_1$ are assigned to cluster 2 and all points in $D_2$ are assigned to cluster 1.
+
+\noindent\textbf{Scenario 2:} After convergence, it is observed that all points in $D_1$ are assigned to cluster 1 and all points in $D_2$ are assigned to cluster 2.
+
+Which of the following is true?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Scenario 1 is possible, but scenario 2 is impossible.
+    \item Scenario 1 is impossible, but scenario 2 is possible.
+    \item Both scenarios are possible.
+    \item Both scenarios are impossible.
+\end{enumerate}
+\hfill [Ans: d]
+\vspace{1.5em}
+
+\noindent 34. Consider the following data points in a clustering problem with five data points and three clusters ($k=3$):
+\begin{center}
+    \includegraphics[width=0.78\textwidth]{w3_q34_plot.png}
+\end{center}
+$K$-means++ is used to initialize the three means. The first mean is chosen to be $\mu_1=(0,0)$ and the second mean to be $\mu_2=(1,1)$. Find the probability of choosing $(1,-1)$.
+
+\hfill [Ans: 0.5]
+
+\newpage
+\noindent 35. \textbf{Comprehension:} \\
+$X$ is a data matrix in $\mathbb{R}^2$ for a clustering problem with two clusters ($k=2$). The $i$-th data point is represented as $(x_i,y_i)$.
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+$i$ & $x_i$ & $y_i$\\\hline
+1 & 0 & 0\\\hline
+2 & 3 & 0\\\hline
+3 & 4 & 1\\\hline
+4 & 1 & 1\\\hline
+\end{tabular}
+\end{center}
+$\mathbf{z}^{(t)}=(z_1^{(t)},z_2^{(t)},z_3^{(t)},z_4^{(t)})$ indicates the cluster assignment vector at the end of time step $t$. $\mathbf{z}^{(0)}$ indicates the initial assignment. The cluster indices are represented by 1 and 2, that is, $z_i^{(t)}\in\{1,2\}$. Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item If $\mathbf{z}^{(0)}=(1,1,2,2)$, which of the following is the final cluster assignment after running $K$-means on this dataset with this initial configuration?
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+        \item $(1,1,2,2)$
+        \item $(1,2,2,1)$
+        \item $(1,2,1,2)$
+        \item $(1,1,1,2)$
+        \item $(1,1,2,1)$
+    \end{enumerate}
+    \hfill [Ans: b]
+
+    \item If $\mathbf{z}^{(0)}=(1,2,2,1)$, which of the following is the final cluster assignment after running $K$-means on this dataset with this initial configuration?
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+        \item $(1,1,2,2)$
+        \item $(1,2,2,1)$
+        \item $(1,2,1,2)$
+        \item $(1,1,1,2)$
+        \item $(1,1,2,1)$
+    \end{enumerate}
+    \hfill [Ans: b]
+\end{enumerate}
+\vspace{2em}
+
+\noindent{\Large \textsf{\textbf{Jul 2026 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 36. Consider the one-dimensional dataset $x_1=0$, $x_2=2$, $x_3=6$, $x_4=8$. Suppose $K$-means is run with $K=2$ clusters. At iteration $t$, the centroids are $\mu_1^t=0$, $\mu_2^t=10$. The assignment step is performed using these centroids to produce new assignments $z_i^{t+1}$ for each point. Compute
+\[
+\sum_{i=1}^4\left\|x_i-\mu_{z_i^{t+1}}^t\right\|^2.
+\]
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item 4
+    \item 8
+    \item 24
+    \item 44
+\end{enumerate}
+\hfill [Ans: c]
+
+\newpage
+\noindent 37. Which of the following statements is always true for the $K$-means algorithm with $K<n$ cluster centers, between consecutive iterations $t$ and $t+1$?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\displaystyle\sum_{i=1}^n\|x_i-\mu_{z_i^t}^t\|^2<\sum_{i=1}^n\|x_i-\mu_{z_i^{t+1}}^t\|^2$
+    \item $\displaystyle\sum_{i=1}^n\|x_i-\mu_k^t\|^2>\sum_{i=1}^n\|x_i-\mu_{z_i^{t+1}}^t\|^2$
+    \item If a data point changes its cluster assignment from cluster $j$ to cluster $k$, it is guaranteed that the centroid of cluster $j$ strictly changes, i.e., $\mu_j^{t+1}\neq\mu_j^t$.
+    \item It is not possible for the $K$-means algorithm to revisit a configuration, where a configuration corresponds to the $K$-way partition generated by clustering at the end of each iteration.
+\end{enumerate}
+\hfill [Ans: d]
+\vspace{1.5em}
+
+\noindent 38. A dataset containing 1000 points is clustered using the $k$-means algorithm. Which of the following values of $k$ is most likely to yield the minimum value of the objective function of $k$-means?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $k=1$
+    \item $k=10$
+    \item $k=100$
+    \item $k=1000$
+\end{enumerate}
+\hfill [Ans: d]
+
+\newpage
+\noindent{\Large \textsf{\textbf{Aug 2022 End Term}}}
+\vspace{0.8em}
+
+\noindent 39. Consider unlabeled data with two features $X_1$ and $X_2$ as shown in the figure.
+\begin{center}
+    \includegraphics[width=0.52\textwidth]{w3_q39_plot.png}
+\end{center}
+$C_1$ and $C_2$ are the coordinates of centroids obtained after certain iterations of the $K$-means algorithm with $K=2$. Which of the following options is correct about the silhouette score $S$? Note: Euclidean distance is used to calculate the distances.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $S$ will be positive and close to 0.
+    \item $S$ will be positive and close to 1.
+    \item $S$ will be exactly $-1$.
+    \item $S$ will be negative but need not be exactly $-1$.
+\end{enumerate}
+\hfill [Ans: d]
+\vspace{1.5em}
+
+\noindent 40. Consider the following data points:
+\[
+(1,1),(1,2),(5,4),(2.4,3),(2.6,3).
+\]
+We perform $k$-means clustering on the above data with $k=2$, using Manhattan distance as the distance measure. At the $t$-th iteration, we have $(1,1)$ as the centroid for cluster 1 and $(5,4)$ as the centroid for cluster 2. After performing the $(t+1)$-th iteration, the point $(2.4,3)$ will belong to:
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Cluster 1
+    \item Cluster 2
+    \item Cannot be determined
+\end{enumerate}
+\hfill [Ans: b]
+
+\newpage
+\noindent{\Large \textsf{\textbf{Dec 2022 End Term}}}
+\vspace{0.8em}
+
+\noindent 41. Consider that we introduce negative marking in this exam. After getting the results, you observe that eight of your friends $\{f_1,\ldots,f_8\}$ have scored the following marks, respectively:
+\[
+\{5,6,-2,-3,1,7,-4,-1\}.
+\]
+You want to cluster your friends into two groups based on their marks using Lloyd's algorithm. You initialize the algorithm by keeping the first four friends, i.e., $\{f_1,f_2,f_3,f_4\}$, in cluster 1 ($C_1$) and the last four friends, i.e., $\{f_5,f_6,f_7,f_8\}$, in cluster 2 ($C_2$). How would the clusters look after executing one step of Lloyd's algorithm?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $C_1:(f_1,f_2,f_3,f_4)$, $C_2:(f_5,f_6,f_7,f_8)$
+    \item $C_1:(f_1,f_2,f_5,f_6)$, $C_2:(f_3,f_4,f_7,f_8)$
+    \item $C_1:(f_1,f_2,f_6)$, $C_2:(f_3,f_4,f_5,f_7,f_8)$
+    \item $C_1:(f_2,f_4,f_6)$, $C_2:(f_1,f_3,f_5,f_7,f_8)$
+\end{enumerate}
+\hfill [Ans: c]
+\vspace{2em}
+
+\noindent{\Large \textsf{\textbf{Apr 2023 End Term}}}
+\vspace{0.8em}
+
+\noindent 42. Consider that the $K$-means algorithm was run on the following two-dimensional dataset with $K=3$. The initial cluster centroids are points $A$, $B$, and $D$ as shown in the figure.
+\begin{center}
+    \includegraphics[width=0.60\textwidth]{w3_q42_plot.png}
+\end{center}
+How many cluster centroids in the final clusters will be the same as the initial cluster centroids? Use Euclidean distance to calculate the distance.
+
+\hfill [Ans: 2]
+
+\newpage
+\noindent{\Large \textsf{\textbf{Sep 2023 End Term}}}
+\vspace{0.8em}
+
+\noindent 43. A clustering of 100 data points in $\mathbb{R}^2$ was done using Lloyd's algorithm with $K=3$. You are told that the points $[1,1]^T$, $[-1,-1]^T$, $[1,-1]^T$, and $[-1,1]^T$ are in the same cluster. Which of the following points will definitely lie in the same cluster? (If there are any ties with this cluster, they should be assigned exclusively to this cluster.) (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $[0,0]^T$
+    \item $[2,2]^T$
+    \item $[-0.5,0.5]^T$
+    \item $[0.75,0.9]^T$
+\end{enumerate}
+\hfill [Ans: a, c, d]
+\vspace{2em}
+
+\noindent{\Large \textsf{\textbf{Dec 2023 End Term}}}
+\vspace{0.8em}
+
+\noindent 44. Given the dataset $\{2,5,8,11,15,18,22,25\}$, apply Lloyd's algorithm with $k=3$ and initial cluster centers at $5$, $15$, and $25$. What is the total sum of the final cluster centers when the algorithm converges? Enter your answer correct to two decimal places.
+
+\hfill [Ans: 43.17]
+\vspace{2em}
+
+\noindent{\Large \textsf{\textbf{Dec 2025 End Term}}}
+\vspace{0.8em}
+
+% Only the missing second subquestion is added; question 17 already has the first.
+\noindent 45. Consider the following points on the real line: $x_1=1$, $x_2=4$, $x_3=7$, $x_4=8$. We run the $k$-means algorithm with $k=2$. The initial cluster centers are $\mu_1^0=x_1$ and $\mu_2^0=x_2$. Find the value of the objective function
+\[
+F(z_1,z_2,z_3,z_4)=\sum_{i=1}^4\|x_i-\mu_{z_i}\|^2
+\]
+after convergence. Enter the answer correct to two decimal places.
+
+\hfill [Ans: 8.67]
+
 \end{document}
-
-
 
 
 

@@ -269,4 +269,226 @@ Find the appropriate transformation mapping $\phi$ for the given kernel.
 \end{enumerate}
 \hfill [Ans: b]
 
+% Additional non-duplicate questions from MLT- Week 2 PYQs.pdf.
+% Existing questions 1--17 are retained above without modification.
+% The Feb 2025 Gram-matrix question and Dec 2023 linear-PCA subquestion
+% already appear in Week 1 (questions 10 and 50) and are not repeated here.
+\newpage
+\noindent{\Large \textsf{\textbf{Oct 2022 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 18. A function $k$ is defined as
+\[
+k:\mathbb{R}\times\mathbb{R}\to\mathbb{R},\qquad
+k(x_1,x_2)=x_1+x_1^2x_2^2+x_1x_2+1.
+\]
+Is $k$ a valid kernel?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Yes
+    \item No
+\end{enumerate}
+\hfill [Ans: b]
+\vspace{1.5em}
+
+\noindent 19. Consider the dataset as shown in the figure. We want to project the dataset into another feature space so that it lives in a linear subspace of a higher-dimensional space. We apply kernel PCA with a polynomial kernel of the appropriate degree to achieve the same. What will be the dimension of the transformed feature space?
+\begin{center}
+    \includegraphics[width=0.88\textwidth]{w2_q19_plot.png}
+\end{center}
+\hfill [Ans: 6]
+
+\newpage
+\noindent{\Large \textsf{\textbf{Jul 2023 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 20. Which of the following statements about kernel PCA is/are always true? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item The number of principal components corresponding to nonzero eigenvalues obtained using kernel PCA on a $d$-dimensional dataset cannot be more than $d$.
+    \item For every transformation mapping $\phi:\mathbb{R}^d\to\mathbb{R}^D$, there exists a valid kernel function.
+    \item For two valid kernels $k_1,k_2:\mathbb{R}^d\times\mathbb{R}^d\to\mathbb{R}$, $ak_1+bk_2$ is a valid kernel function. Here both $a$ and $b$ are positive real numbers.
+    \item The output of a valid kernel function can never be a negative real number.
+\end{enumerate}
+\hfill [Ans: b, c]
+\vspace{1.5em}
+
+\noindent 21. Which of the following statements is/are true? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $k:\mathbb{R}^2\times\mathbb{R}^2\to\mathbb{R}$, $k(\mathbf{x}_1,\mathbf{x}_2)=(\mathbf{x}_1^T\mathbf{x}_2)^3$ is a valid kernel.
+    \item $k:\mathbb{R}^2\times\mathbb{R}^2\to\mathbb{R}$, $k(\mathbf{x}_1,\mathbf{x}_2)=-(\mathbf{x}_1^T\mathbf{x}_2)^3$ is a valid kernel.
+    \item Nonzero eigenvalues of $XX^T$ and $X^TX$ are the same.
+    \item Eigenvectors of $XX^T$ are the same as eigenvectors of $X^TX$.
+\end{enumerate}
+\hfill [Ans: a, c]
+
+\newpage
+\noindent{\Large \textsf{\textbf{Oct 2023 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 22. \textbf{Comprehension:} \\
+Suppose that we have a dataset (data matrix) $X\in\mathbb{R}^{d\times n}$, where $d$ denotes the number of features and $n$ denotes the number of samples. Assume that $d\gg n$ and the data is centered. The representative line is given by the unit vector $\mathbf{w}$, pointing in the direction of the line. In all the cases, we maximize the objective function given below:
+\[
+f(\mathbf{w})=\mathbf{w}^TC\mathbf{w},\qquad C=\frac{1}{n}XX^T.
+\]
+Here $C$ is a covariance matrix. The kernel matrix is defined to be $K=X^TX$. Based on the above data, answer the given subquestions.
+\vspace{0.3em}
+\begin{enumerate}[label=\roman*., itemsep=0.4em]
+    \item Which of the following statements are true? (MSQ)
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=2pt]
+        \item The eigenvectors of $C$ and $K$ are related by a scaling factor $r\in\mathbb{R}$.
+        \item Computing eigenvectors using the matrix $K$ reduces the number of computations significantly compared with using the matrix $C$.
+        \item Suppose the maximum eigenvalue of $C$ is $\lambda_1$, then the maximum eigenvalue of $XX^T$ is $n\lambda_1$.
+        \item The eigenvectors of $C$ are in $\mathbb{R}^d$ and those of $K$ are in $\mathbb{R}^d$.
+        \item The eigenvalues of both $C$ and $K$ are non-negative.
+    \end{enumerate}
+    \hfill [Ans: b, c, e]
+
+    \item Which of the following matrices helps in transforming the eigenvectors of $K$ to the eigenvectors of $C$?
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=2pt]
+        \item $X$
+        \item $X^T$
+        \item $C^{-1}$
+        \item $K^{-1}$
+        \item $X^{-1}$
+    \end{enumerate}
+    \hfill [Ans: a]
+
+    \item Suppose that 95\% of the variance of the data is captured using $d=1$ eigenvectors. This implies that:
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=2pt]
+        \item The features are highly correlated (or dependent).
+        \item The features have low correlation (or are independent).
+    \end{enumerate}
+    \hfill [Ans: b]
+\end{enumerate}
+
+\newpage
+\noindent{\Large \textsf{\textbf{Oct 2025 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 23. Which of the following are valid kernel functions? Select all that apply. (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $K(\mathbf{x},\mathbf{y})=\exp\left(-\frac{\|\mathbf{x}-\mathbf{y}\|^2}{2\sigma^2}\right)$, $\sigma>0$, $\mathbf{x},\mathbf{y}\in\mathbb{R}^n$.
+    \item $K(\mathbf{x},\mathbf{y})=(\mathbf{x}\cdot\mathbf{y}+c)^d$, $c\geq0$, $d\in\mathbb{N}$, $\mathbf{x},\mathbf{y}\in\mathbb{R}^n$.
+    \item $K(\mathbf{x},\mathbf{y})=\|\mathbf{x}-\mathbf{y}\|$, $\mathbf{x},\mathbf{y}\in\mathbb{R}^n$.
+    \item $K(\mathbf{x},\mathbf{y})=\exp\left(-\frac{\|\mathbf{x}-\mathbf{y}\|}{\sigma}\right)$, $\sigma>0$, $\mathbf{x},\mathbf{y}\in\mathbb{R}^n$.
+\end{enumerate}
+\hfill [Ans: a, b, d]
+\vspace{2em}
+
+\noindent{\Large \textsf{\textbf{Mar 2026 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 24. Consider a polynomial kernel of degree 3 on a feature space of dimension 4. How many features will the transformed space have?
+
+\hfill [Ans: 35]
+\vspace{1.5em}
+
+\noindent 25. Consider the Gaussian kernel, $k:\mathbb{R}^2\times\mathbb{R}^2\to\mathbb{R}$, with $\sigma=1$. Compute the value of $k((0,1),(1,0))$ and enter your answer correct to two decimal places.
+
+\hfill [Ans: 0.37]
+\vspace{1.5em}
+
+\noindent 26. If $k_1:\mathbb{R}^2\times\mathbb{R}^2\to\mathbb{R}$ and $k_2:\mathbb{R}^2\times\mathbb{R}^2\to\mathbb{R}$ are valid kernels, then $2k_1+5k_2$ is also a valid kernel.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item True
+    \item False
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\noindent 27. If $X$ is a data matrix of shape $d\times n$, $X^TX$ and $XX^T$ have the same eigenvectors.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item True
+    \item False
+\end{enumerate}
+\hfill [Ans: b]
+
+\newpage
+\noindent{\Large \textsf{\textbf{Jul 2026 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 28. Consider the following kernel function defined for scalar inputs $x_1,x_2\in\mathbb{R}$:
+\[
+K(x_1,x_2)=10x_1^2x_2^2.
+\]
+Which of the following feature maps $\phi:\mathbb{R}\to\mathbb{R}$ satisfies $K(x_1,x_2)=\phi(x_1)^T\phi(x_2)$ for all $x_1,x_2\in\mathbb{R}$?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\phi(x)=10x^2$
+    \item $\phi(x)=x^2$
+    \item $\phi(x)=\sqrt{10}\,x^2$
+    \item $\phi(x)=\sqrt{10x^2}$
+\end{enumerate}
+\hfill [Ans: d]
+\vspace{1.5em}
+
+\noindent 29. Assume that
+\[
+K_1(\mathbf{x},\mathbf{y})=\mathbf{x}^T\mathbf{y},\qquad
+K_2(\mathbf{x},\mathbf{y})=\exp\left(-\frac{\|\mathbf{x}-\mathbf{y}\|^2}{2\sigma^2}\right)
+\]
+are valid (positive semi-definite) kernels. Which of the following are also valid kernels? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\frac{K_2(\mathbf{x},\mathbf{y})}{\sqrt{K_2(\mathbf{x},\mathbf{x})}\sqrt{K_2(\mathbf{y},\mathbf{y})}}\cdot\mathbf{x}^T\mathbf{y}$
+    \item $\mathbf{x}^T\mathbf{y}+\exp\left(-\frac{\|\mathbf{x}\|^2+\|\mathbf{y}\|^2}{2\sigma^2}\right)\exp\left(\frac{\mathbf{x}^T\mathbf{y}}{\sigma^2}\right)$
+    \item $(K_1(\mathbf{x},\mathbf{y})+K_2(\mathbf{x},\mathbf{y}))^2$
+    \item $K_1(\mathbf{x},\mathbf{y})-K_2(\mathbf{x},\mathbf{y})$
+\end{enumerate}
+\hfill [Ans: a, b, c]
+\vspace{2em}
+
+\noindent{\Large \textsf{\textbf{Dec 2022 End Term}}}
+\vspace{0.8em}
+
+\noindent 30. Let $k:\mathbb{R}\times\mathbb{R}\to\mathbb{R}$ be a valid kernel. Is $x_1x_2k(x_1,x_2)$ a valid kernel? Here $x_1,x_2\in\mathbb{R}$.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Yes
+    \item No
+\end{enumerate}
+\hfill [Ans: a]
+
+\newpage
+\noindent{\Large \textsf{\textbf{Apr 2023 End Term}}}
+\vspace{0.8em}
+
+\noindent 31. A kernel $k$ is defined as
+\[
+k:\mathbb{R}^2\times\mathbb{R}^2\to\mathbb{R},
+\]
+\[
+k([x_1,x_2]^T,[y_1,y_2]^T)=1+x_1y_1+x_1^2y_1^2+x_2^2y_2^2.
+\]
+Which of the following transformation mappings corresponds to this kernel function?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\phi([x_1,x_2]^T)=[1,x_1^2+x_2^2]^T$
+    \item $\phi([x_1,x_2]^T)=[1,x_1+x_1^2+x_2^2]^T$
+    \item $\phi([x_1,x_2]^T)=[1,x_1^2,x_2^2]^T$
+    \item $\phi([x_1,x_2]^T)=[1,x_1,x_1^2,x_2^2]^T$
+\end{enumerate}
+\hfill [Ans: d]
+\vspace{2em}
+
+\noindent{\Large \textsf{\textbf{Sep 2023 End Term}}}
+\vspace{0.8em}
+
+\noindent 32. Which of the following matrices can be expressed as $K=X^TX$ for some data matrix $X$? Choose the most appropriate answer. (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\begin{bmatrix}2&1\\1&3\end{bmatrix}$
+    \item $\begin{bmatrix}4&2\\2&3\end{bmatrix}$
+    \item $\begin{bmatrix}-1&2\\2&4\end{bmatrix}$
+\end{enumerate}
+\hfill [Ans: a, b]
+\vspace{2em}
+
+\noindent{\Large \textsf{\textbf{Dec 2023 End Term}}}
+\vspace{0.8em}
+
+\noindent 33. A team was given a dataset $X\in\mathbb{R}^{d\times n}$ where $d$ denotes the number of features and $n$ denotes the number of samples. They found that there are 10 samples in the dataset and each sample contains 100 features. Assume that the data points $\mathbf{x}_4$ to $\mathbf{x}_{10}$ are all linear combinations of the linearly independent data points $(\mathbf{x}_1,\mathbf{x}_2,\mathbf{x}_3)$.
+
+Suppose the team applies kernel PCA by computing the kernel matrix $K=X^TX$ on the dataset. Choose all the correct statements. (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item The principal directions given by kernel PCA are the same as those given by linear PCA.
+    \item Kernel PCA takes fewer computations than linear PCA to find the principal directions.
+    \item The eigenvectors of the kernel matrix $K$ are pointing in the same direction as the eigenvectors of the covariance matrix $C$.
+    \item Kernel PCA takes more computations than linear PCA to find the principal directions.
+\end{enumerate}
+\hfill [Ans: a, b]
+
 \end{document}
