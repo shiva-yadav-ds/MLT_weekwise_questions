@@ -93,23 +93,8 @@ for w in WEEKS:
               <span class="week-card-right"><span class="card-format-tag">PDF</span><span class="week-open-arrow" aria-hidden="true">→</span></span>
             </a>''')
 
-topic_cards = '\n'.join(f'<article class="topic-guide"><h3>{week_link(w)}</h3><p>{w["count"]} numbered questions · {esc(", ".join(w["topics"][:2]))}</p></article>' for w in WEEKS)
-content = f'''<section class="study-section" aria-labelledby="study-heading">
-          <h2 id="study-heading">Machine Learning Techniques: week wise practice</h2>
-          <p>This MLT question bank brings together practice and previous year exam questions for students revising Machine Learning Techniques in the IIT Madras BS in Data Science and Applications. Choose a week above to open its PDF in the reader, or use the topic guides below to review what each collection covers.</p>
-          <p>The PDFs include question statements, mathematical notation, datasets, graphs where required and answer keys. Try each question before checking the supplied answer. Comprehension questions may contain multiple subquestions, so the counts below refer to the numbered question groups.</p>
-          <div class="topic-grid">{topic_cards}</div>
-        </section>
-        <section class="study-section" aria-labelledby="faq-heading">
-          <h2 id="faq-heading">About the IITM MLT question PDFs</h2>
-          <details><summary>What does MLT stand for?</summary><p>MLT stands for Machine Learning Techniques. This portal provides week wise study questions for students in the IIT Madras BS in Data Science and Applications program.</p></details>
-          <details><summary>Which weeks are available?</summary><p>All twelve weeks are available, from PCA and kernel methods to regression, classification, support vector machines and neural networks. Each week has a topic guide and a PDF that you can read or download.</p></details>
-          <details><summary>Do the PDFs include answers and graphs?</summary><p>The collections include answer keys and preserve the diagrams, graphs and tables needed for the questions. Answer keys are supplied for revision; they are not full worked solutions.</p></details>
-          <details><summary>Is this an official IIT Madras website?</summary><p>No. Shiva curates this unofficial student-created resource for study and revision. It is not affiliated with IIT Madras. Use your course materials for the current syllabus and assessment instructions.</p></details>
-        </section>'''
-
 home = (ROOT / 'index.html').read_text()
-for name, value in [('HEAD', head(home_title, home_desc, '', home_graph)), ('CARDS', '\n'.join(cards)), ('CONTENT', content)]:
+for name, value in [('HEAD', head(home_title, home_desc, '', home_graph)), ('CARDS', '\n'.join(cards))]:
     home = replace_block(home, name, value)
 (ROOT / 'index.html').write_text(home)
 

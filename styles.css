@@ -874,12 +874,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-blue); o
 .study-section h3 { font-size: 17px; margin-bottom: 8px; }
 .study-section p { color: var(--text-secondary); margin-bottom: 14px; }
 .study-section a, .breadcrumbs a, .week-pagination a { color: var(--accent-blue); text-underline-offset: 3px; }
-.topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.topic-guide { padding: 18px 20px; border: 1px solid var(--border-color); border-radius: 10px; }
-.topic-guide p { font-size: 14px; margin-bottom: 0; }
-.study-section details { padding: 16px 0; border-bottom: 1px solid var(--border-color); }
-.study-section summary { cursor: pointer; font-weight: 600; }
-.study-section details p { margin: 10px 0 0; }
 .week-page { width: 100%; max-width: 1060px; margin: 0 auto; padding: 32px 24px 48px; }
 .week-page .gallery-header { text-align: left; margin: 26px 0; }
 .week-page .gallery-subtitle { max-width: 800px; margin: 0; }
@@ -894,7 +888,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-blue); o
 .skip-link { position: absolute; left: 16px; top: -80px; padding: 12px; background: white; z-index: 100; }
 .skip-link:focus { top: 8px; }
 @media (max-width: 768px) {
-  .topic-grid { grid-template-columns: 1fr; }
   .week-page { padding: 24px 18px 36px; }
   .study-section h2 { font-size: 20px; }
   .week-page .gallery-title { font-size: 26px; }
