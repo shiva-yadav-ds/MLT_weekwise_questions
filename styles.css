@@ -529,7 +529,7 @@ body.pdf-active .top-header {
 }
 
 .btn-icon {
-  background: transparent;
+  background: #ffffff;
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
   width: 28px;
@@ -539,7 +539,6 @@ body.pdf-active .top-header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
   transition: all 0.15s ease;
 }
 
@@ -547,11 +546,6 @@ body.pdf-active .top-header {
   background-color: #ffffff;
   border-color: var(--border-hover);
   color: var(--text-primary);
-}
-
-.btn-back-center {
-  font-size: 11.5px;
-  padding: 3px 8px;
 }
 
 .drawer-content {

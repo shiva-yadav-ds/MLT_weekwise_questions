@@ -35,7 +35,6 @@ const pdfFrame = document.getElementById("pdfFrame");
 const currentWeekTitle = document.getElementById("currentWeekTitle");
 
 const btnCollapseDrawer = document.getElementById("btnCollapseDrawer");
-const btnBackToCenter = document.getElementById("btnBackToCenter");
 const btnHeaderHome = document.getElementById("btnHeaderHome");
 const btnPdfHome = document.getElementById("btnPdfHome");
 const btnToggleDrawer = document.getElementById("btnToggleDrawer");
@@ -113,7 +112,8 @@ function renderCollapsedRail() {
   const expandBtn = document.createElement("button");
   expandBtn.className = "rail-btn";
   expandBtn.title = "Expand Weeks Sidebar";
-  expandBtn.innerHTML = `❯`;
+  expandBtn.setAttribute("aria-label", "Expand weeks sidebar");
+  expandBtn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m13 9 3 3-3 3"/></svg>`;
   expandBtn.addEventListener("click", () => toggleDrawer(false));
   collapsedRailItems.appendChild(expandBtn);
 
@@ -216,11 +216,6 @@ function attachEventListeners() {
   // Collapse button inside drawer
   if (btnCollapseDrawer) {
     btnCollapseDrawer.addEventListener("click", () => toggleDrawer(true));
-  }
-
-  // Back to Central Overview button inside drawer
-  if (btnBackToCenter) {
-    btnBackToCenter.addEventListener("click", returnToCenter);
   }
 
   // Top header button to return home
