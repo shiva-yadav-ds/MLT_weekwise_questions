@@ -693,17 +693,12 @@ The covariance matrix computed from $D$ has eigenvalues $\lambda_i=100\,2^{-i}$,
 \hfill [Ans: 100]
 \vspace{1.5em}
 
-\noindent 45. If the function is called as \texttt{compute\_metric(45, 75)}, what value will the function return?
 
-\hfill [Ans: 15]
-
-\noindent{\small\textit{Source note: The function definition is missing in the supplied reference.}}
-\vspace{2em}
 
 \noindent{\Large \textsf{\textbf{Dec 2022 End Term}}}
 \vspace{0.8em}
 
-\noindent 46. \textbf{Comprehension:} \\
+\noindent 45. \textbf{Comprehension:} \\
 Upon performing standard PCA on a centered dataset in $\mathbb{R}^3$, we get the principal components to be:
 \[
 \mathbf{w}_1=[1\quad0\quad0]^T,\quad
@@ -735,21 +730,19 @@ $[x_1\quad x_2\quad x_3]^T$ denotes a data point. Here, $x_1,x_2,x_3$ are the th
 \noindent{\Large \textsf{\textbf{Apr 2023 End Term}}}
 \vspace{0.8em}
 
-\noindent 47. Standard PCA was applied on a centered dataset in $\mathbb{R}^6$. All the eigenvalues of the covariance matrix of this centered dataset are given below in decreasing order with $\lambda>1$:
+\noindent 46. Standard PCA was applied on a centered dataset in $\mathbb{R}^6$. All the eigenvalues of the covariance matrix of this centered dataset are given below in decreasing order with $\lambda>1$:
 \[
 \lambda^5,\quad\lambda^4,\quad\lambda^3,\quad\lambda^2,\quad\lambda,\quad1.
 \]
-If the sum of the variances along the first principal components is exactly 88.88\% of the total variance, what is the value of $\lambda$? Enter the nearest integer as your answer. Note that the total variance is the sum of the variances along each principal component. Hint: $\lambda^2+\lambda+1$.
+If the sum of the variances along the first three principal components is exactly 88.88\% of the total variance, what is the value of $\lambda$? Enter the nearest integer as your answer. Note that the total variance is the sum of the variances along each principal component. Hint: $\lambda^2+\lambda+1$.
 
 \hfill [Ans: 2]
-
-\noindent{\small\textit{Source note: The number of retained principal components is not specified in the supplied reference.}}
 \vspace{2em}
 
 \noindent{\Large \textsf{\textbf{Sep 2023 End Term}}}
 \vspace{0.8em}
 
-\noindent 48. When PCA is applied to a certain mean-centered dataset in $\mathbb{R}^5$, the eigenvalues of the covariance matrix are $10,15,9,0,0$ and the corresponding eigenvectors are
+\noindent 47. When PCA is applied to a certain mean-centered dataset in $\mathbb{R}^5$, the eigenvalues of the covariance matrix are $10,15,9,0,0$ and the corresponding eigenvectors are
 \begin{gather*}
 \left[\sqrt{\frac12},\,\sqrt{\frac12},\,0,0,0\right]^T,\quad
 \left[-\sqrt{\frac12},\,\sqrt{\frac12},\,0,0,0\right]^T,\quad
@@ -765,7 +758,7 @@ What is the variance of the dataset?
 \noindent{\Large \textsf{\textbf{Dec 2023 End Term}}}
 \vspace{0.8em}
 
-\noindent 49. Consider the dataset $D=\{(-1,-1),(0,1),(1,1)\}$. What is the first principal component (i.e., the direction corresponding to the largest eigenvalue of the covariance matrix) for the above dataset? (MSQ)
+\noindent 48. Consider the dataset $D=\{(-1,-1),(0,1),(1,1)\}$. What is the first principal component (i.e., the direction corresponding to the largest eigenvalue of the covariance matrix) for the above dataset? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item $\begin{bmatrix}1\\0\end{bmatrix}$
     \item $\begin{bmatrix}0\\1\end{bmatrix}$
@@ -776,7 +769,7 @@ What is the variance of the dataset?
 \vspace{1.5em}
 
 % Shared context recovered from MLT- Week 2 PYQs.pdf, page 19 (Dec 2023 End Term).
-\noindent 50. A team was given a dataset $X\in\mathbb{R}^{d\times n}$ where $d$ denotes the number of features and $n$ denotes the number of samples. They found that there are 10 samples in the dataset and each sample contains 100 features. Assume that the data points $\mathbf{x}_4$ to $\mathbf{x}_{10}$ are all linear combinations of the linearly independent data points $(\mathbf{x}_1,\mathbf{x}_2,\mathbf{x}_3)$.
+\noindent 49. A team was given a dataset $X\in\mathbb{R}^{d\times n}$ where $d$ denotes the number of features and $n$ denotes the number of samples. They found that there are 10 samples in the dataset and each sample contains 100 features. Assume that the data points $\mathbf{x}_4$ to $\mathbf{x}_{10}$ are all linear combinations of the linearly independent data points $(\mathbf{x}_1,\mathbf{x}_2,\mathbf{x}_3)$.
 
 Suppose the team applies linear PCA on the dataset and reconstructs the data points with zero error using $k$ principal components (directions). For which value of $k$ would the reconstruction error become zero?
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
