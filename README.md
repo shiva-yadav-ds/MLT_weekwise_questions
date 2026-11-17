@@ -8,7 +8,7 @@ Live site: https://shiva-yadav-ds.github.io/MLT_weekwise_questions/
 
 The homepage keeps the simple week grid and original footer, with SEO metadata in the document head. Its static week links work without JavaScript. Topic guides remain on separate week pages; no extra topic cards, revision paragraphs or FAQs are added to the homepage. Each `week-N.html` has its own topic summary, revision guidance, title, description, canonical URL, social preview, LearningResource schema and breadcrumb schema. `sitemap.xml` lists the homepage, twelve guides and twelve PDFs. The existing reader remains available at `index.html?week=N`; its canonical points to the homepage because these URLs share the same application HTML.
 
-Edit `seo-config.json` to update the live URL or week descriptions. After changing the numbered questions in a `.tex` source, run:
+LaTeX sources are in `source/tex`, generated PDFs are in `output/pdf`, and question figures are in `assets/questions`. Edit `seo-config.json` to update the live URL or week descriptions. After changing the numbered questions in a `.tex` source, run:
 
 ```sh
 python3 scripts/build-seo.py

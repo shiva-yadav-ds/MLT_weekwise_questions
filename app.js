@@ -4,18 +4,18 @@
  */
 
 const WEEKS_DATA = [
-  { id: 1, name: "Week-1", pdf: "Mlt_week_1_QP.pdf" },
-  { id: 2, name: "Week-2", pdf: "Mlt_week_2_QP.pdf" },
-  { id: 3, name: "Week-3", pdf: "Mlt_week_3_QP.pdf" },
-  { id: 4, name: "Week-4", pdf: "Mlt_week_4_QP.pdf" },
-  { id: 5, name: "Week-5", pdf: "Mlt_week_5_QP.pdf" },
-  { id: 6, name: "Week-6", pdf: "Mlt_week_6_QP.pdf" },
-  { id: 7, name: "Week-7", pdf: "Mlt_week_7_QP.pdf" },
-  { id: 8, name: "Week-8", pdf: "Mlt_week_8_QP.pdf" },
-  { id: 9, name: "Week-9", pdf: "Mlt_week_9_QP.pdf" },
-  { id: 10, name: "Week-10", pdf: "Mlt_week_10_QP.pdf" },
-  { id: 11, name: "Week-11", pdf: "Mlt_week_11_QP.pdf" },
-  { id: 12, name: "Week-12", pdf: "Mlt_week_12_QP.pdf" }
+  { id: 1, name: "Week-1", pdf: "output/pdf/Mlt_week_1_QP.pdf" },
+  { id: 2, name: "Week-2", pdf: "output/pdf/Mlt_week_2_QP.pdf" },
+  { id: 3, name: "Week-3", pdf: "output/pdf/Mlt_week_3_QP.pdf" },
+  { id: 4, name: "Week-4", pdf: "output/pdf/Mlt_week_4_QP.pdf" },
+  { id: 5, name: "Week-5", pdf: "output/pdf/Mlt_week_5_QP.pdf" },
+  { id: 6, name: "Week-6", pdf: "output/pdf/Mlt_week_6_QP.pdf" },
+  { id: 7, name: "Week-7", pdf: "output/pdf/Mlt_week_7_QP.pdf" },
+  { id: 8, name: "Week-8", pdf: "output/pdf/Mlt_week_8_QP.pdf" },
+  { id: 9, name: "Week-9", pdf: "output/pdf/Mlt_week_9_QP.pdf" },
+  { id: 10, name: "Week-10", pdf: "output/pdf/Mlt_week_10_QP.pdf" },
+  { id: 11, name: "Week-11", pdf: "output/pdf/Mlt_week_11_QP.pdf" },
+  { id: 12, name: "Week-12", pdf: "output/pdf/Mlt_week_12_QP.pdf" }
 ];
 
 // App State
@@ -42,6 +42,9 @@ const btnToggleDrawer = document.getElementById("btnToggleDrawer");
 const btnDownloadPdf = document.getElementById("btnDownloadPdf");
 const btnNewTabPdf = document.getElementById("btnNewTabPdf");
 const btnFullscreenPdf = document.getElementById("btnFullscreenPdf");
+const subjectLinks = document.getElementById("subjectLinks");
+const subjectScrollPrev = document.getElementById("subjectScrollPrev");
+const subjectScrollNext = document.getElementById("subjectScrollNext");
 
 /**
  * Initialize Portal
@@ -213,6 +216,15 @@ function returnToCenter() {
  * Attach UI Event Listeners
  */
 function attachEventListeners() {
+  const scrollSubjects = direction => {
+    if (!subjectLinks) return;
+    const distance = Math.max(240, Math.round(subjectLinks.clientWidth * 0.72));
+    subjectLinks.scrollBy({ left: direction * distance, behavior: "smooth" });
+  };
+
+  subjectScrollPrev?.addEventListener("click", () => scrollSubjects(-1));
+  subjectScrollNext?.addEventListener("click", () => scrollSubjects(1));
+
   // Collapse button inside drawer
   if (btnCollapseDrawer) {
     btnCollapseDrawer.addEventListener("click", () => toggleDrawer(true));

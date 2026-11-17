@@ -53,7 +53,7 @@ def head(title, description, path, graph, kind='website'):
   <meta name="twitter:description" content="{esc(description, quote=True)}">
   <meta name="twitter:image" content="{esc(image, quote=True)}">
   <meta name="twitter:image:alt" content="IITM MLT Week Wise Questions — Machine Learning Techniques, Weeks 1–12">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=subjects-1">
   {schema_script(graph)}'''
 
 
@@ -72,9 +72,9 @@ def week_link(w):
 items = []
 for w in WEEKS:
     i = w['id']
-    source = (ROOT / f'Mlt_week_{i}_QP.tex').read_text()
+    source = (ROOT / 'source' / 'tex' / f'Mlt_week_{i}_QP.tex').read_text()
     w['count'] = len(re.findall(r'\\noindent\s+\d+\.', source))
-    if not w['count'] or not (ROOT / f'Mlt_week_{i}_QP.pdf').is_file():
+    if not w['count'] or not (ROOT / 'output' / 'pdf' / f'Mlt_week_{i}_QP.pdf').is_file():
         raise ValueError(f'Missing Week {i} source or PDF')
     items.append({'@type': 'ListItem', 'position': i, 'name': f'IITM MLT Week {i}: {w["topic"]}', 'url': BASE + f'week-{i}.html'})
 
@@ -104,7 +104,7 @@ for w in WEEKS:
     title = f'IITM MLT Week {i} Questions | {w["topic"]}'
     desc = f'Practice IITM MLT Week {i}: {w["topic"]}. Browse {w["count"]} numbered questions with answer keys, topic guidance and a downloadable Machine Learning Techniques PDF.'
     graph = [
-        {'@type': 'LearningResource', '@id': BASE + path + '#resource', 'url': BASE + path, 'name': title, 'description': desc, 'inLanguage': 'en', 'learningResourceType': 'Question bank', 'educationalUse': 'Practice and revision', 'isAccessibleForFree': True, 'about': [{'@type': 'Thing', 'name': t} for t in w['topics']], 'author': {'@type': 'Person', 'name': 'Shiva Yadav'}, 'audience': {'@type': 'EducationalAudience', 'educationalRole': 'student'}, 'encoding': {'@type': 'MediaObject', 'contentUrl': BASE + f'Mlt_week_{i}_QP.pdf', 'encodingFormat': 'application/pdf'}},
+        {'@type': 'LearningResource', '@id': BASE + path + '#resource', 'url': BASE + path, 'name': title, 'description': desc, 'inLanguage': 'en', 'learningResourceType': 'Question bank', 'educationalUse': 'Practice and revision', 'isAccessibleForFree': True, 'about': [{'@type': 'Thing', 'name': t} for t in w['topics']], 'author': {'@type': 'Person', 'name': 'Shiva Yadav'}, 'audience': {'@type': 'EducationalAudience', 'educationalRole': 'student'}, 'encoding': {'@type': 'MediaObject', 'contentUrl': BASE + f'output/pdf/Mlt_week_{i}_QP.pdf', 'encodingFormat': 'application/pdf'}},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'IITM MLT Week Wise Questions', 'item': BASE}, {'@type': 'ListItem', 'position': 2, 'name': f'Week {i}: {w["topic"]}', 'item': BASE + path}]}
     ]
     topics = ''.join(f'<li>{esc(t)}</li>' for t in w['topics'])
@@ -136,8 +136,8 @@ for w in WEEKS:
       <p>{esc(w['summary'])}</p>
       <div class="resource-actions">
         <a class="btn-primary" href="index.html?week={i}">Read Week {i} questions</a>
-        <a class="btn-minimal" href="Mlt_week_{i}_QP.pdf" download>Download Week {i} PDF</a>
-        <a class="btn-minimal" href="Mlt_week_{i}_QP.pdf" target="_blank" rel="noopener">Open PDF in new tab</a>
+        <a class="btn-minimal" href="output/pdf/Mlt_week_{i}_QP.pdf" download>Download Week {i} PDF</a>
+        <a class="btn-minimal" href="output/pdf/Mlt_week_{i}_QP.pdf" target="_blank" rel="noopener">Open PDF in new tab</a>
       </div>
       <p>The complete question statements, options, numerical data and any supporting graphs or tables are in the PDF. Numbered comprehension questions can include several subquestions. Answer keys are included for checking your attempt; these are not full worked solutions.</p>
     </section>
@@ -164,7 +164,7 @@ for w in WEEKS:
 ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 ET.register_namespace('', ns)
 sitemap = ET.Element(f'{{{ns}}}urlset')
-paths = [''] + [f'week-{w["id"]}.html' for w in WEEKS] + [f'Mlt_week_{w["id"]}_QP.pdf' for w in WEEKS]
+paths = [''] + [f'week-{w["id"]}.html' for w in WEEKS] + [f'output/pdf/Mlt_week_{w["id"]}_QP.pdf' for w in WEEKS]
 for path in paths:
     entry = ET.SubElement(sitemap, f'{{{ns}}}url')
     ET.SubElement(entry, f'{{{ns}}}loc').text = BASE + path
