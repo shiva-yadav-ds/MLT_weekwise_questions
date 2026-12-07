@@ -1,5 +1,5 @@
-# Crawlers read robots.txt at the HOST ROOT, not a project subdirectory.
-# For GitHub project Pages, submit this sitemap directly in Search Console.
+# Crawlers read robots.txt at the host root; for GitHub project Pages,
+# also submit this sitemap directly in Google Search Console.
 User-agent: *
 Allow: /
 

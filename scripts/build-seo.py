@@ -35,7 +35,8 @@ def head(title, description, path, graph, kind='website'):
   <meta name="description" content="{esc(description, quote=True)}">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Shiva Yadav">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#f9f9f6">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="{esc(canonical, quote=True)}">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="{kind}">
@@ -53,7 +54,10 @@ def head(title, description, path, graph, kind='website'):
   <meta name="twitter:description" content="{esc(description, quote=True)}">
   <meta name="twitter:image" content="{esc(image, quote=True)}">
   <meta name="twitter:image:alt" content="IITM MLT Week Wise Questions — Machine Learning Techniques, Weeks 1–12">
-  <link rel="stylesheet" href="styles.css?v=subjects-1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v=scholar-light-1">
   {schema_script(graph)}'''
 
 
