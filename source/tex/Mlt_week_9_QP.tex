@@ -43,66 +43,432 @@
 \end{center}
 \vspace{1em}
 
-\noindent{\Large \textsf{\textbf{2024 Mar 24 Quiz 2}}}
+\noindent{\Large \textsf{\textbf{2026 Sep 13 ET}}}
 \vspace{0.8em}
 
-\noindent 1. The training dataset for a binary classification problem is as follows:
-\[
-\{\ (\mathbf{u},\, 1),\quad (-2\mathbf{u},\, 0),\quad (3\mathbf{u},\, 1),\quad (-4\mathbf{u},\, 0)\ \}
-\]
-where $\mathbf{u} \in \mathbb{R}^d$ is a constant, and the labels belong to $0, 1$. Let $\mathbf{w}$ be the weight vector of a linear classifier. What condition should the weight vector satisfy for the zero-one loss to be zero on this dataset?
+\noindent 1. \textbf{(MSQ)} Let $S = (x_1, y_1), \ldots, (x_n, y_n)$ be $n$ points in $\mathbb{R}^d$ that are linearly separable by a hyperplane through the origin. Construct $S' = (c x_1, y_1), \ldots, (c x_n, y_n)$ where $c > 1$ is a constant. The perceptron algorithm (initialised at $w = 0$, learning rate 1) is run on both $S$ and $S'$, using the same ordering of points in both runs. Which of the following statements are true?
 \begin{enumerate}[label=(\alph*)]
-    \item $\mathbf{w}^T\mathbf{u} < 0$
-    \item $\mathbf{w}^T\mathbf{u} > 0$
-    \item $\mathbf{w}^T\mathbf{u} = 0$
-    \item We can never find a $\mathbf{w}$ for which the zero-one loss becomes zero on this dataset.
+    \item The mistake bound of the perceptron on $S'$ is strictly larger than its mistake bound on $S$.
+    \item $S'$ may fail to be linearly separable.
+    \item The perceptron is guaranteed to converge on $S'$.
+    \item The perceptron produces exactly the same decision boundary on $S$ and on $S'$.
+\end{enumerate}
+
+\hfill [Ans: c, d]
+
+\vspace{1.5em}
+
+\noindent 2. \textbf{(MSQ)} Let
+\[
+g(z) = \frac{1}{1 + e^{-z}}
+\]
+be the sigmoid (logistic) function. Select all statements below that are true for every $z \in \mathbb{R}$.
+\begin{enumerate}[label=(\alph*)]
+    \item $g(-z) = 1 - g(z)$.
+    \item $g$ is a non-decreasing function but not strictly increasing.
+    \item $g$ is a strictly increasing function.
+    \item $g$ is convex on all of $\mathbb{R}$.
+\end{enumerate}
+
+\hfill [Ans: a, c]
+
+\vspace{1.5em}
+
+\noindent 3. In logistic regression, a point is classified positive only if $P(y=1 \mid x) = \sigma(w^T x) \geq 0.75$. What score threshold $\theta$ (with $w^T x = \theta$ at the boundary of this rule) does this correspond to? (Round to 2 decimal places.)
+
+\hfill [Ans: 1.08 to 1.10]
+
+\vspace{1.5em}
+
+\noindent 4. Consider a binary classification dataset in which the two classes are perfectly linearly separable. You are considering a Perceptron, Logistic Regression, and a Decision Tree. If the objective is to learn a linear decision boundary and no probability estimates are required, which of the following classifiers are appropriate choices?
+\begin{enumerate}[label=(\alph*)]
+    \item Perceptron only
+    \item Logistic Regression only
+    \item Both Perceptron and Logistic Regression
+    \item Decision Tree only
+\end{enumerate}
+
+\hfill [Ans: c]
+\vspace{1.5em}
+
+\noindent 5. \textbf{(MSQ)} Consider binary classification on input features $x \in \mathbb{R}^d$. Define the \textit{decision boundary} of a trained classifier as the set of points at which its predicted label changes. For which of the following method(s) can this decision boundary be non-linear in $x$?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Perceptron.
+    \item Logistic regression, predicting the positive class when $\sigma(w^T x) \geq 0.5$.
+    \item $1$-nearest-neighbour with Euclidean distance.
+    \item A decision tree using axis-aligned splits.
+    \item Gaussian Na\"{i}ve Bayes in which the class-conditional feature variances differ between the two classes.
+    \item A support vector machine with a linear kernel.
+    \item A support vector machine with an RBF (Gaussian) kernel.
+\end{enumerate}
+\hfill [Ans: c, d, e, g]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 May 06 ET}}}
+\vspace{0.8em}
+
+\noindent 6. Consider a dataset with two data-points for a binary classification problem with features in $\mathbb{R}^2$. $(1, 0)$ is a data-point from the positive class while $(-1, 0)$ is from the negative class. We now consider three linear classifiers: perceptron, logistic regression and SVM. \\
+Use gradient ascent to train the logistic regression model with $\eta = 1$. For both perceptron and logistic regression, run exactly one iteration of their respective algorithms starting with $w^{(0)} = (0, 0)$ in each case. That is, you should stop after you get $w^{(1)}$. Train the SVM in the usual way. \\
+Use 0 as the negative class label for logistic regression and $-1$ for SVM and perceptron. Use the following rule for determining the predicted labels for the three classifiers: \\
+\begin{center}
+\begin{tabular}{c|c}
+\textbf{SVM and Perceptron} & \textbf{Logistic Regression} \\
+$\hat{y} = \begin{cases} 1, & w^T x \ge 0 \\ -1, & w^T x < 0 \end{cases}$ & $\hat{y} = \begin{cases} 1, & w^T x \ge 0 \\ 0, & w^T x < 0 \end{cases}$
+\end{tabular}
+\end{center}
+If $w^* \in \mathbb{R}^2$ is the weight vector with the largest margin, which of the following is true?
+\begin{enumerate}[label=(\alph*)]
+    \item All three classifiers output $w^*$
+    \item Only SVM outputs $w^*$
+    \item Only SVM and perceptron output $w^*$
+    \item Only perceptron and logistic regression output $w^*$
+\end{enumerate}
+
+\hfill [Ans: a]
+
+\vspace{1.5em}
+
+\noindent 7. \textbf{(MSQ)} Consider a dataset in $\mathbb{R}^2$ defined as:
+\[
+D = \{([1, 1]^T, +1), ([2, 1]^T, +1), ([1, -1]^T, -1), ([2, -1]^T, -1)\}.
+\]
+Which of the following weight vectors $w \in \mathbb{R}^2$ can correctly separate the two classes using a linear decision boundary? (Select all that apply.)
+\begin{enumerate}[label=(\alph*)]
+    \item $w = [0, 1]^T$
+    \item $w = [1, 0]^T$
+    \item $w = [1, 5]^T$
+    \item $w = [-1, 1]^T$
+\end{enumerate}
+
+\hfill [Ans: a, c]
+\vspace{1.5em}
+
+\newpage
+\noindent 8. \textbf{(MSQ)} Consider a binary classification dataset in $\mathbb{R}^4$ that is linearly separable. Suppose there exist two distinct weight vectors $\mathbf{w}_1$ and $\mathbf{w}_2$ that both correctly classify all training points with a positive margin. The Perceptron algorithm is applied to this dataset. Which of the following statements are correct? (Select all that apply.)
+\begin{enumerate}[label=(\alph*)]
+    \item The Perceptron algorithm is guaranteed to converge to $\mathbf{w}_1$.
+    \item The final weight vector obtained by the Perceptron algorithm depends on the initialization and the order in which the data points are presented.
+    \item The Perceptron algorithm is guaranteed to converge to some separating hyperplane in a finite number of updates.
+    \item The Perceptron algorithm always converges to the maximum margin separator among all possible separating hyperplanes.
+\end{enumerate}
+
+\hfill [Ans: b, c]
+
+\vspace{1.5em}
+
+\noindent 9. Consider a binary classification problem using logistic regression. The model predicts the probability of class $+1$ as:
+\[
+P(y = +1 \mid x) = \frac{1}{1 + e^{-w^T x}}
+\]
+A threshold of 0.7 is used for classification. The predicted class label is given by:
+\[
+P(y \mid x) = \begin{cases} +1, & \text{if } P(y = +1 \mid x) \geq 0.7 \\ -1, & \text{otherwise} \end{cases}
+\]
+The values of $w^T x$ for the following datapoints are: $x_1: -1.2,\ x_2: 0.0,\ x_3: 2.5,\ x_4: 0.4,\ x_5: 0.8$. How many datapoints will be classified as class $+1$?
+
+\hfill [Ans: 1]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 Apr 06 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 10. A dataset is said to be \textbf{linearly separable} if we can find a linear classifier that achieves zero error for that dataset. Select all linearly separable datasets. The red circles represent data-points with label $-1$ while the green squares represent data-points with label $+1$. The sizes of the squares and circles are blown up for clarity; the data-point sits at the center of the square/circle.
+
+\noindent \textbf{Note}: The options are independent of each other. We are not looking for a single classifier that will work for multiple options.
+\begin{center}
+    \includegraphics[width=0.6\textwidth]{w9_apr26q2_q7_datasets.png}
+\end{center}
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Dataset-1
+    \item Dataset-2
+    \item Dataset-3
+    \item Dataset-4
+\end{enumerate}
+\hfill [Ans: c, d]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Dec 18 ET}}}
+\vspace{0.8em}
+
+\noindent 11. Consider the following training dataset for a binary classification problem:
+\[
+\mathcal{D} = \{(u, 1), (2u, 0), (3u, 1), (4u, 0)\},
+\]
+where $u \in \mathbb{R}^d$ is a fixed nonzero constant and labels belong to $\{0, 1\}$. Let $w$ be the weight vector of a linear classifier. What condition should the weight vector satisfy for the 0-1 loss to be zero on this dataset?
+\begin{enumerate}[label=(\alph*)]
+    \item $w^T u < 0$
+    \item $w^T u > 0$
+    \item $w^T u = 0$
+    \item No such weight vector $w$ exists.
+\end{enumerate}
+
+\hfill [Ans: d]
+
+\vspace{1.5em}
+
+\noindent 12. \textbf{(MSQ)} Given a training set $\{(x_i, y_i)\}_{i=1}^n$, where $x_i \in \mathbb{R}^d$ and $y_i \in \{0, 1\}$, we want to estimate the parameter $w$ for the logistic regression model. Following is the update rule for estimating $w$:
+\[
+w^{t+1} = w^t + \eta \left[ \sum_{i=1}^n x_i \left( y_i - \frac{1}{1 + e^{-w_t^T x_i}} \right) \right].
+\]
+Select the correct options from the following:
+\begin{enumerate}[label=(\alph*)]
+    \item If $y_i = 1$, and $\dfrac{1}{1 + e^{-w_t^T x_i}}$ is close to 1, then such points will not contribute much to the update of $w$.
+    \item If $y_i = 1$, and $\dfrac{1}{1 + e^{-w_t^T x_i}}$ is close to 0, then such points will not contribute much to the update of $w$.
+    \item If $y_i = 0$, and $\dfrac{1}{1 + e^{-w_t^T x_i}}$ is close to 1, then such points will not contribute much to the update of $w$.
+    \item If $y_i = 0$, and $\dfrac{1}{1 + e^{-w_t^T x_i}}$ is close to 0, then such points will not contribute much to the update of $w$.
+\end{enumerate}
+
+\hfill [Ans: a, d]
+\vspace{1.5em}
+
+\newpage
+\noindent 13. Consider a binary logistic regression model with the sigmoid function
+\[
+\sigma(z) = \frac{1}{1 + e^{-z}}.
+\]
+Given a single training sample $(x, y)$ where $x = \begin{bmatrix} 1.5 \\ -0.8 \end{bmatrix}$, $y = 1$, and current weight vector $w = \begin{bmatrix} 0.4 \\ 0.6 \end{bmatrix}$, compute the cross-entropy loss for this sample given by
+\[
+L(w) = - [y \log_{10}(\hat{y}) + (1 - y) \log_{10}(1 - \hat{y})], \quad \text{where } \hat{y} = \sigma(w^T x).
+\]
+Write your answer correct to three decimal places.
+
+\hfill [Ans: 0.273 to 0.279]
+
+\vspace{2em}
+
+\noindent 14. Consider two datasets $D^{(1)}$ and $D^{(2)}$ where:
+\[
+D^{(1)} = \{(x_1^{(1)}, y_1^{(1)}), \ldots, (x_n^{(1)}, y_n^{(1)})\}, \quad D^{(2)} = \{(x_1^{(2)}, y_1^{(2)}), \ldots, (x_m^{(2)}, y_m^{(2)})\}
+\]
+such that $x_i^{(1)} \in \mathbb{R}^{d_1}$ and $x_i^{(2)} \in \mathbb{R}^{d_2}$, where $d_1 > d_2$ and $n > m$. The maximum number of mistakes made by the perceptron algorithm is higher on dataset $D^{(1)}$ than on dataset $D^{(2)}$.
+\begin{enumerate}[label=(\alph*)]
+    \item True
+    \item False
+\end{enumerate}
+
+\hfill [Ans: b]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Dec 18 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 15. In logistic regression, the batch gradient descent update rule is
+\[
+w_{t+1} = w_t - \eta \cdot \frac{1}{N} \sum_{i=1}^{N} (\hat{y}_i - y_i) x_i,
+\]
+where $\hat{y}_i = \sigma(w_t^\top x_i)$. For the current mini-batch containing two training samples
+\[
+x_1 = \begin{bmatrix} 2 \\ -1 \end{bmatrix},\quad y_1 = 1, \qquad x_2 = \begin{bmatrix} 1 \\ 3 \end{bmatrix},\quad y_2 = 0,
+\]
+and the current weight vector and learning rate
+\[
+w_t = \begin{bmatrix} 0.5 \\ 0.2 \end{bmatrix}, \qquad \eta = 0.1,
+\]
+compute the updated weight vector $w_{t+1}$.
+\begin{enumerate}[label=(\alph*), itemsep=4pt, topsep=3pt]
+    \item $\begin{bmatrix} 0.4935 \\ 0.0720 \end{bmatrix}$
+    \item $\begin{bmatrix} 0.5102 \\ 0.1840 \end{bmatrix}$
+    \item $\begin{bmatrix} 0.4628 \\ 0.0984 \end{bmatrix}$
+    \item $\begin{bmatrix} 0.5481 \\ 0.0123 \end{bmatrix}$
+\end{enumerate}
+\hfill [Ans: a]
+
+\noindent{\small\textit{Source note: The official answer key marks (c). Applying the given update rule ($\hat{y}_1 = \sigma(0.8) \approx 0.690$, $\hat{y}_2 = \sigma(1.1) \approx 0.750$) gives $w_{t+1} \approx (0.4935, 0.0720)^T$, which is option (a).}}
+\vspace{1.5em}
+
+\noindent 16. Consider a linearly separable dataset $D = \{(x_i, y_i)\}_{i=1}^{n}$, where each feature vector satisfies $\|x_i\| \le 1$. Suppose there exists a weight vector $w^*$ that correctly classifies all examples with margin $\gamma = \frac{1}{2}$. Let the perceptron algorithm be run on this dataset and produce a separating weight vector $w_{\text{perc}}$, with margin is 3. What will be the upper bound on the number of mistakes the perceptron can make?
+
+\hfill [Ans: 4]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Aug 31 ET}}}
+\vspace{0.8em}
+
+\noindent 17. Consider the following dataset:
+\[
+D = \left\{ \left( \begin{bmatrix} -2 \\ 1 \end{bmatrix}, +1 \right), \left( \begin{bmatrix} -1 \\ 1 \end{bmatrix}, +1 \right), \left( \begin{bmatrix} -1 \\ -1 \end{bmatrix}, -1 \right), \left( \begin{bmatrix} 2 \\ 1 \end{bmatrix}, -1 \right) \right\}.
+\]
+The perceptron algorithm is applied on this data set with the weight vector initialized to $\begin{bmatrix} 0 & 0 \end{bmatrix}^T$. Will the algorithm converge after the second round of update of the weight vector? While looking for mistakes, cycle through the data points from left to right.
+\begin{enumerate}[label=(\alph*)]
+    \item Yes
+    \item No
 \end{enumerate}
 
 \hfill [Ans: b]
 
 \vspace{1.5em}
 
-\noindent 2. \textbf{(MSQ)} Consider the following data-points in a binary classification problem. $\mathbf{w}$ is the weight vector corresponding to a linear classifier. The labels are $+1$ and $-1$.
-
-\vspace{0.8em}
-\begin{center}
-\begin{tikzpicture}[scale=1.1, >=Stealth]
-    % Axes
-    \draw[->] (-3.5,0) -- (3.5,0) node[right] {$x_1$};
-    \draw[->] (0,-2.0) -- (0,2.8) node[above] {$x_2$};
-
-    % Decision boundary line (diagonal, upper-left to lower-right)
-    \draw[thick] (-3.0, 2.5) -- (2.0, -1.8);
-
-    % Weight vector w (pointing along positive x1 direction, slightly up)
-    \draw[->, thick] (0,0) -- (0.9, 0.5) node[right] {$\mathbf{w}$};
-
-    % Data points
-    \filldraw[blue] (-1.1, 1.3) circle (3pt) node[right=2pt] {$\mathbf{x}_1$};
-    \filldraw[blue] (0.8, 1.7) circle (3pt) node[right=2pt] {$\mathbf{x}_2$};
-    \filldraw[blue] (2.4, 1.5) circle (3pt) node[right=2pt] {$\mathbf{x}_3$};
-    \filldraw[blue] (0.5, -1.2) circle (3pt) node[right=2pt] {$\mathbf{x}_4$};
-    \filldraw[blue] (-2.8, 0.1) circle (3pt) node[right=2pt] {$\mathbf{x}_5$};
-\end{tikzpicture}
-\end{center}
-\vspace{0.5em}
-
-\noindent Which of the following statements are true?
+\noindent 18. \textbf{(MSQ)} Consider a dataset $D_1 = \{(x_1, y_1), (x_2, y_2), \ldots, (x_n, y_n)\}$, where $x_i \in \mathbb{R}^d$ and is linearly separable by a hyperplane passing through the origin. Construct another dataset $D_2 = \{(2x_1, y_1), (2x_2, y_2), \ldots, (2x_n, y_n)\}$ from $D_1$. If we run the perceptron algorithm on both the dataset, and the algorithm converges for the points in $D_1$, then which of the following will hold true?
 \begin{enumerate}[label=(\alph*)]
-    \item $0 < \mathbf{w}^T\mathbf{x}_1 < \mathbf{w}^T\mathbf{x}_2 < \mathbf{w}^T\mathbf{x}_3$
-    \item $\mathbf{w}^T\mathbf{x}_4 = 0$
-    \item $0 < \mathbf{w}^T\mathbf{x}_2 < \mathbf{w}^T\mathbf{x}_1 < \mathbf{w}^T\mathbf{x}_3$
-    \item $\mathbf{w}^T\mathbf{x}_5 < 0$
-    \item $\mathbf{w}^T\mathbf{x}_3 < 0$
+    \item Perceptron algorithm will converge for $D_2$.
+    \item The perceptron algorithm will give the same classifier when run on $D_1$ and $D_2$.
+    \item The mistake bound for $D_2$ will be greater than that of $D_1$.
 \end{enumerate}
 
-\hfill [Ans: a, b, d]
+\hfill [Ans: a, b]
 
-\vspace{2em}
+\vspace{1.5em}
+
+\noindent 19. Consider a logistic regression model trained to predict whether a customer will buy a product ($Y = 1$) or not ($Y = 0$) based on two features: $X_1$: number of website visits per week and $X_2$: time spent on product pages per visit (minutes). The fitted model is:
+\[
+\hat{p} = P(y = 1 \mid x_1, x_2) = \frac{1}{1 + e^{-(0.4x_1 + 0.1x_2)}}.
+\]
+For a customer who spends 4 minutes per visit, find how many weekly visits are required to make the predicted probability of purchase equal to 0.7. Enter the answer correct to 2 decimal places.
+
+\hfill [Ans: 1.10 to 1.14]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Aug 31 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 20. \textbf{(MSQ)} Assume that perceptron algorithm is applied to a data set in which the maximum lengths of the data points is 5 and the value of margin ($\gamma$) of the optimal separator is 1. If the algorithm has made 5 mistakes at some point of the execution of the algorithm, which of the following can be a valid squared length of the weight vector obtained in the 6th iteration?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item 30
+    \item 120
+    \item 50
+    \item 160
+\end{enumerate}
+\hfill [Ans: a, b, c]
+\vspace{1.5em}
+
+\noindent 21. \textbf{Comprehension:} \\
+A medical researcher collects data to predict whether a patient has a certain disease based on the variables $X_1$ = age (in years), and $X_2$ = cholesterol level (in mg/dL). Let $Y = 1$ denotes the patients with the disease. A logistic regression model is fit which produces the estimates of $w = \begin{bmatrix} w_1 & w_2 \end{bmatrix}^T$ as:
+\[
+\hat{w}_1 = -0.05, \quad \hat{w}_2 = 0.02.
+\]
+Based on the above data, answer the given subquestions.
+\vspace{0.3em}
+\begin{enumerate}[label=\roman*., itemsep=0.6em]
+    \item What is the probability that a 60-year-old patient with a cholesterol level of 200 mg/dL has the disease? Enter the answer correct to two decimal places.
+
+    \hfill [Ans: 0.71 to 0.75]
+
+    \item How high should the cholesterol level be for the patient mentioned in the previous question to have a 50\% chance of being diagnosed with the disease?
+
+    \hfill [Ans: 150]
+\end{enumerate}
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Apr 13 ET}}}
+\vspace{0.8em}
+
+\noindent 22. \textbf{(MSQ)} Consider the following data set with three data points:
+\[
+D = \left\{ \left( \begin{bmatrix} 1 \\ 1 \end{bmatrix}, +1 \right), \left( \begin{bmatrix} 1 \\ -1 \end{bmatrix}, -1 \right), \left( \begin{bmatrix} -1 \\ 0 \end{bmatrix}, -1 \right) \right\}.
+\]
+The perceptron algorithm is applied to the dataset with an initial weight vector $w^0 = \begin{bmatrix} 0 & 0 \end{bmatrix}^T$. While looking for mistakes, cycle through the data points from left to right. Which of the following statements are true?
+\begin{enumerate}[label=(\alph*)]
+    \item The algorithm will converge with $w = \begin{bmatrix} 1 & 1 \end{bmatrix}^T$.
+    \item The algorithm will converge with $w = \begin{bmatrix} 1 & 2 \end{bmatrix}^T$.
+    \item The algorithm will converge with $w = \begin{bmatrix} 0 & 2 \end{bmatrix}^T$.
+    \item The algorithm will converge with $w = \begin{bmatrix} 0 & 1 \end{bmatrix}^T$.
+    \item The model will predict the label as $+1$, for the new data point $\begin{bmatrix} 2 & -1 \end{bmatrix}^T$.
+    \item The model will predict the label as $-1$, for the new data point $\begin{bmatrix} 2 & -1 \end{bmatrix}^T$.
+\end{enumerate}
+
+\hfill [Ans: b, e]
+
+\vspace{1.5em}
+
+\noindent 23. Consider a logistic regression model that has been trained for a binary classification problem on a dataset in $\mathbb{R}^2$. Given a test data-point as input to the model, it returns 1 as the predicted label if the probability output by the model is greater than 0.55 and 0 otherwise. What will be the predicted label for the test data-point $\begin{bmatrix} 1 & 2 \end{bmatrix}^T$? Assume the weight vector is $\begin{bmatrix} 7 & 4 \end{bmatrix}^T$.
+
+\hfill [Ans: 1]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Apr 13 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 24. \textbf{Comprehension:} \\
+Consider the following data set with three data points:
+\[
+D = \left\{ \left( \begin{bmatrix} 1 \\ 1 \end{bmatrix}, -1 \right), \left( \begin{bmatrix} 1 \\ 0 \end{bmatrix}, +1 \right), \left( \begin{bmatrix} -1 \\ -1 \end{bmatrix}, +1 \right) \right\}.
+\]
+Based on the above data, answer the given subquestions.
+\vspace{0.3em}
+\begin{enumerate}[label=\roman*., itemsep=0.6em]
+    \item Find the squared length of the updated weight vector after one iteration (one pass through all the data points) of the perceptron algorithm, assuming $w_0 = [0 \quad 0]^T$. While looking for mistakes, cycle through the data points form left to right.
+
+    \hfill [Ans: 1]
+
+    \item Will the algorithm converge after this update?
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+        \item YES
+        \item NO
+    \end{enumerate}
+    \hfill [Ans: a]
+\end{enumerate}
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Dec 22 ET}}}
+\vspace{0.8em}
+
+\noindent 25. Consider a logistic regression model trained to detect spam emails. Emails containing harmful phishing links are labeled as spam (1), while regular emails are labeled as not spam (0).
+
+A good spam detector should correctly identify almost all emails with phishing links. Even a single phishing email incorrectly classified as not spam could expose users to significant risks. However, the detector may classify some regular emails as spam. This trade-off is acceptable to ensure safety.
+
+To ensure user safety, if the threshold is set to a low value to prioritize the detection of phishing emails, type 1. If the threshold is set to a high value to minimize false positives (misclassifying regular emails as spam), type 0.
+
+\hfill [Ans: 1]
+
+\vspace{1.5em}
+
+\noindent 26. While training a perceptron model, the weight vector at some iteration $t$ is $\mathbf{w}^t$. The next two data points picked up by the perceptron algorithm in the course of its execution are $(\mathbf{x}_1, y_1)$ and $(\mathbf{x}_2, y_2)$, where $y$ is the true label:
+\[
+\mathbf{w}^t = \begin{bmatrix} 0 \\ 1 \\ 2 \end{bmatrix}, \quad \mathbf{x}_1 = \begin{bmatrix} 1 \\ -1 \\ 0 \end{bmatrix}, \quad y_1 = 1, \quad \mathbf{x}_2 = \begin{bmatrix} -1 \\ 1 \\ 1 \end{bmatrix}, \quad y_2 = -1.
+\]
+What are the values of $\mathbf{w}^{t+1}$ and $\mathbf{w}^{t+2}$?
+\begin{enumerate}[label=(\alph*)]
+    \item $\mathbf{w}^{t+1} = \begin{bmatrix} 1 \\ 0 \\ 2 \end{bmatrix}, \quad \mathbf{w}^{t+2} = \begin{bmatrix} 2 \\ -1 \\ 1 \end{bmatrix}$
+    \item $\mathbf{w}^{t+1} = \begin{bmatrix} 1 \\ 0 \\ 2 \end{bmatrix}, \quad \mathbf{w}^{t+2} = \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}$
+    \item $\mathbf{w}^{t+1} = \begin{bmatrix} 0 \\ 1 \\ 2 \end{bmatrix}, \quad \mathbf{w}^{t+2} = \begin{bmatrix} 1 \\ 1 \\ 3 \end{bmatrix}$
+    \item $\mathbf{w}^{t+1} = \begin{bmatrix} 0 \\ 1 \\ 2 \end{bmatrix}, \quad \mathbf{w}^{t+2} = \begin{bmatrix} 1 \\ 1 \\ -1 \end{bmatrix}$
+\end{enumerate}
+
+\hfill [Ans: a]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Sep 01 ET}}}
+\vspace{0.8em}
+
+\noindent 27. \textbf{(MSQ)} Consider a training dataset of 100 points for a binary classification problem with the following structure:
+\begin{itemize}
+    \item The features are in $\mathbb{R}^2$ and the labels are in $\{-1, 1\}$.
+    \item For every data-point $((x_1, x_2), y)$ in the training dataset, $x_1 x_2 > 0$ and $x_1 y > 0$.
+\end{itemize}
+Which of the following statements are true?
+\begin{enumerate}[label=(\alph*)]
+    \item The dataset is linearly separable with a positive margin.
+    \item The perceptron algorithm will terminate after a finite number of iterations when trained on this dataset.
+    \item The dataset is linearly separable, but the margin may be zero.
+    \item The dataset is not linearly separable.
+\end{enumerate}
+
+\hfill [Ans: a, b]
+
+\vspace{1.5em}
+
+\noindent 28. \textbf{(MSQ)} Consider a logistic regression model trained for a binary classification problem with features in $\mathbb{R}^2$ and labels in $\{1, 0\}$. The probability that the test point $\begin{bmatrix} 1 \\ 1 \end{bmatrix}$ belongs to class 1 is equal to $\dfrac{1}{1 + e^2}$. Which of the following could be the weight vector of the logistic regression classifier? Select all possible answers.
+\begin{enumerate}[label=(\alph*)]
+    \item $\begin{bmatrix} -1 \\ -1 \end{bmatrix}$
+    \item $\begin{bmatrix} 1 \\ -3 \end{bmatrix}$
+    \item $\begin{bmatrix} 1 \\ 1 \end{bmatrix}$
+    \item $\begin{bmatrix} 3 \\ -1 \end{bmatrix}$
+\end{enumerate}
+
+\hfill [Ans: a, b]
+
+\vspace{1.5em}
+
+\newpage
 \noindent{\Large \textsf{\textbf{2024 Apr 28 ET}}}
 \vspace{0.8em}
 
-\noindent 3. Consider a logistic regression model for a binary classification problem with two features $x_1$ and $x_2$. The feature vector is $\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$ and labels lie in $\{0, 1\}$. The threshold for inference is $0.5$. The dummy feature and the weight corresponding to it can be ignored for this problem. Let $x_1$ be the horizontal axis and $x_2$ be the vertical axis. You are given two feature vectors:
+\noindent 29. Consider a logistic regression model for a binary classification problem with two features $x_1$ and $x_2$. The feature vector is $\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$ and labels lie in $\{0, 1\}$. The threshold for inference is $0.5$. The dummy feature and the weight corresponding to it can be ignored for this problem. Let $x_1$ be the horizontal axis and $x_2$ be the vertical axis. You are given two feature vectors:
 \[
 \mathbf{x}_1 = \begin{bmatrix} 1 \\ \sqrt{3} \end{bmatrix}, \quad \mathbf{x}_2 = \begin{bmatrix} -1 \\ \sqrt{3} \end{bmatrix}
 \]
@@ -125,325 +491,251 @@ The weight vector makes an angle of $\theta$ with the positive $x_1$ axis (horiz
 
 \vspace{1.5em}
 
-\noindent 4. Consider a linearly separable binary classification dataset with 1000 data points and 100 features. Assume that there exists a $w$ such that $\|w\| = 1$, $y_i(w^T x_i) \geq 0.5\ \forall i$. Also assume that $\|x\|_2 \leq 2\ \forall i$. What is the maximum number of mistakes that the Perceptron algorithm can make on this dataset?
+\noindent 30. Consider a linearly separable binary classification dataset with 1000 data points and 100 features. Assume that there exists a $w$ such that $\|w\| = 1$, $y_i(w^T x_i) \geq 0.5\ \forall i$. Also assume that $\|x\|_2 \leq 2\ \forall i$. What is the maximum number of mistakes that the Perceptron algorithm can make on this dataset?
 
 \hfill [Ans: 16]
 
 \vspace{2em}
-\noindent{\Large \textsf{\textbf{2024 Sep 01 ET}}}
-\vspace{0.8em}
-
-\noindent 5. \textbf{(MSQ)} Consider a training dataset of 100 points for a binary classification problem with the following structure:
-\begin{itemize}
-    \item The features are in $\mathbb{R}^2$ and the labels are in $\{-1, 1\}$.
-    \item For every data-point $((x_1, x_2), y)$ in the training dataset, $x_1 x_2 > 0$ and $x_1 y > 0$.
-\end{itemize}
-Which of the following statements are true?
-\begin{enumerate}[label=(\alph*)]
-    \item The dataset is linearly separable with a positive margin.
-    \item The perceptron algorithm will terminate after a finite number of iterations when trained on this dataset.
-    \item The dataset is linearly separable, but the margin may be zero.
-    \item The dataset is not linearly separable.
-\end{enumerate}
-
-\hfill [Ans: a, b]
-
-\vspace{1.5em}
-
-\noindent 6. \textbf{(MSQ)} Consider a logistic regression model trained for a binary classification problem with features in $\mathbb{R}^2$ and labels in $\{1, 0\}$. The probability that the test point $\begin{bmatrix} 1 \\ 1 \end{bmatrix}$ belongs to class 1 is equal to $\dfrac{1}{1 + e^2}$. Which of the following could be the weight vector of the logistic regression classifier? Select all possible answers.
-\begin{enumerate}[label=(\alph*)]
-    \item $\begin{bmatrix} -1 \\ -1 \end{bmatrix}$
-    \item $\begin{bmatrix} 1 \\ -3 \end{bmatrix}$
-    \item $\begin{bmatrix} 1 \\ 1 \end{bmatrix}$
-    \item $\begin{bmatrix} 3 \\ -1 \end{bmatrix}$
-\end{enumerate}
-
-\hfill [Ans: a, b]
-
-\vspace{1.5em}
-
-\noindent 7. \textbf{Comprehension:} \\
-Consider a linearly separable dataset with a positive margin. The symbol $\alpha_i^*$ in the context of SVMs has its usual meaning. Are the following statements true or false?
-\vspace{0.5em}
-
-\begin{enumerate}[label=\roman*., itemsep=1em]
-    \item The weight vector output by the perceptron algorithm on this dataset can be expressed as a linear combination of the data-points where the coefficients of the linear combination are integers.
-
-    \hfill [Ans: TRUE]
-
-    \item In the case of a hard-margin SVM, if $\alpha_i^* > 0$, the point $x_i$ is a support vector.
-
-    \hfill [Ans: TRUE]
-
-    \item If a soft-margin SVM is trained on this dataset, the optimal weight vector it returns will be the same as the one returned by a hard-margin SVM, irrespective of the value of the hyperparameter $C$.
-
-    \hfill [Ans: FALSE]
-\end{enumerate}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2024 Dec 22 ET}}}
+\noindent{\Large \textsf{\textbf{2024 Apr 28 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 8. Consider a logistic regression model trained to detect spam emails. Emails containing harmful phishing links are labeled as spam (1), while regular emails are labeled as not spam (0).
+\noindent 31. Consider a linearly separable binary classification data set with 1000 data points and 100 features. Assume that there exists a $w$ such that $\|w\| = 1$, $y_i(w^T x_i) \geq 0.2\ \forall i$. Also assume that $\|x\|_2 \leq 1\ \forall i$. What is the maximum number of mistakes that the Perceptron algorithm can make in this data set?
 
-A good spam detector should correctly identify almost all emails with phishing links. Even a single phishing email incorrectly classified as not spam could expose users to significant risks. However, the detector may classify some regular emails as spam. This trade-off is acceptable to ensure safety.
-
-To ensure user safety, if the threshold is set to a low value to prioritize the detection of phishing emails, type 1. If the threshold is set to a high value to minimize false positives (misclassifying regular emails as spam), type 0.
-
-\hfill [Ans: 1]
-
+\hfill [Ans: 25]
 \vspace{1.5em}
 
-\noindent 9. While training a perceptron model, the weight vector at some iteration $t$ is $\mathbf{w}^t$. The next two data points picked up by the perceptron algorithm in the course of its execution are $(\mathbf{x}_1, y_1)$ and $(\mathbf{x}_2, y_2)$, where $y$ is the true label:
+\noindent 32. Consider a dataset of 100 points $\mathbf{x}_1, \mathbf{x}_2, \cdots, \mathbf{x}_{100}$. First 50 points are $\mathbf{x}_1, \mathbf{x}_2, \cdots, \mathbf{x}_{50} = \begin{bmatrix} a \\ a \end{bmatrix}$ and next 50 points are $\mathbf{x}_{51}, \mathbf{x}_{52}, \cdots, \mathbf{x}_{100} = \begin{bmatrix} -a \\ -a \end{bmatrix}$, where $a > 0$. The first 50 data points belong to positive class (denoted as 1) and the next 50 datapoints belong to negative class (denoted by $-1$). Suppose that the perceptron learning algorithm is used to find the decision boundary that separates these data points with the following rule,
 \[
-\mathbf{w}^t = \begin{bmatrix} 0 \\ 1 \\ 2 \end{bmatrix}, \quad \mathbf{x}_1 = \begin{bmatrix} 1 \\ -1 \\ 0 \end{bmatrix}, \quad y_1 = 1, \quad \mathbf{x}_2 = \begin{bmatrix} -1 \\ 1 \\ 1 \end{bmatrix}, \quad y_2 = -1.
+f(\mathbf{x}) = \begin{cases} 1 & \text{if } \mathbf{w}^T\mathbf{x} \geq 0 \\ -1 & \text{if } \mathbf{w}^T\mathbf{x} < 0 \end{cases}
 \]
-What are the values of $\mathbf{w}^{t+1}$ and $\mathbf{w}^{t+2}$?
-\begin{enumerate}[label=(\alph*)]
-    \item $\mathbf{w}^{t+1} = \begin{bmatrix} 1 \\ 0 \\ 2 \end{bmatrix}, \quad \mathbf{w}^{t+2} = \begin{bmatrix} 2 \\ -1 \\ 1 \end{bmatrix}$
-    \item $\mathbf{w}^{t+1} = \begin{bmatrix} 1 \\ 0 \\ 2 \end{bmatrix}, \quad \mathbf{w}^{t+2} = \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}$
-    \item $\mathbf{w}^{t+1} = \begin{bmatrix} 0 \\ 1 \\ 2 \end{bmatrix}, \quad \mathbf{w}^{t+2} = \begin{bmatrix} 1 \\ 1 \\ 3 \end{bmatrix}$
-    \item $\mathbf{w}^{t+1} = \begin{bmatrix} 0 \\ 1 \\ 2 \end{bmatrix}, \quad \mathbf{w}^{t+2} = \begin{bmatrix} 1 \\ 1 \\ -1 \end{bmatrix}$
+The algorithm checks the data points in the order. How many times the weights get updated until convergence (That is, the algorithm classifies both the points correctly)? The weights do not include bias.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item 1
+    \item 2
+    \item 4
+    \item It oscillates and never converges
 \end{enumerate}
-
 \hfill [Ans: a]
-
-\newpage
-\noindent{\Large \textsf{\textbf{2025 Apr 13 ET}}}
-\vspace{0.8em}
-
-\noindent 10. \textbf{(MSQ)} Consider the following data set with three data points:
-\[
-D = \left\{ \left( \begin{bmatrix} 1 \\ 1 \end{bmatrix}, +1 \right), \left( \begin{bmatrix} 1 \\ -1 \end{bmatrix}, -1 \right), \left( \begin{bmatrix} -1 \\ 0 \end{bmatrix}, -1 \right) \right\}.
-\]
-The perceptron algorithm is applied to the dataset with an initial weight vector $w^0 = \begin{bmatrix} 0 & 0 \end{bmatrix}^T$. While looking for mistakes, cycle through the data points from left to right. Which of the following statements are true?
-\begin{enumerate}[label=(\alph*)]
-    \item The algorithm will converge with $w = \begin{bmatrix} 1 & 1 \end{bmatrix}^T$.
-    \item The algorithm will converge with $w = \begin{bmatrix} 1 & 2 \end{bmatrix}^T$.
-    \item The algorithm will converge with $w = \begin{bmatrix} 0 & 2 \end{bmatrix}^T$.
-    \item The algorithm will converge with $w = \begin{bmatrix} 0 & 1 \end{bmatrix}^T$.
-    \item The model will predict the label as $+1$, for the new data point $\begin{bmatrix} 2 & -1 \end{bmatrix}^T$.
-    \item The model will predict the label as $-1$, for the new data point $\begin{bmatrix} 2 & -1 \end{bmatrix}^T$.
-\end{enumerate}
-
-\hfill [Ans: b, e]
-
 \vspace{1.5em}
 
-\noindent 11. Consider a logistic regression model that has been trained for a binary classification problem on a dataset in $\mathbb{R}^2$. Given a test data-point as input to the model, it returns 1 as the predicted label if the probability output by the model is greater than 0.55 and 0 otherwise. What will be the predicted label for the test data-point $\begin{bmatrix} 1 & 2 \end{bmatrix}^T$? Assume the weight vector is $\begin{bmatrix} 7 & 4 \end{bmatrix}^T$.
-
-\hfill [Ans: 1]
-
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Aug 31 ET}}}
+\noindent{\Large \textsf{\textbf{2024 Mar 24 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 12. Consider the following dataset:
+\noindent 33. The training dataset for a binary classification problem is as follows:
 \[
-D = \left\{ \left( \begin{bmatrix} -2 \\ 1 \end{bmatrix}, +1 \right), \left( \begin{bmatrix} -1 \\ 1 \end{bmatrix}, +1 \right), \left( \begin{bmatrix} -1 \\ -1 \end{bmatrix}, -1 \right), \left( \begin{bmatrix} 2 \\ 1 \end{bmatrix}, -1 \right) \right\}.
+\{\ (\mathbf{u},\, 1),\quad (-2\mathbf{u},\, 0),\quad (3\mathbf{u},\, 1),\quad (-4\mathbf{u},\, 0)\ \}
 \]
-The perceptron algorithm is applied on this data set with the weight vector initialized to $\begin{bmatrix} 0 & 0 \end{bmatrix}^T$. Will the algorithm converge after the second round of update of the weight vector? While looking for mistakes, cycle through the data points from left to right.
+where $\mathbf{u} \in \mathbb{R}^d$ is a constant, and the labels belong to $0, 1$. Let $\mathbf{w}$ be the weight vector of a linear classifier. What condition should the weight vector satisfy for the zero-one loss to be zero on this dataset?
 \begin{enumerate}[label=(\alph*)]
-    \item Yes
-    \item No
+    \item $\mathbf{w}^T\mathbf{u} < 0$
+    \item $\mathbf{w}^T\mathbf{u} > 0$
+    \item $\mathbf{w}^T\mathbf{u} = 0$
+    \item We can never find a $\mathbf{w}$ for which the zero-one loss becomes zero on this dataset.
 \end{enumerate}
 
 \hfill [Ans: b]
 
 \vspace{1.5em}
 
-\noindent 13. \textbf{(MSQ)} Consider a dataset $D_1 = \{(x_1, y_1), (x_2, y_2), \ldots, (x_n, y_n)\}$, where $x_i \in \mathbb{R}^d$ and is linearly separable by a hyperplane passing through the origin. Construct another dataset $D_2 = \{(2x_1, y_1), (2x_2, y_2), \ldots, (2x_n, y_n)\}$ from $D_1$. If we run the perceptron algorithm on both the dataset, and the algorithm converges for the points in $D_1$, then which of the following will hold true?
-\begin{enumerate}[label=(\alph*)]
-    \item Perceptron algorithm will converge for $D_2$.
-    \item The perceptron algorithm will give the same classifier when run on $D_1$ and $D_2$.
-    \item The mistake bound for $D_2$ will be greater than that of $D_1$.
-\end{enumerate}
+\noindent 34. \textbf{(MSQ)} Consider the following data-points in a binary classification problem. $\mathbf{w}$ is the weight vector corresponding to a linear classifier. The labels are $+1$ and $-1$.
 
-\hfill [Ans: a, b]
-
-\vspace{1.5em}
-
-\noindent 14. Consider a logistic regression model trained to predict whether a customer will buy a product ($Y = 1$) or not ($Y = 0$) based on two features: $X_1$: number of website visits per week and $X_2$: time spent on product pages per visit (minutes). The fitted model is:
-\[
-\hat{p} = P(y = 1 \mid x_1, x_2) = \frac{1}{1 + e^{-(0.4x_1 + 0.1x_2)}}.
-\]
-For a customer who spends 4 minutes per visit, find how many weekly visits are required to make the predicted probability of purchase equal to 0.7. Enter the answer correct to 2 decimal places.
-
-\hfill [Ans: 1.10 to 1.14]
-
-\newpage
-\noindent{\Large \textsf{\textbf{2025 Dec 18 ET}}}
 \vspace{0.8em}
+\begin{center}
+\includegraphics[width=0.55\textwidth]{w9_mar24q2_linear_classifier.png}
+\end{center}
+\vspace{0.5em}
 
-\noindent 15. Consider the following training dataset for a binary classification problem:
-\[
-\mathcal{D} = \{(u, 1), (2u, 0), (3u, 1), (4u, 0)\},
-\]
-where $u \in \mathbb{R}^d$ is a fixed nonzero constant and labels belong to $\{0, 1\}$. Let $w$ be the weight vector of a linear classifier. What condition should the weight vector satisfy for the 0-1 loss to be zero on this dataset?
+\noindent Which of the following statements are true?
 \begin{enumerate}[label=(\alph*)]
-    \item $w^T u < 0$
-    \item $w^T u > 0$
-    \item $w^T u = 0$
-    \item No such weight vector $w$ exists.
+    \item $0 < \mathbf{w}^T\mathbf{x}_1 < \mathbf{w}^T\mathbf{x}_2 < \mathbf{w}^T\mathbf{x}_3$
+    \item $\mathbf{w}^T\mathbf{x}_4 = 0$
+    \item $0 < \mathbf{w}^T\mathbf{x}_2 < \mathbf{w}^T\mathbf{x}_1 < \mathbf{w}^T\mathbf{x}_3$
+    \item $\mathbf{w}^T\mathbf{x}_5 < 0$
+    \item $\mathbf{w}^T\mathbf{x}_3 < 0$
 \end{enumerate}
 
-\hfill [Ans: d]
-
-\vspace{1.5em}
-
-\noindent 16. \textbf{(MSQ)} Given a training set $\{(x_i, y_i)\}_{i=1}^n$, where $x_i \in \mathbb{R}^d$ and $y_i \in \{0, 1\}$, we want to estimate the parameter $w$ for the logistic regression model. Following is the update rule for estimating $w$:
-\[
-w^{t+1} = w^t + \eta \left[ \sum_{i=1}^n x_i \left( y_i - \frac{1}{1 + e^{-w_t^T x_i}} \right) \right].
-\]
-Select the correct options from the following:
-\begin{enumerate}[label=(\alph*)]
-    \item If $y_i = 1$, and $\dfrac{1}{1 + e^{-w_t^T x_i}}$ is close to 1, then such points will not contribute much to the update of $w$.
-    \item If $y_i = 1$, and $\dfrac{1}{1 + e^{-w_t^T x_i}}$ is close to 0, then such points will not contribute much to the update of $w$.
-    \item If $y_i = 0$, and $\dfrac{1}{1 + e^{-w_t^T x_i}}$ is close to 1, then such points will not contribute much to the update of $w$.
-    \item If $y_i = 0$, and $\dfrac{1}{1 + e^{-w_t^T x_i}}$ is close to 0, then such points will not contribute much to the update of $w$.
-\end{enumerate}
-
-\hfill [Ans: a, d]
-
-\newpage
-
-\noindent 17. Consider a binary logistic regression model with the sigmoid function
-\[
-\sigma(z) = \frac{1}{1 + e^{-z}}.
-\]
-Given a single training sample $(x, y)$ where $x = \begin{bmatrix} 1.5 \\ -0.8 \end{bmatrix}$, $y = 1$, and current weight vector $w = \begin{bmatrix} 0.4 \\ 0.6 \end{bmatrix}$, compute the cross-entropy loss for this sample given by
-\[
-L(w) = - [y \log_{10}(\hat{y}) + (1 - y) \log_{10}(1 - \hat{y})], \quad \text{where } \hat{y} = \sigma(w^T x).
-\]
-Write your answer correct to three decimal places.
-
-\hfill [Ans: 0.273 to 0.279]
+\hfill [Ans: a, b, d]
 
 \vspace{2em}
 
-\noindent 18. Consider two datasets $D^{(1)}$ and $D^{(2)}$ where:
-\[
-D^{(1)} = \{(x_1^{(1)}, y_1^{(1)}), \ldots, (x_n^{(1)}, y_n^{(1)})\}, \quad D^{(2)} = \{(x_1^{(2)}, y_1^{(2)}), \ldots, (x_m^{(2)}, y_m^{(2)})\}
-\]
-such that $x_i^{(1)} \in \mathbb{R}^{d_1}$ and $x_i^{(2)} \in \mathbb{R}^{d_2}$, where $d_1 > d_2$ and $n > m$. The maximum number of mistakes made by the perceptron algorithm is higher on dataset $D^{(1)}$ than on dataset $D^{(2)}$.
-\begin{enumerate}[label=(\alph*)]
-    \item True
-    \item False
-\end{enumerate}
-
-\hfill [Ans: b]
-
 \newpage
-\noindent{\Large \textsf{\textbf{2026 May 06 ET}}}
+\noindent{\Large \textsf{\textbf{Dec 2023 End Term}}}
 \vspace{0.8em}
 
-\noindent 19. Consider a dataset with two data-points for a binary classification problem with features in $\mathbb{R}^2$. $(1, 0)$ is a data-point from the positive class while $(-1, 0)$ is from the negative class. We now consider three linear classifiers: perceptron, logistic regression and SVM. \\
-Use gradient ascent to train the logistic regression model with $\eta = 1$. For both perceptron and logistic regression, run exactly one iteration of their respective algorithms starting with $w^{(0)} = (0, 0)$ in each case. That is, you should stop after you get $w^{(1)}$. Train the SVM in the usual way. \\
-Use 0 as the negative class label for logistic regression and $-1$ for SVM and perceptron. Use the following rule for determining the predicted labels for the three classifiers: \\
-If $w^* \in \mathbb{R}^2$ is the weight vector with the largest margin, which of the following is true?
+\noindent 35. Consider the following 2D dataset with points in $\mathbb{R}^2$:
 \begin{center}
-\begin{tabular}{c|c}
-\textbf{SVM and Perceptron} & \textbf{Logistic Regression} \\
-$\hat{y} = \begin{cases} 1, & w^T x \ge 0 \\ -1, & w^T x < 0 \end{cases}$ & $\hat{y} = \begin{cases} 1, & w^T x \ge 0 \\ 0, & w^T x < 0 \end{cases}$
+\begin{tabular}{|c|c|c|}
+\hline
+$x_1$ & $x_2$ & $y$ \\
+\hline
+1 & 2 & $-1$ \\
+2 & 3 & $-1$ \\
+$-1$ & 0 & $-1$ \\
+4 & 1 & 1 \\
+3 & $-1$ & 1 \\
+0 & 1 & $-1$ \\
+$-2$ & $-2$ & 1 \\
+$-3$ & 1 & 1 \\
+\hline
 \end{tabular}
 \end{center}
-\begin{enumerate}[label=(\alph*)]
-    \item All three classifiers output $w^*$
-    \item Only SVM outputs $w^*$
-    \item Only SVM and perceptron output $w^*$
-    \item Only perceptron and logistic regression output $w^*$
+Suppose we run the perceptron learning algorithm by initializing the weight vector to zero. Does the algorithm converge (with zero error) in a finite number of iterations?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Yes, it will converge.
+    \item No, it will never converge.
+    \item Insufficient data
 \end{enumerate}
-
-\hfill [Ans: a]
-
+\hfill [Ans: b]
 \vspace{1.5em}
 
-\noindent 20. \textbf{(MSQ)} Consider a dataset in $\mathbb{R}^2$ defined as:
-\[
-D = \{([1, 1]^T, +1), ([2, 1]^T, +1), ([1, -1]^T, -1), ([2, -1]^T, -1)\}.
-\]
-Which of the following weight vectors $w \in \mathbb{R}^2$ can correctly separate the two classes using a linear decision boundary? (Select all that apply.)
-\begin{enumerate}[label=(\alph*)]
-    \item $w = [0, 1]^T$
-    \item $w = [1, 0]^T$
-    \item $w = [1, 5]^T$
-    \item $w = [-1, 1]^T$
-\end{enumerate}
-
-\hfill [Ans: a, c]
-
-\newpage
-
-\noindent 21. \textbf{(MSQ)} Consider a binary classification dataset in $\mathbb{R}^4$ that is linearly separable. Suppose there exist two distinct weight vectors $\mathbf{w}_1$ and $\mathbf{w}_2$ that both correctly classify all training points with a positive margin. The Perceptron algorithm is applied to this dataset. Which of the following statements are correct? (Select all that apply.)
-\begin{enumerate}[label=(\alph*)]
-    \item The Perceptron algorithm is guaranteed to converge to $\mathbf{w}_1$.
-    \item The final weight vector obtained by the Perceptron algorithm depends on the initialization and the order in which the data points are presented.
-    \item The Perceptron algorithm is guaranteed to converge to some separating hyperplane in a finite number of updates.
-    \item The Perceptron algorithm always converges to the maximum margin separator among all possible separating hyperplanes.
-\end{enumerate}
-
-\hfill [Ans: b, c]
-
-\vspace{1.5em}
-
-\noindent 22. Consider a binary classification problem using logistic regression. The model predicts the probability of class $+1$ as:
-\[
-P(y = +1 \mid x) = \frac{1}{1 + e^{-w^T x}}
-\]
-A threshold of 0.7 is used for classification. The predicted class label is given by:
-\[
-P(y \mid x) = \begin{cases} +1, & \text{if } P(y = +1 \mid x) \geq 0.7 \\ -1, & \text{otherwise} \end{cases}
-\]
-The values of $w^T x$ for the following datapoints are: $x_1: -1.2,\ x_2: 0.0,\ x_3: 2.5,\ x_4: 0.4,\ x_5: 0.8$. How many datapoints will be classified as class $+1$?
+\noindent 36. Consider a logistic regression model that has been trained for a binary classification problem on a dataset in $\mathbb{R}^2$. The weight vector is $\begin{bmatrix} 1/2 \\ 2/3 \end{bmatrix}$. Given a test data-point as input to the model, it returns 1 as the predicted label if the probability output by the model is greater than 0.60 and 0 otherwise. What is the predicted label for the test data-point $\begin{bmatrix} 1 \\ 0 \end{bmatrix}$? Note that the probability output by a logistic regression model is $P(y = 1 \mid \mathbf{x})$
+\vspace{0.3em}
 
 \hfill [Ans: 1]
+\vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2026 Sep 13 ET}}}
+\noindent{\Large \textsf{\textbf{Sep 2023 End Term}}}
 \vspace{0.8em}
 
-\noindent 23. \textbf{(MSQ)} Let $S = (x_1, y_1), \ldots, (x_n, y_n)$ be $n$ points in $\mathbb{R}^d$ that are linearly separable by a hyperplane through the origin. Construct $S' = (c x_1, y_1), \ldots, (c x_n, y_n)$ where $c > 1$ is a constant. The perceptron algorithm (initialised at $w = 0$, learning rate 1) is run on both $S$ and $S'$, using the same ordering of points in both runs. Which of the following statements are true?
-\begin{enumerate}[label=(\alph*)]
-    \item The mistake bound of the perceptron on $S'$ is strictly larger than its mistake bound on $S$.
-    \item $S'$ may fail to be linearly separable.
-    \item The perceptron is guaranteed to converge on $S'$.
-    \item The perceptron produces exactly the same decision boundary on $S$ and on $S'$.
+\noindent 37. Consider the following training dataset for a binary classification problem in $\mathbb{R}^2$. Note that in the image blue color represents points labelled as $+1$ and red colored points are points labelled as $-1$.
+\begin{center}
+    \includegraphics[width=0.6\textwidth]{w9_sep23et_perceptron.png}
+\end{center}
+If we try to learn a perceptron model for this dataset, will the algorithm ever converge to a weight vector?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Yes, it will converge to a weight vector that can correctly classify all the datapoints irrespective of what we chose as $w^0$.
+    \item No, it will never converge to a weight vector that can correctly classify all the datapoints irrespective of what we chose as $w^0$.
+    \item Yes, it will converge for only some $w^0$ but not for any $w^0$.
+    \item Perceptron Algorithm cannot be applied here as the data is not linearly separable.
 \end{enumerate}
-
-\hfill [Ans: c, d]
-
+\hfill [Ans: a]
 \vspace{1.5em}
 
-\noindent 24. \textbf{(MSQ)} Let
+\noindent 38. While training a perceptron model, the weight vector at some iteration $t$ is $\mathbf{w}^t$. The next two data-points picked up by the perceptron algorithm in the course of its execution is $(\mathbf{x}_1, y_1)$, and $(\mathbf{x}_2, y_2)$ where $y$ is the true label:
 \[
-g(z) = \frac{1}{1 + e^{-z}}
+\mathbf{w}^t = \begin{bmatrix} 1 \\ 2 \\ 3 \\ 4 \end{bmatrix}, \quad
+\mathbf{x}_1 = \begin{bmatrix} 1 \\ 0 \\ -1 \\ 1 \end{bmatrix}, \quad y_1 = 1, \quad
+\mathbf{x}_2 = \begin{bmatrix} -2 \\ 1 \\ 1 \\ -1 \end{bmatrix}, \quad y_2 = -1
 \]
-be the sigmoid (logistic) function. Select all statements below that are true for every $z \in \mathbb{R}$.
-\begin{enumerate}[label=(\alph*)]
-    \item $g(-z) = 1 - g(z)$.
-    \item $g$ is a non-decreasing function but not strictly increasing.
-    \item $g$ is a strictly increasing function.
-    \item $g$ is convex on all of $\mathbb{R}$.
+What are the value of $\mathbf{w}^{t+1}$ and $\mathbf{w}^{t+2}$?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\mathbf{w}^{t+1} = \begin{bmatrix} 2 \\ 2 \\ 2 \\ 5 \end{bmatrix}, \ \mathbf{w}^{t+2} = \begin{bmatrix} 4 \\ 1 \\ 1 \\ 6 \end{bmatrix}$
+    \item $\mathbf{w}^{t+1} = \begin{bmatrix} 2 \\ 2 \\ 2 \\ 5 \end{bmatrix}, \ \mathbf{w}^{t+2} = \begin{bmatrix} 2 \\ 2 \\ 2 \\ 5 \end{bmatrix}$
+    \item $\mathbf{w}^{t+1} = \begin{bmatrix} 1 \\ 2 \\ 3 \\ 4 \end{bmatrix}, \ \mathbf{w}^{t+2} = \begin{bmatrix} 3 \\ 1 \\ 2 \\ 5 \end{bmatrix}$
+    \item No update will happen as the points $(\mathbf{x}_1, y_1)$ and $(\mathbf{x}_2, y_2)$ are not mistakes with respect to $\mathbf{w}^t$
 \end{enumerate}
-
-\hfill [Ans: a, c]
-
+\enlargethispage{2\baselineskip}\hfill [Ans: d]
 \vspace{1.5em}
 
-\noindent 25. In logistic regression, a point is classified positive only if $P(y=1 \mid x) = \sigma(w^T x) \geq 0.75$. What score threshold $\theta$ (with $w^T x = \theta$ at the boundary of this rule) does this correspond to? (Round to 2 decimal places.)
+\newpage
+\noindent{\Large \textsf{\textbf{2023 May Term Quiz 2}}}
+\vspace{0.8em}
 
-\hfill [Ans: 1.08 to 1.10]
-
+\noindent 39. The training dataset for a binary classification problem is as follows:
+\[
+\{\ (\mathbf{u}, 1),\quad (-\mathbf{u}, 0),\quad (2\mathbf{u}, 1),\quad (-2\mathbf{u}, 0)\ \}
+\]
+where, $\mathbf{u} \in \mathbb{R}^d$ is a non zero constant and each element in the set given above is a data-point of the form $(\mathbf{x}_i, y_i)$. The labels lie in $\{0, 1\}$. Consider a linear classifier with weight vector $\mathbf{w}$. What condition should the weight vector satisfy for the zero-one loss to be zero on this dataset?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\mathbf{w}^T\mathbf{u} < 0$
+    \item $\mathbf{w}^T\mathbf{u} > 0$
+    \item $\mathbf{w}^T\mathbf{u} = 0$
+    \item We can never find a $\mathbf{w}$ for which the zero-one loss becomes zero on this dataset.
+\end{enumerate}
+\hfill [Ans: b]
 \vspace{1.5em}
 
-\noindent 26. Consider a binary classification dataset in which the two classes are perfectly linearly separable. You are considering a Perceptron, Logistic Regression, and a Decision Tree. If the objective is to learn a linear decision boundary and no probability estimates are required, which of the following classifiers are appropriate choices?
-\begin{enumerate}[label=(\alph*)]
-    \item Perceptron only
-    \item Logistic Regression only
-    \item Both Perceptron and Logistic Regression
-    \item Decision Tree only
-\end{enumerate}
+\newpage
+\noindent{\Large \textsf{\textbf{Apr 2023 End Term (FN)}}}
+\vspace{0.8em}
 
-\hfill [Ans: c]
+\noindent 40. Consider the following training dataset for a binary classification problem in $\mathbb{R}^2$:
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+$x_1$ & $x_2$ & $y$ \\
+\hline
+1 & 2 & 1 \\
+\hline
+1 & $-2$ & 1 \\
+\hline
+$-5$ & 0 & 1 \\
+\hline
+5 & 0 & $-1$ \\
+\hline
+$-2$ & 1 & $-1$ \\
+\hline
+$-2$ & $-1$ & $-1$ \\
+\hline
+\end{tabular}
+\end{center}
+If we try to learn a perceptron model for this dataset, will the algorithm ever converge to a weight vector? Select the most appropriate answer with the information available to you.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Yes, it will certainly converge to a weight vector.
+    \item No, it will never converge.
+\end{enumerate}
+\hfill [Ans: b]
+\vspace{1.5em}
+
+\noindent 41. While training a perceptron model, the weight vector at some iteration $t$ is $\mathbf{w}^t$. The next data-point picked up by the perceptron algorithm in the course of its execution is $(\mathbf{x}, y)$, where $y$ is the true label:
+\[
+\mathbf{w}^t = \begin{bmatrix} 1 \\ 2 \\ 3 \\ 4 \end{bmatrix}, \quad
+\mathbf{x} = \begin{bmatrix} -1 \\ 0 \\ 1 \\ -1 \end{bmatrix}, \quad y = 1
+\]
+What is the value of $\mathbf{w}^{t+1}$?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\begin{bmatrix} 0 \\ 2 \\ 4 \\ 3 \end{bmatrix}$
+    \item $\begin{bmatrix} 1 \\ 2 \\ 3 \\ 4 \end{bmatrix}$
+    \item $\begin{bmatrix} 2 \\ 2 \\ 2 \\ 5 \end{bmatrix}$
+    \item No update will happen as the point $(\mathbf{x}, y)$ is not a mistake with respect to $\mathbf{w}^t$
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\noindent 42. Consider a logistic regression model that has been trained for a binary classification problem on a dataset in $\mathbb{R}^2$. The weight vector is $\begin{bmatrix} 3/5 \\ 4/5 \end{bmatrix}$. Given a test data-point as input to the model, it returns 1 as the predicted label if the probability output by the model is greater than 0.75 and 0 otherwise. What is the predicted label for the test data-point $\begin{bmatrix} 1 \\ 0 \end{bmatrix}$? Note that the probability output by a logistic regression model is $P(y = 1 \mid \mathbf{x})$.
+\vspace{0.3em}
+
+\hfill [Ans: 0]
+\vspace{1.5em}
+
+\noindent 43. If a data-point $(\mathbf{x}, y)$ is correctly classified by a logistic regression model with weight vector $\mathbf{w}$, what could be the maximum value of the logistic loss associated with it?
+
+\noindent Assume that the model predicts the label 1 if $P(y = 1 \mid \mathbf{x}) \ge 0.5$ and $-1$ otherwise. Note that $y \in \{-1, 1\}$ as we are looking at the logistic loss. Use $\log_e$, the natural logarithm, while calculating the logistic loss. Enter your answer correct to three decimal places.
+
+\noindent Hint: Geometry leads, algebra follows
+\vspace{0.3em}
+
+\hfill [Ans: 0.68 to 0.70]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2023 Jan Term Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 44. \textbf{Comprehension:} \\
+Consider the following training dataset for a binary classification problem that has 15 data-points. The labels are in the set $\{+1, -1\}$. The symbol $+$ is a data-point with label $+1$ and $-$ is a data-point with label $-1$.
+\begin{center}
+    \includegraphics[width=0.6\textwidth]{w9_jan23q2_classifier.png}
+\end{center}
+$\mathbf{w}$ is the weight-vector corresponding to a linear classifier. \\
+Based on the above data, answer the given subquestions
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item How many points are misclassified by the classifier?
+    \vspace{0.3em}
+
+    \hfill [Ans: 5]
+
+    \item Consider another linear classifier with $\mathbf{w}' = 3\mathbf{w}$. How many points are misclassified by this new classifier?
+    \vspace{0.3em}
+
+    \hfill [Ans: 5]
+\end{enumerate}
+\vspace{1.5em}
 
 \end{document}

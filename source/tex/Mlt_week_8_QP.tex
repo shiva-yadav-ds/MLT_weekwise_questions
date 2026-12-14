@@ -41,183 +41,411 @@
 \end{center}
 \vspace{1em}
 
-\noindent{\Large \textsf{\textbf{2024 Mar 24 Quiz 2}}}
+\noindent{\Large \textsf{\textbf{2026 Sep 13 ET}}}
 \vspace{0.8em}
 
-\noindent 1. \textbf{Comprehension:} \\
-Consider a naive Bayes model is trained on the following data matrix $X$ of shape $(d, n)$ and corresponding label vector $y$:
-\[
-X = \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 1 \\ 0 & 1 & 1 & 0 \end{bmatrix}, \quad y = [1 \quad 0 \quad 1 \quad 1]^T
-\]
-Assume that $\hat{p}$ and $\hat{p}_j^{y_i}$ are estimates for $P(y = 1)$ and $P(f_j = 1 \mid y = y_i)$, respectively. Here, $f_i$; $i = 1, 2, 3$ is the $i^{th}$ feature. These parameters are estimated using MLE. \\
+\noindent 1. Given a dataset with $K$ discrete attributes, each taking exactly 5 possible values (where $K > 2$), for a three-class classification task, the number of parameters to be estimated for learning a na\"{i}ve Bayes classifier is:
+\begin{enumerate}[label=(\alph*)]
+    \item $3K + 2$
+    \item $12K + 2$
+    \item $3 \cdot 2^K$
+    \item $K^3$
+\end{enumerate}
+
+\hfill [Ans: b]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 Aug 14 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 2. Suppose an email is represented by a binary feature vector $X = (x_1, x_2, \ldots, x_d) \in \{0,1\}^d$. A generative classifier first chooses the class label $Y$ according to the prior distribution $P(Y)$. It then generates the feature vector $X$ conditioned on the chosen class. The classifier assumes that, given the class label, the features are conditionally independent. Which of the following expressions correctly represents $P(Y = \text{Spam} \mid X = x)$?
+\begin{enumerate}[label=(\alph*)]
+    \item $\dfrac{P(Y = \text{Spam})}{P(X = x)}$
+    \item $\dfrac{\left(\prod_{i=1}^{d} P(x_i)\right) P(Y = \text{Spam})}{P(X = x)}$
+    \item $\prod_{i=1}^{d} P(Y = \text{Spam} \mid x_i)$
+    \item $\dfrac{\left(\prod_{i=1}^{d} P(x_i \mid Y = \text{Spam})\right) P(Y = \text{Spam})}{P(X = x)}$
+\end{enumerate}
+
+\hfill [Ans: d]
+
+\vspace{1em}
+
+\noindent 3. A generative classifier models the joint distribution of the feature vector $X$ and the class label $Y$. For a particular email represented by the feature vector $x$, suppose $P(X = x, Y = \text{Spam}) = 0.015$ and $P(X = x, Y = \text{Not Spam}) = 0.035$. Compute the posterior probability $P(Y = \text{Spam} \mid X = x)$.
+
+\hfill [Ans: 0.3]
+
+\vspace{2em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 Apr 06 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 4. \textbf{Comprehension:} \\
+You are provided with a training set of 5 observations, each consisting of four binary features $X = \{X_1, X_2, X_3, X_4\}$ and a binary target label $Y \in \{0, 1\}$.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Sample ID & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $Y$ \\
+\hline
+1 & 1 & 0 & 1 & 1 & 1 \\
+2 & 0 & 1 & 1 & 0 & 0 \\
+3 & 1 & 1 & 0 & 1 & 1 \\
+4 & 0 & 0 & 1 & 1 & 1 \\
+5 & 1 & 0 & 0 & 0 & 0 \\
+\hline
+\end{tabular}
+\end{center}
+
 Based on the above data, answer the given subquestions.
 \vspace{0.5em}
 
 \begin{enumerate}[label=\roman*., itemsep=1em]
-    \item Calculate the value of $\hat{p}_2^1$
+    \item Using the Naive Bayes assumption and the data provided, calculate the joint probability $P(X, Y=1)$ for a new test instance $X = (1, 0, 1, 1)$. Enter your answer correct to two decimal places.
     \vspace{0.3em}
 
-    \hfill [Ans: 0.30 to 0.35]
+    \hfill [Ans: 0.15 to 0.21]
 
-    \item Calculate the value of $\hat{p}_1^1$
+    \item To address zero-probability estimates using Laplace smoothing, the dataset is augmented with synthetic observations. Specifically, add the following two samples to the original table:
+    \begin{enumerate}[label=\arabic*., itemsep=0pt, topsep=2pt]
+        \item One sample in which all features $(X_1, X_2, X_3, X_4)$ take the value 1 and the class label is $Y = 1$.
+        \item One sample in which all features $(X_1, X_2, X_3, X_4)$ take the value 1 and the class label is $Y = 0$.
+    \end{enumerate}
+    Based on this new augmented dataset of 7 samples, calculate the updated conditional probability $P(X_2 = 1 \mid Y = 1)$.
     \vspace{0.3em}
 
-    \hfill [Ans: 0.30 to 0.35]
+    \hfill [Ans: 0.5]
+
+    \item For the Naive Bayes model described in the main data with $n$ binary features and a binary class label, how many independent parameters are required to fully specify the model? Answer for the original dataset with 5 training examples.
+    \begin{enumerate}[label=(\alph*)]
+        \item 5
+        \item 8
+        \item 9
+        \item 10
+    \end{enumerate}
+
+    \hfill [Ans: c]
 \end{enumerate}
+
+\vspace{2em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Dec 18 ET}}}
+\vspace{0.8em}
+
+\noindent 5. Consider a naive Bayes classification problem with three binary features $f_1, f_2, f_3$ for a binary classification problem. You are given the following 8 training samples:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Sample & $f_1$ & $f_2$ & $f_3$ & $y$ \\
+\hline
+$x_1$ & 0 & 1 & 0 & 0 \\
+$x_2$ & 1 & 1 & 0 & 0 \\
+$x_3$ & 1 & 1 & 1 & 1 \\
+$x_4$ & 1 & 0 & 0 & 1 \\
+$x_5$ & 1 & 0 & 1 & 0 \\
+$x_6$ & 0 & 1 & 1 & 1 \\
+$x_7$ & 1 & 1 & 0 & 1 \\
+$x_8$ & 0 & 0 & 1 & 0 \\
+\hline
+\end{tabular}
+\end{center}
+
+Compute the Naive Bayes parameter estimate $\hat{p}(f_2 = 1 \mid y = 1)$ (without Laplace smoothing). Enter your answer correct to two decimal places.
+
+\hfill [Ans: 0.75]
+
+\vspace{2em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Dec 18 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 6. \textbf{(MSQ)} Suppose we want to learn $P(y \mid x_1, x_2)$ using the Naive Bayes classifier, where $y \in \{0, 1\}$ is a binary label, and $x_1, x_2 \in \{0, 1\}$ are binary features. Then, which of the following will be true?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Gaussian Naive Bayes would be a good choice to model $P(x_i \mid y)$.
+    \item Bernoulli Naive Bayes would be a good choice to model $P(x_i \mid y)$.
+    \item The number of parameters to estimate is 5.
+    \item The number of parameters to estimate is 3.
+\end{enumerate}
+\hfill [Ans: b, c]
 \vspace{1.5em}
 
-\noindent 2. Suppose you have a five-class classification problem where class label $y \in \{0, 1, 2, 3, 4\}$ and each training example $x_i$ has binary features $f_1, f_2, f_3 \in \{0, 1\}$. How many parameters do we need to know to classify an example using Naive Bayes classifier?
-\vspace{0.3em}
-
-\hfill [Ans: 19 to 20]
-\vspace{2em}
-
 \newpage
-\noindent{\Large \textsf{\textbf{2024 Apr 28 ET}}}
-\vspace{0.8em}
-
-\noindent 3. Consider the following dataset with 6 samples along with the corresponding labels. Each sample has three binary features $f_1, f_2$ and $f_3$.
-
-\begin{center}
-\begin{tabular}{|l|c|c|c|c|}
-\hline
-sample & $f_1$ & $f_2$ & $f_3$ & $y$ \\
-\hline
-$x_1$ & 1 & 1 & 0 & 1 \\
-$x_2$ & 0 & 1 & 0 & 1 \\
-$x_3$ & 1 & 1 & 1 & 0 \\
-$x_4$ & 0 & 1 & 1 & 0 \\
-$x_5$ & 1 & 0 & 1 & 0 \\
-$x_6$ & 1 & 1 & 1 & 1 \\
-\hline
-\end{tabular}
-\end{center}
-\vspace{0.5em}
-
-\noindent Assume that the features are conditionally independent given the label $y$. Suppose the test sample is $x_{\text{test}} = [0, 1, 0]^T$. \\
-What is the estimated probability that the test point belongs to class 0 (that is, $p(y = 0 \mid x_{\text{test}})$)?
-\vspace{0.3em}
-
-\hfill [Ans: 0]
-\vspace{2em}
-
-\noindent{\Large \textsf{\textbf{2024 Aug 04 Quiz 2}}}
-\vspace{0.8em}
-
-\noindent 4. \textbf{Comprehension:} \\
-Assume that there is no smoothing. Answer the given subquestions. \\
-Consider the following dataset for a binary classification problem in which the features are from $\{0, 1\}^3$ and the labels are from $\{0, 1\}$.
-\[
-\mathbf{X} = \begin{bmatrix}
-1 & 0 & 1 & 1 & 0 & 1 & 0 & 0 \\
-0 & 1 & 0 & 1 & 1 & 0 & 1 & 1 \\
-1 & 1 & 0 & 1 & 1 & 0 & 0 & 1
-\end{bmatrix}, \quad \mathbf{y} = [1 \quad 1 \quad 1 \quad 1 \quad 0 \quad 0 \quad 0 \quad 0]^T
-\]
-A Naive Bayes classifier is trained on this dataset. The parameters to be estimated are represented as $\hat{p}_i^y$, which are presented in the form of the table given below. Recall that $\hat{p}_i^y$ is the probability of feature $i$ taking a value 1 in class $y$:
-\begin{center}
-\begin{tabular}{|c|c|c|}
-\hline
-$i$ & $y = 0$ & $y = 1$ \\
-\hline
-1 & $a$ & $b$ \\
-2 & $c$ & $d$ \\
-3 & $e$ & $f$ \\
-\hline
-\end{tabular}
-\end{center}
-\vspace{0.5em}
-
-\begin{enumerate}[label=\roman*., itemsep=1em]
-    \item Find the value of $c + d$.
-    \vspace{0.3em}
-
-    \hfill [Ans: 1.25]
-
-    \item Find the value of $a + c + e$.
-    \vspace{0.3em}
-
-    \hfill [Ans: 1.5]
-
-    \item Find the predicted label for the test point $\begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}$.
-    \vspace{0.3em}
-
-    \hfill [Ans: 0]
-\end{enumerate}
-\vspace{2em}
-
-\newpage
-\noindent 5. \textbf{Comprehension:} \\
-Consider a multi-class classification problem with 3 classes and 4 features, all of which are binary. A generative model is used to model the joint distribution of the features and labels. Based on the above data, answer the given subquestions.
-\vspace{0.5em}
-
-\begin{enumerate}[label=\roman*., itemsep=1em]
-    \item Find the total number of independent (free) parameters in the model if the class conditional independence assumption is not enforced.
-    \vspace{0.3em}
-
-    \hfill [Ans: 47]
-
-    \item Find the total number of independent (free) parameters in the model if the class conditional independence assumption is enforced.
-    \vspace{0.3em}
-
-    \hfill [Ans: 14]
-\end{enumerate}
-\vspace{2em}
-
-\noindent{\Large \textsf{\textbf{2024 Sep 01 ET}}}
-\vspace{0.8em}
-
-\noindent 6. For a dataset with features in $\mathbb{R}^3$, which of the following expresses the class conditional independence assumption in a Naive Bayes model? $p(\cdot)$ denotes probability.
-\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item $p((x_1, x_2, x_3) \mid y) = p(x_1 \mid y) \cdot p(x_2 \mid y) \cdot p(x_3 \mid y)$
-    \item $p((x_1, x_2, x_3), y) = p(y) \cdot p(x_1) \cdot p(x_2) \cdot p(x_3)$
-    \item $p((x_1, x_2, x_3) \mid y) = \frac{p((x_1, x_2, x_3), y)}{p(y)}$
-    \item $p(y \mid (x_1, x_2, x_3)) = \frac{p((x_1, x_2, x_3), y)}{p(x_1, x_2, x_3)}$
-\end{enumerate}
-\hfill [Ans: a]
-\vspace{2em}
-
-\newpage
-\noindent{\Large \textsf{\textbf{2024 Dec 01 Quiz 2}}}
+\noindent{\Large \textsf{\textbf{2025 Sep Term Quiz 2}}}
 \vspace{0.8em}
 
 \noindent 7. \textbf{Comprehension:} \\
-Based on the above data, answer the given subquestions. \\
-A binary classification dataset has 2000 data points belonging to $\{0, 1\}^2$. A Naive Bayes algorithm was run on the same dataset, resulting in the following estimates:
-\begin{align*}
-\hat{p}, \text{ estimate for } P(y = 1) &= 0.4 \\
-\hat{p}_1^0, \text{ estimate for } P(f_1 = 1 \mid y = 0) &= 0.25 \\
-\hat{p}_2^0, \text{ estimate for } P(f_2 = 1 \mid y = 0) &= 0.35 \\
-\hat{p}_1^1, \text{ estimate for } P(f_1 = 1 \mid y = 1) &= 0.15 \\
-\hat{p}_2^1, \text{ estimate for } P(f_2 = 1 \mid y = 1) &= 0.05
-\end{align*}
-\vspace{0.5em}
+Consider the following dataset with 4 features $\{f_1, f_2, f_3, f_4\}$ and three labels $y = 0, -1, +1$. Assume the features to be binary. Answer the given subquestions under the Naive Bayes assumptions.
+\begin{center}
+\begin{tabular}{|c|cccc|c|}
+\hline
+Sample & $f_1$ & $f_2$ & $f_3$ & $f_4$ & $y$ \\
+\hline
+1 & 1 & 0 & 1 & 0 & 0 \\
+2 & 0 & 1 & 0 & 1 & 0 \\
+3 & 1 & 1 & 0 & 0 & $+1$ \\
+4 & 1 & 1 & 1 & 0 & $+1$ \\
+5 & 0 & 0 & 1 & 1 & $-1$ \\
+6 & 0 & 0 & 0 & 1 & $-1$ \\
+\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=\roman*., itemsep=0.6em]
+    \item Find the maximum likelihood estimate $\hat{p}_1, \hat{p}_2$, and $\hat{p}_3$ of $P(y = 0)$, $P(y = +1)$, and $P(y = -1)$, respectively.
+    \begin{enumerate}[label=(\alph*), itemsep=4pt, topsep=3pt]
+        \item $\hat{p}_1 = \frac{1}{2}, \hat{p}_2 = \frac{1}{4}, \hat{p}_3 = \frac{1}{4}$
+        \item $\hat{p}_1 = \frac{1}{3}, \hat{p}_2 = \frac{1}{3}, \hat{p}_3 = \frac{1}{3}$
+        \item $\hat{p}_1 = \frac{1}{6}, \hat{p}_2 = \frac{1}{2}, \hat{p}_3 = \frac{1}{3}$
+        \item $\hat{p}_1 = \frac{1}{4}, \hat{p}_2 = \frac{1}{2}, \hat{p}_3 = \frac{1}{4}$
+    \end{enumerate}
+    \hfill [Ans: b]
 
-\begin{enumerate}[label=\roman*., itemsep=1em]
-    \item What is the estimated value of $P(f_2 = 0 \mid y = 1)$? Write your answer correct to two decimal places.
-    \vspace{0.3em}
-
-    \hfill [Ans: 0.94 to 0.96]
-
-    \item What will be the predicted label for the data point $[1, 0]$?
-    \vspace{0.3em}
+    \item What class would $x_{test} = [1, 1, 1, 1]^T$ belong to? Assume that no Laplacian smoothing has been done.
 
     \hfill [Ans: 0]
 \end{enumerate}
 \vspace{1.5em}
 
-\noindent 8. Suppose you want to use a Naive Bayes classifier to predict whether a student will pass or fail an exam based on two features: the number of hours they studied and whether they attended review sessions. Assume that the features are conditionally independent given the exam outcome and that the variances of the study hours distributions are equal for both pass and fail categories. \\
-How many parameters are required to classify a new student using this Naive Bayes classifier?
+\noindent 8. Consider the email filtering problem. Suppose an email can be either \textit{spam} or \textit{ham} with probabilities $p_\Theta(1)$ and $p_\Theta(2)$ respectively. Let $\{u_1, u_2, \dots, u_n\}$ denote a collection of special words whose appearance suggests that the message is likely to be spam. Define the random variable $X_i$ as
+\[
+X_i = \begin{cases} 1, & \text{if the word } u_i \text{ appears in the message,} \\ 0, & \text{otherwise.} \end{cases}
+\]
+Assume that the features $X_1, X_2, \dots, X_n$ are conditionally independent given the class label $\Theta$. Assume that the probability of an email being spam is 0.4. Suppose there are three special words with the following conditional probabilities:
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+Word & $P(X_i = 1 \mid \Theta = 1)$ & $P(X_i = 1 \mid \Theta = 2)$ \\
+\hline
+$u_1$ & 0.8 & 0.1 \\
+$u_2$ & 0.7 & 0.2 \\
+$u_3$ & 0.6 & 0.3 \\
+\hline
+\end{tabular}
+\end{center}
+A new email represented as $X = (X_1, X_2, X_3)$ contains the words $u_1$ and $u_3$, but not $u_2$, then compute $P(\Theta = 1 \mid X)$. Enter the answer correct to two decimal places.
+
+\hfill [Ans: 0.77 to 0.83]
+\vspace{1.5em}
+
+\noindent 9. \textbf{(MSQ)} Consider a Na\"ive Bayes binary classifier with class label $Y \in \{0, 1\}$ and feature vector $X = (X_1, X_2, \dots, X_n)$. The classifier predicts class 1 if $P(Y = 1 \mid X) > P(Y = 0 \mid X)$, and class 0 otherwise. Which of the following represents the decision boundary of this classifier?
+\begin{enumerate}[label=(\alph*), itemsep=3pt, topsep=3pt]
+    \item $\{x : P(Y = 1 \mid X) = 0\}$
+    \item $\{x : P(Y = 0 \mid X) = 0\}$
+    \item $\{x : P(Y = 1 \mid X) = P(Y = 0 \mid X)\}$
+    \item $\{x : P(Y = 1) \prod_{i=1}^{n} P(X_i \mid Y = 1) = P(Y = 0) \prod_{i=1}^{n} P(X_i \mid Y = 0)\}$
+\end{enumerate}
+\hfill [Ans: c, d]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Aug 31 ET}}}
+\vspace{0.8em}
+
+\noindent 10. \textbf{Comprehension:} \\
+Consider a naive Bayes classification problem with three binary features $f_1, f_2, f_3$ for a binary classification problem. We have a total of 6 training samples given in the table below:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Sample & $f_1$ & $f_2$ & $f_3$ & $y$ \\
+\hline
+$x_1$ & 1 & 1 & 0 & 0 \\
+$x_2$ & 1 & 0 & 1 & 0 \\
+$x_3$ & 1 & 0 & 0 & 0 \\
+$x_4$ & 0 & 0 & 1 & 1 \\
+$x_5$ & 0 & 0 & 0 & 1 \\
+$x_6$ & 0 & 1 & 0 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+
+Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item How many parameters need to be estimated to make a prediction for a data point using a naive Bayes algorithm?
+    \vspace{0.3em}
+
+    \hfill [Ans: 7]
+
+    \item If a test point has label 1, what is the probability of $x_{\text{test}} = [1 \quad 1 \quad 1]^T$? Assume that Laplacian smoothing is done, i.e., add two pseudo training examples $x^0_{\text{pseudo}} = [1 \quad 1 \quad 1]^T$ for class 0 and $x^1_{\text{pseudo}} = [1 \quad 1 \quad 1]^T$ for class 1. Enter the answer correct to four decimal places.
+    \vspace{0.3em}
+
+    \hfill [Ans: 0.0625]
+\end{enumerate}
+
+\vspace{2em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Aug 31 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 11. Consider a naive Bayes classification problem with three binary features $f_1, f_2, f_3$ for a binary classification problem. We have a total of 8 training samples given in the table below:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Sample & $f_1$ & $f_2$ & $f_3$ & $y$ \\
+\hline
+$x_1$ & 1 & 1 & 0 & 0 \\
+$x_2$ & 1 & 0 & 0 & 0 \\
+$x_3$ & 1 & 1 & 0 & 0 \\
+$x_4$ & 1 & 0 & 0 & 0 \\
+$x_5$ & 1 & 0 & 0 & 1 \\
+$x_6$ & 1 & 1 & 0 & 1 \\
+$x_7$ & 1 & 0 & 0 & 1 \\
+$x_8$ & 1 & 1 & 0 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+If a test point has label 0, what is the probability of $x_{test} = [1 \quad 1 \quad 1]^T$? Assume that the Laplacian smoothing is done, (i.e., add two pseudo training exmaples $x^0_{pseudo} = [1 \quad 1 \quad 1]^T$ for class 0 and $x^1_{pseudo} = [1 \quad 1 \quad 1]^T$ for class 1). Enter the answer correct to two decimal places.
+
+\hfill [Ans: 0.10 to 0.14]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Aug 03 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 12. Which among the following are true? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item In generative model, we are interested in how the features are generated.
+    \item In discriminative model, we are interested in how the features are generated.
+    \item In discriminative model, we are interested in modelling $p(y \mid x)$, where $y$ is the label and $x$ is a feature.
+    \item In generative model, we are interested in modelling $p(y \mid x)$, where $y$ is the label and $x$ is a feature.
+    \item Gaussian Naive Bayes is a discriminative model.
+\end{enumerate}
+\hfill [Ans: a, c]
+\vspace{2em}
+
+\noindent 13. \textbf{Comprehension:} \\
+Consider a 2-class Naive Bayes classifier with first feature $f_1$ as binary and the second feature $f_2$ as Gaussian. Following are the information that are provided to us:
+\begin{align*}
+\text{Estimate of } P(Y = 1), \hat{p} &= 0.4 \\
+\text{Estimate of } P(f_1 = 1 \mid y = 0), \hat{p}_1^0 &= 0.4 \\
+\text{Estimate of } P(f_1 = 1 \mid y = 1), \hat{p}_1^1 &= 0.5 \\
+(f_2 \mid y = 0) &\sim \mathcal{N}(0, 1) \\
+(f_2 \mid y = 1) &\sim \mathcal{N}(1, 1)
+\end{align*}
+Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item If a test point has label 0, what will be the probability that the point is $x_{\text{test}} = [0 \quad 0]^T$? Enter the answer correct to two decimal places.
+    \vspace{0.3em}
+
+    \hfill [Ans: 0.22 to 0.26]
+
+    \item For $x_{\text{test}} = [0 \quad 1.5]^T$, what output would Naive Bayes model predict?
+    \vspace{0.3em}
+
+    \hfill [Ans: 1]
+\end{enumerate}
+
+\vspace{2em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Apr 13 ET}}}
+\vspace{0.8em}
+
+\noindent 14. The following dataset represents different weather conditions and the corresponding decision on whether a person chooses to play tennis:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Day & Outlook & Temperature & Humidity & Wind & Play Tennis \\
+\hline
+1 & Overcast & Hot & High & Weak & No \\
+2 & Sunny & Hot & High & Weak & No \\
+3 & Sunny & Hot & Low & Weak & Yes \\
+4 & Overcast & Hot & High & Weak & Yes \\
+5 & Overcast & Cool & Low & Strong & Yes \\
+6 & Sunny & Cool & High & Weak & Yes \\
+7 & Sunny & Cool & Low & Weak & No \\
+8 & Sunny & Cool & Low & Strong & No \\
+9 & Sunny & Hot & Low & Strong & Yes \\
+10 & Overcast & Hot & High & Weak & Yes \\
+\hline
+\end{tabular}
+\end{center}
+\vspace{0.5em}
+
+\noindent Using the Naïve Bayes algorithm, compute the probability that a person will play tennis (Yes) given the conditions:
+\begin{itemize}[itemsep=2pt, topsep=2pt]
+    \item Outlook = Overcast
+    \item Temperature = Cool
+    \item Humidity = High
+    \item Wind = Weak
+\end{itemize}
+Enter the answer up to three decimal places.
 \vspace{0.3em}
 
-\hfill [Ans: 6]
+\hfill [Ans: 0.61 to 0.67]
+\vspace{2em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Apr 13 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 15. You are building a Na\"ive Bayes classifier to determine whether a person has a certain medical condition (Yes or No) based on three features: $f_1$ (Age), $f_2$ (Blood pressure level), and $f_3$ (Smoking status, Yes/No). Given that the features are conditionally independent for a given class, the continuous features $f_1$ and $f_2$ are modeled using a Gaussian distribution, while the binary feature $f_3$ follows a Bernoulli distribution. Determine the total number of parameters that need to be estimated for classification using this Na\"ive Bayes model.
+
+\hfill [Ans: 11]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Mar 16 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 16. Consider a $k$-class classification problem with five binary features $f_1, f_2, f_3, f_4$, and $f_5$, where $k > 2$. How many parameters need to be estimated to learn a Naive Bayes classifier?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $5k$
+    \item $6k - 1$
+    \item $(6k - 1)^5$
+    \item $3k - 3$
+\end{enumerate}
+\hfill [Ans: b]
+\vspace{1.5em}
+
+\noindent 17. What is the main purpose of using Laplace smoothing in Naïve Bayes?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item To prevent numerical errors when calculating the variance of Gaussian features.
+    \item To ensure that unseen categorical feature values receive small but nonzero probabilities.
+    \item To strengthen the model's predictions by increasing the weight of certain features.
+    \item To balance the likelihood values of all features before computing posterior probabilities.
+\end{enumerate}
+\hfill [Ans: b]
+\vspace{1.5em}
+
+\noindent 18. Consider a Naive Bayes problem with three features, $f_1, f_2$ and $f_3$ for a binary classification problem. We have a total of 6 training samples given in the table below:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Sample & $f_1$ & $f_2$ & $f_3$ & $y$ \\
+\hline
+$x_1$ & 0 & 1 & 1 & 0 \\
+$x_2$ & 1 & 0 & 1 & 0 \\
+$x_3$ & 0 & 0 & 1 & 0 \\
+$x_4$ & 0 & 0 & 0 & 1 \\
+$x_5$ & 1 & 0 & 1 & 1 \\
+$x_6$ & 0 & 1 & 0 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+\vspace{0.5em}
+
+\noindent For $x_{\text{test}} = [1 \quad 1 \quad 0]^T$, what output would Naive Bayes model predict assuming that no Laplacian smoothing has been done as part of the algorithm?
+\vspace{0.3em}
+
+\hfill [Ans: 1]
 \vspace{2em}
 
 \newpage
 \noindent{\Large \textsf{\textbf{2024 Dec 22 ET}}}
 \vspace{0.8em}
 
-\noindent 9. \textbf{Comprehension:} \\
+\noindent 19. \textbf{Comprehension:} \\
 Consider the following dataset for a binary classification problem in which the features are from $\{0, 1\}^3$ and the labels are from $\{0, 1\}$.
 \[
 \mathbf{X} = \begin{bmatrix}
@@ -260,153 +488,348 @@ Assume that there is no smoothing. Answer the given sub-questions.
 \vspace{2em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Mar 16 Quiz 2}}}
+\noindent{\Large \textsf{\textbf{2024 Dec 01 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 10. Consider a $k$-class classification problem with five binary features $f_1, f_2, f_3, f_4$, and $f_5$, where $k > 2$. How many parameters need to be estimated to learn a Naive Bayes classifier?
-\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item $5k$
-    \item $6k - 1$
-    \item $(6k - 1)^5$
-    \item $3k - 3$
-\end{enumerate}
-\hfill [Ans: b]
-\vspace{1.5em}
-
-\noindent 11. What is the main purpose of using Laplace smoothing in Naïve Bayes?
-\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item To prevent numerical errors when calculating the variance of Gaussian features.
-    \item To ensure that unseen categorical feature values receive small but nonzero probabilities.
-    \item To strengthen the model's predictions by increasing the weight of certain features.
-    \item To balance the likelihood values of all features before computing posterior probabilities.
-\end{enumerate}
-\hfill [Ans: b]
-\vspace{1.5em}
-
-\noindent 12. Consider a Naive Bayes problem with three features, $f_1, f_2$ and $f_3$ for a binary classification problem. We have a total of 6 training samples given in the table below:
-
-\begin{center}
-\begin{tabular}{|c|c|c|c|c|}
-\hline
-Sample & $f_1$ & $f_2$ & $f_3$ & $y$ \\
-\hline
-$x_1$ & 0 & 1 & 1 & 0 \\
-$x_2$ & 1 & 0 & 1 & 0 \\
-$x_3$ & 0 & 0 & 1 & 0 \\
-$x_4$ & 0 & 0 & 0 & 1 \\
-$x_5$ & 1 & 0 & 1 & 1 \\
-$x_6$ & 0 & 1 & 0 & 1 \\
-\hline
-\end{tabular}
-\end{center}
-\vspace{0.5em}
-
-\noindent For $x_{\text{test}} = [1 \quad 1 \quad 0]^T$, what output would Naive Bayes model predict assuming that no Laplacian smoothing has been done as part of the algorithm?
-\vspace{0.3em}
-
-\hfill [Ans: 1]
-\vspace{2em}
-
-\newpage
-\noindent{\Large \textsf{\textbf{2025 Apr 13 ET}}}
-\vspace{0.8em}
-
-\noindent 13. The following dataset represents different weather conditions and the corresponding decision on whether a person chooses to play tennis:
-
-\begin{center}
-\begin{tabular}{|c|c|c|c|c|c|}
-\hline
-Day & Outlook & Temperature & Humidity & Wind & Play Tennis \\
-\hline
-1 & Overcast & Hot & High & Weak & No \\
-2 & Sunny & Hot & High & Weak & No \\
-3 & Sunny & Hot & Low & Weak & Yes \\
-4 & Overcast & Hot & High & Weak & Yes \\
-5 & Overcast & Cool & Low & Strong & Yes \\
-6 & Sunny & Cool & High & Weak & Yes \\
-7 & Sunny & Cool & Low & Weak & No \\
-8 & Sunny & Cool & Low & Strong & No \\
-9 & Sunny & Hot & Low & Strong & Yes \\
-10 & Overcast & Hot & High & Weak & Yes \\
-\hline
-\end{tabular}
-\end{center}
-\vspace{0.5em}
-
-\noindent Using the Naïve Bayes algorithm, compute the probability that a person will play tennis (Yes) given the conditions:
-\begin{itemize}[itemsep=2pt, topsep=2pt]
-    \item Outlook = Overcast
-    \item Temperature = Cool
-    \item Humidity = High
-    \item Wind = Weak
-\end{itemize}
-Enter the answer up to three decimal places.
-\vspace{0.3em}
-
-\hfill [Ans: 0.61 to 0.67]
-\vspace{2em}
-
-\newpage
-\noindent{\Large \textsf{\textbf{2025 Aug 03 Quiz 2}}}
-\vspace{0.8em}
-
-\noindent 14. Which among the following are true? (MSQ)
-\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item In generative model, we are interested in how the features are generated.
-    \item In discriminative model, we are interested in how the features are generated.
-    \item In discriminative model, we are interested in modelling $p(y \mid x)$, where $y$ is the label and $x$ is a feature.
-    \item In generative model, we are interested in modelling $p(y \mid x)$, where $y$ is the label and $x$ is a feature.
-    \item Gaussian Naive Bayes is a discriminative model.
-\end{enumerate}
-\hfill [Ans: a, c]
-\vspace{2em}
-
-\noindent 15. \textbf{Comprehension:} \\
-Based on the above data, answer the given subquestions. \\
-Consider a 2-class Naive Bayes classifier with first feature $f_1$ as binary and the second feature $f_2$ as Gaussian. Following are the information that are provided to us:
+\noindent 20. \textbf{Comprehension:} \\
+A binary classification dataset has 2000 data points belonging to $\{0, 1\}^2$. A Naive Bayes algorithm was run on the same dataset, resulting in the following estimates:
 \begin{align*}
-\text{Estimate of } P(Y = 1), \hat{p} &= 0.4 \\
-\text{Estimate of } P(f_1 = 1 \mid y = 0), \hat{p}_1^0 &= 0.4 \\
-\text{Estimate of } P(f_1 = 1 \mid y = 1), \hat{p}_1^1 &= 0.5 \\
-(f_2 \mid y = 0) &\sim \mathcal{N}(0, 1) \\
-(f_2 \mid y = 1) &\sim \mathcal{N}(1, 1)
+\hat{p}, \text{ estimate for } P(y = 1) &= 0.4 \\
+\hat{p}_1^0, \text{ estimate for } P(f_1 = 1 \mid y = 0) &= 0.25 \\
+\hat{p}_2^0, \text{ estimate for } P(f_2 = 1 \mid y = 0) &= 0.35 \\
+\hat{p}_1^1, \text{ estimate for } P(f_1 = 1 \mid y = 1) &= 0.15 \\
+\hat{p}_2^1, \text{ estimate for } P(f_2 = 1 \mid y = 1) &= 0.05
 \end{align*}
+Based on the above data, answer the given subquestions.
 \vspace{0.5em}
 
 \begin{enumerate}[label=\roman*., itemsep=1em]
-    \item If a test point has label 0, what will be the probability that the point is $x_{\text{test}} = [0 \quad 0]^T$? Enter the answer correct to two decimal places.
+    \item What is the estimated value of $P(f_2 = 0 \mid y = 1)$? Write your answer correct to two decimal places.
     \vspace{0.3em}
 
-    \hfill [Ans: 0.22 to 0.26]
+    \hfill [Ans: 0.94 to 0.96]
 
-    \item For $x_{\text{test}} = [0 \quad 1.5]^T$, what output would Naive Bayes model predict?
+    \item What will be the predicted label for the data point $[1, 0]$?
+    \vspace{0.3em}
+
+    \hfill [Ans: 0]
+\end{enumerate}
+\vspace{1.5em}
+
+\noindent 21. Suppose you want to use a Naive Bayes classifier to predict whether a student will pass or fail an exam based on two features: the number of hours they studied and whether they attended review sessions. Assume that the features are conditionally independent given the exam outcome and that the variances of the study hours distributions are equal for both pass and fail categories. \\
+How many parameters are required to classify a new student using this Naive Bayes classifier?
+\vspace{0.3em}
+
+\hfill [Ans: 6]
+\vspace{2em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Sep 01 ET}}}
+\vspace{0.8em}
+
+\noindent 22. For a dataset with features in $\mathbb{R}^3$, which of the following expresses the class conditional independence assumption in a Naive Bayes model? $p(\cdot)$ denotes probability.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $p((x_1, x_2, x_3) \mid y) = p(x_1 \mid y) \cdot p(x_2 \mid y) \cdot p(x_3 \mid y)$
+    \item $p((x_1, x_2, x_3), y) = p(y) \cdot p(x_1) \cdot p(x_2) \cdot p(x_3)$
+    \item $p((x_1, x_2, x_3) \mid y) = \frac{p((x_1, x_2, x_3), y)}{p(y)}$
+    \item $p(y \mid (x_1, x_2, x_3)) = \frac{p((x_1, x_2, x_3), y)}{p(x_1, x_2, x_3)}$
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{2em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Aug 04 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 23. \textbf{Comprehension:} \\
+Consider the following dataset for a binary classification problem in which the features are from $\{0, 1\}^3$ and the labels are from $\{0, 1\}$.
+\[
+\mathbf{X} = \begin{bmatrix}
+1 & 0 & 1 & 1 & 0 & 1 & 0 & 0 \\
+0 & 1 & 0 & 1 & 1 & 0 & 1 & 1 \\
+1 & 1 & 0 & 1 & 1 & 0 & 0 & 1
+\end{bmatrix}, \quad \mathbf{y} = [1 \quad 1 \quad 1 \quad 1 \quad 0 \quad 0 \quad 0 \quad 0]^T
+\]
+A Naive Bayes classifier is trained on this dataset. The parameters to be estimated are represented as $\hat{p}_i^y$, which are presented in the form of the table given below. Recall that $\hat{p}_i^y$ is the probability of feature $i$ taking a value 1 in class $y$:
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+$i$ & $y = 0$ & $y = 1$ \\
+\hline
+1 & $a$ & $b$ \\
+2 & $c$ & $d$ \\
+3 & $e$ & $f$ \\
+\hline
+\end{tabular}
+\end{center}
+Assume that there is no smoothing. Answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item Find the value of $c + d$.
+    \vspace{0.3em}
+
+    \hfill [Ans: 1.25]
+
+    \item Find the value of $a + c + e$.
+    \vspace{0.3em}
+
+    \hfill [Ans: 1.5]
+
+    \item Find the predicted label for the test point $\begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}$.
+    \vspace{0.3em}
+
+    \hfill [Ans: 0]
+\end{enumerate}
+\vspace{2em}
+
+\newpage
+\noindent 24. \textbf{Comprehension:} \\
+Consider a multi-class classification problem with 3 classes and 4 features, all of which are binary. A generative model is used to model the joint distribution of the features and labels. Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item Find the total number of independent (free) parameters in the model if the class conditional independence assumption is not enforced.
+    \vspace{0.3em}
+
+    \hfill [Ans: 47]
+
+    \item Find the total number of independent (free) parameters in the model if the class conditional independence assumption is enforced.
+    \vspace{0.3em}
+
+    \hfill [Ans: 14]
+\end{enumerate}
+\vspace{2em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Apr 28 ET}}}
+\vspace{0.8em}
+
+\noindent 25. Consider the following dataset with 6 samples along with the corresponding labels. Each sample has three binary features $f_1, f_2$ and $f_3$.
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+sample & $f_1$ & $f_2$ & $f_3$ & $y$ \\
+\hline
+$x_1$ & 1 & 1 & 0 & 1 \\
+$x_2$ & 0 & 1 & 0 & 1 \\
+$x_3$ & 1 & 1 & 1 & 0 \\
+$x_4$ & 0 & 1 & 1 & 0 \\
+$x_5$ & 1 & 0 & 1 & 0 \\
+$x_6$ & 1 & 1 & 1 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+\vspace{0.5em}
+
+\noindent Assume that the features are conditionally independent given the label $y$. Suppose the test sample is $x_{\text{test}} = [0, 1, 0]^T$. \\
+What is the estimated probability that the test point belongs to class 0 (that is, $p(y = 0 \mid x_{\text{test}})$)?
+\vspace{0.3em}
+
+\hfill [Ans: 0]
+\vspace{2em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Mar 24 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 26. \textbf{Comprehension:} \\
+Consider a naive Bayes model is trained on the following data matrix $X$ of shape $(d, n)$ and corresponding label vector $y$:
+\[
+X = \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 1 \\ 0 & 1 & 1 & 0 \end{bmatrix}, \quad y = [1 \quad 0 \quad 1 \quad 1]^T
+\]
+Assume that $\hat{p}$ and $\hat{p}_j^{y_i}$ are estimates for $P(y = 1)$ and $P(f_j = 1 \mid y = y_i)$, respectively. Here, $f_i$; $i = 1, 2, 3$ is the $i^{th}$ feature. These parameters are estimated using MLE. \\
+Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item Calculate the value of $\hat{p}_2^1$
+    \vspace{0.3em}
+
+    \hfill [Ans: 0.30 to 0.35]
+
+    \item Calculate the value of $\hat{p}_1^1$
+    \vspace{0.3em}
+
+    \hfill [Ans: 0.30 to 0.35]
+\end{enumerate}
+\vspace{1.5em}
+
+\noindent 27. Suppose you have a five-class classification problem where class label $y \in \{0, 1, 2, 3, 4\}$ and each training example $x_i$ has binary features $f_1, f_2, f_3 \in \{0, 1\}$. How many parameters do we need to know to classify an example using Naive Bayes classifier?
+\vspace{0.3em}
+
+\hfill [Ans: 19 to 20]
+\vspace{2em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{Dec 2023 End Term}}}
+\vspace{0.8em}
+
+\noindent 28. A Gaussian naive Bayes model is trained on a given dataset. For an unseen data point $x$, the following two values are calculated as
+\begin{align*}
+P(x \mid y = 0) &= 0.1 \\
+P(x \mid y = 1) &= 0.9
+\end{align*}
+What will be the predicted label of $x$?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item 0
+    \item 1
+    \item Insufficient information to make a prediction.
+\end{enumerate}
+\hfill [Ans: c]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2023 Sep Term Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 29. Consider the problem of classifying an input text as positive sentiment or negative sentiment. For example, the text ``I am happy'' is positive and the text ``I am a bit worried'' is negative. The dictionary that is used to encode the text into a vector contains 12 words. Suppose we prefer to use a generative learning algorithm that estimates the joint probability $P(x, y)$, where $x \in \{0, 1\}^{12}$ and $y \in \{0, 1\}$. Assume that the features $x_i$ in a sample are not independent given the label. How many parameters do we need to estimate from the given data? (Enter -1 if you think the given information is insufficient to find the answer)
+\vspace{0.3em}
+
+\hfill [Ans: 8191]
+\vspace{1.5em}
+
+\noindent 30. \textbf{Comprehension:} \\
+Consider the following dataset with 6 samples along with the corresponding labels. Each sample has three binary features $f_1, f_2$ and $f_3$.
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+sample & $f_1$ & $f_2$ & $f_3$ & $y$ \\
+\hline
+$x_1$ & 1 & 1 & 0 & 1 \\
+$x_2$ & 0 & 1 & 0 & 1 \\
+$x_3$ & 1 & 0 & 0 & 0 \\
+$x_4$ & 0 & 0 & 1 & 0 \\
+$x_5$ & 1 & 0 & 1 & 0 \\
+$x_6$ & 1 & 1 & 1 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+Assume that the features are conditionally independent given the label $y$. Suppose the test sample is $x_{\text{test}} = [0, 1, 1]^T$. \\
+Based on the above data answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item What is the estimated probability that the test point belongs to class 0 (that is, $p(y = 0 \mid x_{\text{test}})$)?
+    \vspace{0.3em}
+
+    \hfill [Ans: 0]
+
+    \item What will be the predicted label according to the Naive Bayes decision rule?
     \vspace{0.3em}
 
     \hfill [Ans: 1]
 \end{enumerate}
+\vspace{1.5em}
 
-\vspace{2em}
-\noindent{\Large \textsf{\textbf{2025 Aug 31 ET}}}
+\newpage
+\noindent{\Large \textsf{\textbf{Sep 2023 End Term}}}
 \vspace{0.8em}
 
-\noindent 16. \textbf{Comprehension:} \\
-Consider a naive Bayes classification problem with three binary features $f_1, f_2, f_3$ for a binary classification problem. We have a total of 6 training samples given in the table below:
-
+\noindent 31. You are working on a text classification problem using a Naive Bayes classifier to determine whether an email is ``Spam'' or ``Not Spam''. You have trained your model using a dataset of 1000 emails, with 600 of them labeled as ``Spam'' and 400 labeled as ``Not Spam.'' You've collected statistics on the occurrence of two words, ``Won'' and ``Money'' in these emails:
 \begin{center}
-\begin{tabular}{|c|c|c|c|c|}
+\begin{tabular}{|c|c|l|}
 \hline
-Sample & $f_1$ & $f_2$ & $f_3$ & $y$ \\
+\textbf{Keyword} & \textbf{label of email} & \textbf{Probability} \\
 \hline
-$x_1$ & 1 & 1 & 0 & 0 \\
-$x_2$ & 1 & 0 & 1 & 0 \\
-$x_3$ & 1 & 0 & 0 & 0 \\
-$x_4$ & 0 & 0 & 1 & 1 \\
-$x_5$ & 0 & 0 & 0 & 1 \\
-$x_6$ & 0 & 1 & 0 & 1 \\
+Won & Spam & $P(\text{Won} \mid \text{Spam}) = 0.45$ \\
+\hline
+Won & Not Spam & $P(\text{Won} \mid \text{NotSpam}) = 0.05$ \\
+\hline
+Money & Spam & $P(\text{Money} \mid \text{Spam}) = 0.3$ \\
+\hline
+Money & Not Spam & $P(\text{Money} \mid \text{NotSpam}) = 0.02$ \\
 \hline
 \end{tabular}
 \end{center}
+You receive a new email containing both the ``Won'' and ``Money'' keywords and want to classify it using Naive Bayes.
 
+\noindent Use the Naive Bayes formula to calculate the probability that the new email is classified as ``Spam.''
+
+\noindent Hint: Assume that these are only two possible words (that is there are only two features)
+\vspace{0.3em}
+
+\hfill [Ans: 0.98 to 1]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2023 May Term Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 32. A binary classification dataset contains only one feature and the data points given the label follow the Gaussian distributions whose means and variances are already estimated as:
+\[
+x \mid (y = 0) \sim \mathcal{N}(0, 1)
+\]
+\[
+x \mid (y = 1) \sim \mathcal{N}(2, 2)
+\]
+What will be the prediction for the point $x = 1$? Assume that $\hat{p}$, an estimate for $P(y = 1)$, is 0.5.
+\vspace{0.3em}
+
+\hfill [Ans: 0]
+\vspace{1.5em}
+
+\noindent 33. \textbf{Comprehension:} \\
+Consider a probability distribution over $(X, y)$ where features are one-dimensional and $y \in \{+1, -1\}$. Let $X \mid (y = 1)$ follow a uniform distribution over $[0, 4]$ and $X \mid (y = -1)$ follows a uniform distribution over $[2, 4]$. \\
+Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item If $p = P(y = 1)$ is estimated to be 0.4, what will be the prediction for the point $x = 3$ using the Bayes classifier? Enter 1 or -1.
+    \vspace{0.3em}
+
+    \hfill [Ans: -1]
+
+    \item Let $x = 2$ and let $\hat{p}$ be the estimate for $p = P(y = 1)$. Find conditions on $\hat{p}$ such that the Bayes classifier predicts 1 for this $x$. Consider that the tie-breaker is predicted in class 1.
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+        \item $\hat{p} \le \frac{1}{4}$
+        \item $\hat{p} \ge \frac{1}{4}$
+        \item $\hat{p} \le \frac{2}{3}$
+        \item $\hat{p} \ge \frac{2}{3}$
+    \end{enumerate}
+    \hfill [Ans: d]
+
+    \item If $p = P(y = 1)$ is estimated to be 0.5 using MLE on a given training dataset, what will be the training error of the Bayes classifier for this problem?
+    \vspace{0.3em}
+
+    \hfill [Ans: 0.5]
+\end{enumerate}
+\noindent{\small\textit{Source note: (iii) official key is 0.5. With $\hat{p} = 0.5$ the classifier predicts $1$ on $[0, 2)$ and $-1$ on $[2, 4]$, so the expected error under the stated distributions is $0.5 \times \frac{1}{2} = 0.25$; the training dataset itself is not given.}}
+\vspace{1.5em}
+
+\noindent 34. \textbf{Comprehension:} \\
+Consider a naive Bayes model is trained on the following data matrix $X$ of shape $(d, n)$ and corresponding label vector $y$:
+\[
+X = \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 \end{bmatrix} \qquad y = [1 \ 0 \ 1 \ 0]^T
+\]
+Assume that $\hat{p}$ and $\hat{p}_j^{y_i}$ are estimates for $P(y = 1)$ and $P(f_j = 1 \mid y = y_i)$, respectively. Here, $f_i;\ i = 1, 2, 3$ is the $i^{th}$ feature. These parameters are estimated using MLE. Do not apply any smoothing on the dataset. \\
+Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item Calculate the value of $\hat{p}_2^0$.
+    \vspace{0.3em}
+
+    \hfill [Ans: 0.5]
+
+    \item Calculate the value of $\hat{p}_2^1$.
+    \vspace{0.3em}
+
+    \hfill [Ans: 0]
+\end{enumerate}
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{Apr 2023 End Term (FN)}}}
+\vspace{0.8em}
+
+\noindent 35. \textbf{Comprehension:} \\
+Consider the binary classification problem with 5 binary features. The training dataset contains the following five points belonging to $\{0, 1\}^5$:
+\[
+[1, 0, 1, 0, 1]^T,\ [1, 1, 1, 0, 1]^T,\ [0, 0, 1, 1, 0]^T,\ [0, 1, 0, 1, 0]^T,\ [1, 1, 0, 0, 0]^T
+\]
+The labels of the points are 0, 1, 1, 1 and 0, respectively. Assume that the naive condition holds true. Do not apply any smoothing on the dataset. \\
 Based on the above data, answer the given subquestions.
 \vspace{0.5em}
 
@@ -414,118 +837,60 @@ Based on the above data, answer the given subquestions.
     \item How many parameters need to be estimated to make a prediction for a data point using a naive Bayes algorithm?
     \vspace{0.3em}
 
-    \hfill [Ans: 7]
+    \hfill [Ans: 11]
 
-    \item If a test point has label 1, what is the probability of $x_{\text{test}} = [1 \quad 1 \quad 1]^T$? Assume that Laplacian smoothing is done, i.e., add two pseudo training examples $x^0_{\text{pseudo}} = [1 \quad 1 \quad 1]^T$ for class 0 and $x^1_{\text{pseudo}} = [1 \quad 1 \quad 1]^T$ for class 1. Enter the answer correct to four decimal places.
+    \item With what probability does the first feature of a point take the value 0 given that the point is labeled 1? Enter your answer correct to two decimal places.
     \vspace{0.3em}
 
-    \hfill [Ans: 0.0625]
+    \hfill [Ans: 0.64 to 0.68]
 \end{enumerate}
+\vspace{1.5em}
 
-\vspace{2em}
-\noindent{\Large \textsf{\textbf{2025 Dec 18 ET}}}
+\newpage
+\noindent{\Large \textsf{\textbf{2023 Jan Term Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 17. Consider a naive Bayes classification problem with three binary features $f_1, f_2, f_3$ for a binary classification problem. You are given the following 8 training samples:
-
-\begin{center}
-\begin{tabular}{|c|c|c|c|c|}
-\hline
-Sample & $f_1$ & $f_2$ & $f_3$ & $y$ \\
-\hline
-$x_1$ & 0 & 1 & 0 & 0 \\
-$x_2$ & 1 & 1 & 0 & 0 \\
-$x_3$ & 1 & 1 & 1 & 1 \\
-$x_4$ & 1 & 0 & 0 & 1 \\
-$x_5$ & 1 & 0 & 1 & 0 \\
-$x_6$ & 0 & 1 & 1 & 1 \\
-$x_7$ & 1 & 1 & 0 & 1 \\
-$x_8$ & 0 & 0 & 1 & 0 \\
-\hline
-\end{tabular}
-\end{center}
-
-Compute the Naive Bayes parameter estimate $\hat{p}(f_2 = 1 \mid y = 1)$ (without Laplace smoothing). Enter your answer correct to two decimal places.
-
-\hfill [Ans: 0.75]
-
-\vspace{2em}
-\noindent{\Large \textsf{\textbf{2026 Apr 06 Quiz 2}}}
-\vspace{0.8em}
-
-\noindent 18. \textbf{Comprehension:} \\
-You are provided with a training set of 5 observations, each consisting of four binary features $X = \{X_1, X_2, X_3, X_4\}$ and a binary target label $Y \in \{0, 1\}$.
-
-\begin{center}
-\begin{tabular}{|c|c|c|c|c|c|}
-\hline
-Sample ID & $X_1$ & $X_2$ & $X_3$ & $X_4$ & $Y$ \\
-\hline
-1 & 1 & 0 & 1 & 1 & 1 \\
-2 & 0 & 1 & 1 & 0 & 0 \\
-3 & 1 & 1 & 0 & 1 & 1 \\
-4 & 0 & 0 & 1 & 1 & 1 \\
-5 & 1 & 0 & 0 & 0 & 0 \\
-\hline
-\end{tabular}
-\end{center}
-
-Based on the above data, answer the given subquestions.
-\vspace{0.5em}
-
-\begin{enumerate}[label=\roman*., itemsep=1em]
-    \item Using the Naive Bayes assumption and the data provided, calculate the joint probability $P(X, Y=1)$ for a new test instance $X = (1, 0, 1, 1)$. Enter your answer correct to two decimal places.
-    \vspace{0.3em}
-
-    \hfill [Ans: 0.15 to 0.21]
-
-    \item To address zero-probability estimates using Laplace smoothing, the dataset is augmented with two synthetic observations: one sample with all features $(X_1, X_2, X_3, X_4) = 1$ and $Y = 1$, and one sample with all features $(X_1, X_2, X_3, X_4) = 1$ and $Y = 0$. Based on the new augmented dataset of 7 samples, calculate the updated conditional probability $P(X_2 = 1 \mid Y = 1)$.
-    \vspace{0.3em}
-
-    \hfill [Ans: 0.5]
-
-    \item For the Naive Bayes model with $n$ binary features and a binary class label, how many independent parameters are required to fully specify the model?
-    \begin{enumerate}[label=(\alph*)]
-        \item 5
-        \item 8
-        \item 9
-        \item 10
-    \end{enumerate}
-
-    \hfill [Ans: c]
+\noindent 36. Consider a binary classification dataset (classes are 0 and 1) with two binary features $f_1, f_2 \in \{0, 1\}$. A Naive Bayes classifier is learned and the estimated parameters are given as:
+\begin{align*}
+P(f_1 = 1 \mid y = 0) &= 0.2 \\
+P(f_2 = 1 \mid y = 0) &= 0.5 \\
+P(f_1 = 1 \mid y = 1) &= 0.6 \\
+P(f_2 = 1 \mid y = 1) &= 0.4
+\end{align*}
+If a data point $[1, 0]$ is predicted in class 0 by this classifier, what will be the possible values for the estimate of $P(y = 1)$? Assume that tie-breaking goes to class zero. Values in the options are correct to two decimal places.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $(0, 0.22]$
+    \item $[0.22, 1)$
+    \item $(0, 0.29]$
+    \item $[0.29, 1)$
 \end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
 
-\vspace{2em}
-\noindent{\Large \textsf{\textbf{2026 Aug 14 Quiz 2}}}
-\vspace{0.8em}
+\noindent 37. Is the following statement true or false:
 
-\noindent 19. Suppose an email is represented by a binary feature vector $X = (x_1, x_2, \ldots, x_d) \in \{0,1\}^d$. A generative classifier first chooses the class label $Y$ according to the prior distribution $P(Y)$. It then generates the feature vector $X$ conditioned on the chosen class. The classifier assumes that, given the class label, the features are conditionally independent. Which of the following expressions correctly represents $P(Y = \text{Spam} \mid X = x)$?
-\begin{enumerate}[label=(\alph*)]
-    \item $\dfrac{P(Y = \text{Spam})}{P(X = x)}$
-    \item $\dfrac{\left(\prod_{i=1}^{d} P(x_i)\right) P(Y = \text{Spam})}{P(X = x)}$
-    \item $\prod_{i=1}^{d} P(Y = \text{Spam} \mid x_i)$
-    \item $\dfrac{\left(\prod_{i=1}^{d} P(x_i \mid Y = \text{Spam})\right) P(Y = \text{Spam})}{P(X = x)}$
+\noindent If $p_i^y = 0$ for $y = 0$, then $p_i^y = 1$ for $y = 1$. Here, $p_j^y$ denotes the estimate of the probability that $j^{th}$ feature value is 1 given that label is $y$ ($P(f_j = 1 \mid y)$).
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item TRUE
+    \item FALSE
 \end{enumerate}
-
-\hfill [Ans: d]
-
-\vspace{1em}
-\noindent 20. A generative classifier models the joint distribution of the feature vector $X$ and the class label $Y$. For a particular email represented by the feature vector $x$, suppose $P(X = x, Y = \text{Spam}) = 0.015$ and $P(X = x, Y = \text{Not Spam}) = 0.035$. Compute the posterior probability $P(Y = \text{Spam} \mid X = x)$.
-
-\hfill [Ans: 0.3]
-
-\vspace{2em}
-\noindent{\Large \textsf{\textbf{2026 Sep 13 ET}}}
-\vspace{0.8em}
-
-\noindent 21. Given a dataset with $K$ discrete attributes, each taking exactly 5 possible values (where $K > 2$), for a three-class classification task, the number of parameters to be estimated for learning a na\"{i}ve Bayes classifier is:
-\begin{enumerate}[label=(\alph*)]
-    \item $3K + 2$
-    \item $12K + 2$
-    \item $3 \cdot 2^K$
-    \item $K^3$
-\end{enumerate}
-
 \hfill [Ans: b]
+\vspace{1.5em}
+
+\noindent 38. Suppose you want to use a Naive Bayes classifier to predict the gender (male or female) of a person based on two features: their height ($f_1$) and whether their age is above 20 ($f_2$). Assume that the features $f_1$ and $f_2$ are conditionally independent given the gender of the person, and that the variances of the height distributions $P(f_1 \mid y = \text{male})$ and $P(f_1 \mid y = \text{female})$ are equal. How many parameters are required to classify a new example using this Naive Bayes classifier?
+\vspace{0.3em}
+
+\hfill [Ans: 6]
+\vspace{1.5em}
+
+\noindent 39. Consider a Naive Bayes model is trained on the following data matrix $X$ of shape $(d, n)$ and corresponding label vector $y$:
+\[
+X = \begin{bmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \end{bmatrix} \qquad y = [0, 1, 0]^T
+\]
+Assume that $\hat{p}$ and $\hat{p}_j^{y_i}$ are estimates for $P(y = 1)$ and $P(f_j = 1 \mid y = y_i)$, respectively. Here, $f_i;\ i = 1, 2$ is the $i^{th}$ feature. These parameters are estimated using MLE. If a test point has label 0, what will be the probability that the point is $[0, 0]^T$?
+\vspace{0.3em}
+
+\hfill [Ans: 0.5]
+\vspace{1.5em}
 
 \end{document}

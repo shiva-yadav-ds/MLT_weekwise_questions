@@ -41,10 +41,304 @@
 \end{center}
 \vspace{1em}
 
+\noindent{\Large \textsf{\textbf{2026 Sep 13 ET}}}
+\vspace{0.8em}
+
+\noindent 1. Let $w^*$ be the solution to the ordinary least-squares linear regression problem
+\[
+\min_w \|y - Xw\|^2.
+\]
+Which of the following is always satisfied at $w^*$? Note that here $X$ is your feature matrix and $y$ is the label vector.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $(Xw^*)^\top (y - Xw^*) = 0$
+    \item $(Xw^*)^\top (Xw^*) = 0$
+    \item $y^\top (y - Xw^*) = 0$
+    \item $y - Xw^* = 0$
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\noindent 2. Suppose we model data as $y_i \sim \mathcal{N}(\log(w/x_i), 1)$ with a single unknown parameter $w > 0$ and known variance 1 (each $x_i > 0$). You perform maximum-likelihood estimation of $w$. The MLE of $w$ must satisfy which of the following equations? Note that $x$ is a feature and $y$ is a label.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\sum_i y_i = \sum_i \log(w/x_i)$
+    \item $\sum_i x_i y_i = \sum_i x_i \log(w/x_i)$
+    \item $\sum_i \frac{y_i}{x_i} = \sum_i \log(w/x_i)$
+    \item $\sum_i y_i = \sum_i \frac{w}{x_i}$
+\end{enumerate}
+\hfill [Ans: a]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 Aug 14 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 3. Under the probabilistic view of linear regression, assume $y_i \sim \mathcal{N}(w^T x_i, \sigma^2)$, where the observations are independent. Suppose the true noise variance is $4\sigma^2$ instead of $\sigma^2$, while the dataset and the observed labels remain unchanged. What happens to the maximum likelihood estimator $\hat{w}_{ML} = (XX^T)^{-1}Xy$?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item It is unchanged.
+    \item It is scaled by 4.
+    \item It is scaled by $1/4$.
+    \item It cannot be determined without knowing $\sigma^2$.
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\noindent 4. On a machine that folds plastic film, the operating temperature can be varied between $130^\circ\text{C}$ and $185^\circ\text{C}$. To study the relationship between temperature and fold thickness, $n = 12$ observations of temperature and the corresponding fold thickness were collected. The scatter plot along with the fitted simple linear regression line is shown below:
+
+\begin{center}
+    \includegraphics[width=0.36\textwidth]{q29_plot.png}
+\end{center}
+
+\noindent Determine, by inspecting the figure, which of the following sets of parameter estimates for the simple linear regression model is most appropriate. \\
+\textbf{Note:} The regression model is $\text{Thickness}(y) = \beta_0 + \beta_1(\text{Temperature}) + \epsilon$, where $\epsilon \sim \mathcal{N}(0, \sigma^2)$. Here, $\hat{\beta}_0$ is the estimated intercept, $\hat{\beta}_1$ is the estimated slope, and $\hat{\sigma}$ is the estimated standard deviation of the error term.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\hat{\beta}_0 = 0, \quad \hat{\beta}_1 = -0.9, \quad \hat{\sigma} = 360$
+    \item $\hat{\beta}_0 = 0, \quad \hat{\beta}_1 = 0.9, \quad \hat{\sigma} = 3.6$
+    \item $\hat{\beta}_0 = 252, \quad \hat{\beta}_1 = -0.9, \quad \hat{\sigma} = 3.6$
+    \item $\hat{\beta}_0 = -252, \quad \hat{\beta}_1 = -0.9, \quad \hat{\sigma} = 360$
+    \item $\hat{\beta}_0 = 252, \quad \hat{\beta}_1 = -0.9, \quad \hat{\sigma} = 360$
+\end{enumerate}
+\hfill [Ans: c]
+\vspace{1.5em}
+
+\newpage
+\noindent 5. A student $P$ minimizes the sum of squared errors (SSE) loss
+\[
+L(w) = \frac{1}{2} \sum_{i=1}^n (w^T x_i - y_i)^2,
+\]
+while another student $Q$ minimizes the mean squared error (MSE) loss
+\[
+L'(w) = \frac{1}{2n} \sum_{i=1}^n (w^T x_i - y_i)^2.
+\]
+Both students use gradient descent with the same learning rate $\eta$ and the same initial parameter vector $w_0$. Which one of the following statements is correct?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item They converge to different minimizers, because the losses differ.
+    \item They converge to the same minimizer, but $Q$'s steps are $n$ times smaller; $Q$ would need learning rate $n\eta$ to reproduce $P$'s trajectory.
+    \item They converge to the same minimizer, and their iterates coincide at every step.
+    \item They converge to the same minimizer, but $Q$'s steps are $n$ times larger.
+\end{enumerate}
+\hfill [Ans: b]
+\vspace{1.5em}
+
+\noindent 6. A dataset has $n = 3$ data points and $d = 2$ features. The two feature vectors are
+\[
+f_1 = [1 \quad 0 \quad 1]^T, \quad f_2 = [0 \quad 1 \quad 1]^T.
+\]
+For which label vector $y$ is the linear model $f(x) = w^T x$ \textit{guaranteed} to achieve exactly zero training error?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $y = [1 \quad 2 \quad 3]^T$
+    \item $y = [1 \quad 2 \quad 4]^T$
+    \item $y = [2 \quad 1 \quad 4]^T$
+    \item $y = [0 \quad 0 \quad 1]^T$
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\noindent 7. Suppose the label vector $y \neq 0$ is orthogonal to every feature vector, i.e.
+\[
+f_j^T y = 0 \quad \text{for all } j = 1, \dots, d.
+\]
+$w^*$ is the optimal weight obtained after minimizing the objective function of linear regression. Which statement is correct?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $X^T w^* = y$ and the training error is 0.
+    \item $X^T w^* = 0$ and the squared training error equals $\|y\|_2^2$.
+    \item $X^T w^* = 0$ and the squared training error equals 0.
+    \item The normal equations have no solution.
+\end{enumerate}
+\hfill [Ans: b]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 Apr 06 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 8. Consider a linear regression model applied to a dataset in which each data-point is described by two features. The first feature is always $1$. The $i^{\text{th}}$ data-point's feature-label pair is represented as $((1, x_i), y_i)$. Let $(w_0^*, w_1^*) \in \mathbb{R}^2$ be the optimal weight vector that minimizes the sum of squared errors. Consider two scenarios: \\
+$S_1 : w_0^* + w_1^* x_i > y_i$, for each data-point $((1, x_i), y_i)$. \\
+$S_2 : w_0^* + w_1^* x_i < y_i$, for each data-point $((1, x_i), y_i)$. \\
+Which of the following is true?
+\begin{enumerate}[label=(\alph*), itemsep=1pt, topsep=2pt]
+    \item $S_1$ is possible, but $S_2$ is impossible.
+    \item $S_1$ is impossible, but $S_2$ is possible.
+    \item One of $S_1$ or $S_2$ is possible.
+    \item Both $S_1$ and $S_2$ are impossible.
+\end{enumerate}
+\hfill [Ans: d]
+\vspace{1.2em}
+
+\noindent 9. Consider a training dataset $(x_i, y_i)_{i=1}^n$ where all input points $x_i \in \mathbb{R}^d$ are distinct. Which of the following models is \textbf{guaranteed} to achieve a training error of zero?
+\begin{enumerate}[label=(\alph*), itemsep=1pt, topsep=2pt]
+    \item $h(x_i) = \frac{1}{n} \sum_{j=1}^n y_j \quad \forall i \in \{1, \dots, n\}$
+    \item $h(x_i) = 0 \quad \forall i \in \{1, \dots, n\}$
+    \item $h(x_i) = w^T x_i + b \quad \forall i \in \{1, \dots, n\}$, given $n > d + 1$
+    \item $h(x_i) = y_i \quad \forall i \in \{1, \dots, n\}$
+\end{enumerate}
+\hfill [Ans: d]
+\vspace{1.2em}
+
+\noindent 10. A researcher is modeling a dataset using linear regression of the form $y = X\theta + \epsilon$. They are considering two different probabilistic assumptions for the independent and identically distributed (i.i.d.) noise term $\epsilon$:
+\begin{itemize}[itemsep=0pt, topsep=1pt]
+    \item Assumption A: The noise follows a Gaussian distribution, $\epsilon \sim \mathcal{N}(0, \sigma^2)$.
+    \item Assumption B: The noise follows a Laplace distribution, $\epsilon \sim \text{Laplace}(0, b)$.
+\end{itemize}
+The training dataset is known to contain several extreme outliers resulting from sensor malfunctions. Which of the following statements correctly describes the behavior of the Maximum Likelihood Estimation (MLE) for the parameter vector $\theta$? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=1pt, topsep=2pt]
+    \item Under Assumption A, the MLE is equivalent to minimizing Mean Squared Error (MSE), which is highly sensitive to outliers because the penalty grows quadratically.
+    \item Under Assumption B, the MLE is equivalent to L1 regularization, which is more robust to outliers because the penalty for large residuals grows linearly.
+    \item Both Assumption A and Assumption B lead to the same optimal parameter vector $\hat{\theta}$ regardless of the presence of outliers.
+    \item All the given options are correct.
+\end{enumerate}
+\hfill [Ans: a, b]
+\vspace{1.2em}
+
+\noindent 11. Let the linear regression model's solution be written as $w^* = X\alpha$, where $\alpha = [\alpha_1, \dots, \alpha_n]^T \in \mathbb{R}^n$. Let $k : \mathbb{R}^d \times \mathbb{R}^d \to \mathbb{R}$ be a valid kernel function. What will be the prediction for an unseen data point $x_{\text{test}}$?
+\begin{center}
+\begin{tabular}{cc}
+(a) $\sum_{i=1}^n k(x_i, x_{\text{test}})$ \qquad\qquad &
+(b) $\sum_{i=1}^n \alpha_i$ \\[1em]
+(c) $\sum_{i=1}^n \alpha_i k(x_i, x_{\text{test}})$ \qquad\qquad &
+(d) $\sum_{i=1}^n \alpha_i^2 k(x_i, x_{\text{test}})$
+\end{tabular}
+\end{center}
+\vspace{-0.5em}
+\hfill [Ans: c]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Dec 18 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 12. Consider a linear regression model $\hat{y} = X^T w$, where $X \in \mathbb{R}^{d \times n}$, $y \in \mathbb{R}^{n \times 1}$, and $w \in \mathbb{R}^{d \times 1}$. The squared-error loss function is defined as:
+\[
+L(w) = \frac{1}{n}\|\hat{y} - y\|_2^2 = \frac{1}{n}\|X^\top w - y\|_2^2,
+\]
+where $n$ is the number of samples. Which of the following equations correctly represents the gradient $\dfrac{\partial L}{\partial w}$?
+\begin{enumerate}[label=(\alph*), itemsep=4pt, topsep=3pt]
+    \item $\dfrac{\partial L}{\partial w} = \dfrac{1}{n}(\hat{y} - y)X^T$
+    \item $\dfrac{\partial L}{\partial w} = \dfrac{1}{n}X(\hat{y} - y)$
+    \item $\dfrac{\partial L}{\partial w} = \dfrac{2}{n}(\hat{y} - y)X^T$
+    \item $\dfrac{\partial L}{\partial w} = \dfrac{2}{n}X(\hat{y} - y)$
+\end{enumerate}
+\hfill [Ans: d]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Sep Term Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 13. \textbf{Comprehension:} \\
+Consider real-valued variables $X$ and $Y$. The variable $Y$ is generated conditional on $X$ as
+\[
+Y = wX + \varepsilon, \qquad \varepsilon \sim \mathcal{N}(0, \sigma^2),
+\]
+where each $\varepsilon$ is independent across observations. Let $\{(x_i, y_i)\}_{i=1}^{n}$ be the observed dataset ($x_i$ may be treated as fixed regressors). Assume $\sigma > 0$ is known.
+
+\noindent Based on the above data, answer the given subquestions.
+\vspace{0.3em}
+\begin{enumerate}[label=\roman*., itemsep=0.6em]
+    \item \textbf{(MSQ)} Which of the following equations correctly represents the maximum likelihood problem for estimating $w$?
+    \begin{enumerate}[label=(\alph*), itemsep=4pt, topsep=3pt]
+        \item $\displaystyle\arg\max_{w} \prod_{i=1}^{n} \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{(y_i - wx_i)^2}{2\sigma^2}\right)$
+        \item $\displaystyle\arg\max_{w} \prod_{i=1}^{n} \exp\left(-\frac{(y_i - wx_i)^2}{2\sigma^2}\right)$
+        \item $\displaystyle\arg\max_{w} \frac{1}{2\sigma^2} \sum_{i=1}^{n} (y_i - wx_i)^2$
+        \item $\displaystyle\arg\min_{w} \frac{1}{2\sigma^2} \sum_{i=1}^{n} (y_i - wx_i)^2$
+        \item All of these.
+    \end{enumerate}
+    \hfill [Ans: a, b, d]
+
+    \item Derive the maximum likelihood estimate of the parameter $w$ in terms of the training examples $\{(x_i, y_i)\}_{i=1}^{n}$.
+    \begin{enumerate}[label=(\alph*), itemsep=4pt, topsep=3pt]
+        \item $\hat{w}_{ML} = \dfrac{\sum_{i=1}^{n} x_i y_i}{\sum_{i=1}^{n} x_i^2}$
+        \item $\hat{w}_{ML} = \dfrac{\sum_{i=1}^{n} y_i}{\sum_{i=1}^{n} x_i}$
+        \item $\hat{w}_{ML} = \dfrac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n} (x_i - \bar{x})^2}$
+        \item $\hat{w}_{ML} = \dfrac{\sum_{i=1}^{n} x_i y_i}{n \sum_{i=1}^{n} x_i^2}$
+    \end{enumerate}
+    \hfill [Ans: a]
+\end{enumerate}
+\vspace{1.5em}
+
+\noindent 14. Consider the following dataset:
+\begin{center}
+\begin{tabular}{|c|cc|c|}
+\hline
+Sample & $x_1$ & $x_2$ & $y$ \\
+\hline
+1 & 1 & 0 & 2 \\
+2 & 0 & 1 & 3 \\
+3 & 1 & 1 & 4 \\
+\hline
+\end{tabular}
+\end{center}
+Suppose we fit a linear regression model of the form $\hat{y} = w_1 x_1 + w_2 x_2$. Compute the mean squared error for the training data. Enter the answer correct to two decimal places.
+
+\hfill [Ans: 0.09 to 0.13]
+\vspace{1.5em}
+
+\noindent 15. Consider a training dataset of $n$ points for a regression problem. Suppose that the model is linear. Let $w_1$ and $w_2$ be the optimal weight obtained from solving the following optimization problems:
+\[
+w_1 = \arg\min_w \sum_{i=1}^{n} (w^T x_i - y_i)^2
+\]
+\[
+w_2 = \arg\min_w \sum_{i=1}^{n} (w^T x_i - y_i)^3
+\]
+Which among the following will be true?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $w_1$ will generalize better than $w_2$ on the test dataset.
+    \item $w_2$ will generalize better than $w_1$ on the test dataset.
+    \item Both the models will show similar performance on the test dataset.
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\noindent 16. Consider a linear regression problem for the dataset $\{(x_1, y_1), \dots, (x_n, y_n)\}$, where $x_i \in \mathbb{R}$ and $y_i \in \mathbb{R}$ for all $i$. Let $w^*$ be the least square solution for this problem. Then, which of the following will hold?
+\begin{enumerate}[label=(\alph*), itemsep=4pt, topsep=3pt]
+    \item $\displaystyle\frac{1}{n}\sum_{i=1}^{n} (y_i - w^* x_i) x_i = 0$
+    \item $\displaystyle\frac{1}{n}\sum_{i=1}^{n} (y_i - w^* x_i) y_i = 0$
+    \item $\displaystyle\frac{1}{n}\sum_{i=1}^{n} (y_i - w^* x_i)(y - y_i) = 0$
+    \item $\displaystyle\frac{1}{n}\sum_{i=1}^{n} (y_i - w^* x_i)(x - x_i) = 0$
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Aug 03 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 17. Consider $n$ data points, with each feature $x_i \in \mathbb{R}^+$ and label $y_i \in \mathbb{R}$. Suppose $y_i \mid x_i \sim \mathcal{N}(\log(w x_i), 1)$, then find the ML estimate $\hat{w}_{MLE}$ of $w$, where $w > 0$.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\hat{w}_{MLE} = \exp\left(\frac{1}{n} \sum_{i=1}^n (y_i - \log(x_i))\right)$
+    \item $\hat{w}_{MLE} = \exp\left(\frac{1}{n} \sum_{i=1}^n (x_i y_i - x_i \log(x_i))\right)$
+    \item $\hat{w}_{MLE} = \frac{1}{n} \sum_{i=1}^n (y_i - \log(x_i))$
+    \item $\hat{w}_{MLE} = \exp\left(\frac{1}{n} \sum_{i=1}^n (x_i y_i - \log(x_i))\right)$
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\noindent 18. Consider a dataset $D = \{(x_1, y_1), \dots, (x_n, y_n)\}$. Let $w^* \in \mathbb{R}^d$ be the solution of the optimization problem $\min_{w \in \mathbb{R}^d} \|X^T w - y\|_2^2$, where $X \in \mathbb{R}^{d \times n}$ and $y \in \mathbb{R}^n$. Construct a new dataset $D_{\text{new}}$ by duplicating all points in $D$ and adding 10 new points that lie exactly on the line $y = x^T w^*$. Then, the solution $w^*_{\text{new}}$ of the corresponding optimization problem is also $w^*$.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item TRUE
+    \item FALSE
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\noindent 19. Consider the linear regression model $y = w^T x + \epsilon$. Assuming $\epsilon \sim \mathcal{N}(0, \sigma^2)$, maximizing the conditional log-likelihood of $w$ is equivalent to minimizing the sum of squared errors $\|y - X^T w\|_2^2$.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item TRUE
+    \item FALSE
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\noindent 20. Let $w^* \in \mathbb{R}^d$ be the solution of the optimization problem $\min_{w \in \mathbb{R}^d} \|X^T w - y\|_2^2$, where $X \in \mathbb{R}^{d \times n}$ and $y \in \mathbb{R}^n$. Then, which of the following statements is/are true? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $X^T w^*$ is the projection of the labels onto the subspace spanned by the features.
+    \item $X^T w^*$ is the projection of the labels onto the subspace spanned by the data points.
+    \item $w^*$ lies in the span of data points.
+    \item $w^*$ lies in the span of features.
+\end{enumerate}
+\hfill [Ans: a, c]
+
+\newpage
 \noindent{\Large \textsf{\textbf{May 2025 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 1. For a linear regression problem, which among the following are true? Select all that apply. (MSQ)
+\noindent 21. For a linear regression problem, which among the following are true? Select all that apply. (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item Gradient descent will converge to a global minimum.
     \item Gradient descent will converge to a local minimum (which is not a global minimum).
@@ -54,7 +348,7 @@
 \hfill [Ans: a, d]
 \vspace{1.5em}
 
-\noindent 2. \textbf{Comprehension:} \\
+\noindent 22. \textbf{Comprehension:} \\
 Consider the following dataset with feature vector $\mathbf{x}$ and label $y$:
 
 \begin{center}
@@ -93,10 +387,325 @@ $[3 \quad 2]^T$ & $-1$ \\
 \end{enumerate}
 
 \newpage
+\noindent{\Large \textsf{\textbf{2025 Apr 13 ET}}}
+\vspace{0.8em}
+
+\noindent 23. A kernel regression model with a polynomial kernel of degree 2 is trained on the following dataset with three features:
+\[
+X = \begin{bmatrix} 1 & 4 & 7 & 2 & 6 \\ 2 & 5 & 8 & 1 & 5 \\ 3 & 6 & 9 & 3 & 4 \end{bmatrix}.
+\]
+Let the optimal weight vector $w^*$ be given by:
+\[
+w^* = \phi(X)[1, 1.2, 0, 0.7, -0.5]^T,
+\]
+where $\phi$ is the transformation mapping corresponding to the kernel $K(x, x') = (x^T x' + 1)^2$. Compute the predicted value $y_{\text{pred}}$ for a new data point $x' = [1 \quad 1 \quad 1]^T$. Enter the answer correct to one decimal place.
+\vspace{0.3em}
+
+\hfill [Ans: 262.2 to 262.8]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Apr 13 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 24. Consider the following dataset with two features and the corresponding labels:
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+$x_1$ & $x_2$ & $y$ \\
+\hline
+1 & 0 & 1.5 \\
+2 & 2 & 4 \\
+3 & 0 & 4.5 \\
+4 & 2 & 7 \\
+\hline
+\end{tabular}
+\end{center}
+Fit the linear regression model $y = w_1 x_1 + w_2 x_2$ using the normal equation obtained from the squared error loss.
+
+\noindent\textbf{Hint:} The normal equation for linear regression is:
+\[
+w = (XX^T)^{-1} X y
+\]
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $y = 2x_1 + x_2$
+    \item $y = 1.5x_1 + 0.5x_2$
+    \item $y = 1.8x_1 + 1.45x_2$
+    \item $y = x_1 + 2x_2$
+\end{enumerate}
+\hfill [Ans: b]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Mar 16 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 25. Polynomial kernel in kernel regression model is expressed as:
+\[
+K(x, x') = (x^T x' + 1)^d
+\]
+What role does $K(x, x')$ play in kernel regression? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item It ensures that the regression model remains linear.
+    \item It computes the similarity between data points in a transformed feature space.
+    \item It allows the model to capture non-linear relationships by mapping data to a higher-dimensional space.
+    \item It helps in reducing the variance of the model.
+    \item It minimizes the loss function in regression problems.
+\end{enumerate}
+\hfill [Ans: b, c]
+\vspace{1.5em}
+
+\noindent 26. Consider a kernel regression problem on the following dataset with two features:
+\[
+\{(x_1, y_1), (x_2, y_2), (x_3, y_3)\}
+\]
+where:
+\[
+x_1 = [1 \quad 2]^T, \ y_1 = 3, \quad x_2 = [2 \quad 3]^T, \ y_2 = 5, \quad x_3 = [3 \quad 4]^T, \ y_3 = 7
+\]
+The kernel function is given as:
+\[
+K(x, x') = (1 + x^T x')^2
+\]
+and the optimal coefficients $\alpha_i$ are given as:
+\[
+\alpha = [0.5 \quad 1.0 \quad 1.5]^T.
+\]
+Then, what will be the predicted value for the data point $[2 \quad 2]^T$?
+\vspace{0.3em}
+
+\hfill [Ans: 483]
+\vspace{1.5em}
+
+\noindent 27. \textbf{Comprehension:} \\
+Consider a linear regression model $y_i = w^T x_i$ with an initial weight $w = [3]$.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+$x_1$ & $y$ \\
+\hline
+1 & 4 \\
+2 & 7 \\
+3 & 10 \\
+4 & 13 \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item Using the squared loss function and a learning rate of $\eta = 0.2$, compute the updated weight after one iteration of gradient descent for the given dataset: \\
+    Use $\nabla f(w) = 2(XX^T)w - 2Xy$
+    \vspace{0.3em}
+
+    \hfill [Ans: 7]
+
+    \item If we stop the algorithm at the weight calculated in the previous question, what will be the predicted value for the data point, $x_1 = 5$?
+    \vspace{0.3em}
+
+    \hfill [Ans: 35]
+\end{enumerate}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Dec 22 ET}}}
+\vspace{0.8em}
+
+\noindent 28. Given a training set $A_n = \{(x_1, y_1), \dots, (x_n, y_n)\}$, let $A_n^{-i}$ denote the set obtained by removing the label of the $i$-th training example. Leave one out cross validation (LOOCV) is performed as follows: for each $(x_i, y_i)$ in the training set, we train the model on the remaining $n-1$ points of $A_n^{-i}$ and test the prediction on $(x_i, y_i)$. The error is defined as
+\[
+error_L(A_n) = \frac{1}{n} \sum_{i=1}^n (y_i - \hat{f}^{-i}(x_i))^2,
+\]
+where $\hat{f}^{-i}(x_i)$ denote the predicted value of $y_i$ using the model trained on $A_n^{-i}$. Now, for the dataset:
+\[
+D = \{(1, 2), (2, 2), (0, 1)\},
+\]
+fit the model $\hat{f} = \beta x_i$ and find $error_L(A_3)$.
+\vspace{0.3em}
+
+\hfill [Ans: 2]
+\vspace{1.5em}
+
+\noindent 29. Perform one round of the gradient descent algorithm for the linear regression on the below data
+\[
+X = \begin{bmatrix} 1 & -2 & 0 \\ 2 & 5 & 1 \end{bmatrix}, \quad y = \begin{bmatrix} 1 \\ 6 \\ 1 \end{bmatrix}
+\]
+with the initial weight vector $w_0 = \begin{bmatrix} 1 \\ 0.5 \end{bmatrix}$ and learning rate $\eta = 0.05$. Find the updated weight vector $w_1$ after one iteration of gradient descent. \\
+\textbf{Note:} The objective function is given by $f(w) = \|X^T w - y\|^2$.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $w_1 = [0.2, 3.1]^T$
+    \item $w_1 = [0.2, 0.5]^T$
+    \item $w_1 = [1, 0.5]^T$
+    \item $w_1 = [-0.2, 3.1]^T$
+\end{enumerate}
+\hfill [Ans: d]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Dec 01 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 30. \textbf{Comprehension:} \\
+Kernel regression with a polynomial kernel is applied on the following dataset with two features:
+\[
+X = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix}, \quad y = [2, 1, 2]^T
+\]
+Weight vector can be written as $w = \phi(X)\alpha$, where $\phi$ is the transformation mapping corresponding to the kernel $k(x_i, x_j) = (1 + x_i^T x_j)^2$. The vector $\alpha$ is given by $(K)^{-1}y$, where $K$ is the kernel matrix.
+
+\noindent Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item Compute $K$.
+    \begin{center}
+    \begin{tabular}{cc}
+    (a) $\begin{pmatrix} 1 & 1 & 1 \\ 1 & 4 & 1 \\ 4 & 1 & 1 \end{pmatrix}$ \qquad\qquad &
+    (b) $\begin{pmatrix} 1 & 4 & 1 \\ 1 & 1 & 1 \\ 4 & 1 & 1 \end{pmatrix}$ \\[1.5em]
+    (c) $\begin{pmatrix} 4 & 4 & 1 \\ 1 & 1 & 1 \\ 4 & 1 & 1 \end{pmatrix}$ \qquad\qquad &
+    (d) $\begin{pmatrix} 4 & 1 & 1 \\ 1 & 4 & 1 \\ 1 & 1 & 1 \end{pmatrix}$
+    \end{tabular}
+    \end{center}
+    \vspace{-0.5em}
+    \hfill [Ans: d]
+
+    \item What will be the prediction for the data point $[1, -1]^T$? Enter the answer correct to two decimal places.
+    \vspace{0.3em}
+
+    \hfill [Ans: 2.31 to 2.35]
+\end{enumerate}
+\vspace{1.5em}
+
+\noindent 31. Consider a linear regression model with loss
+\[
+L(w) = \sum_{i=1}^{n} (w^T x_i - y_i)^2
+\]
+where $x_i$'s are the $d$-dimensional training data points and $y_i$'s are their corresponding labels. For the optimal weight vector $w^*$, which among the following is correct? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item If we double all the values of $y_i$, $w^*$ will also get doubled.
+    \item If we double all the values of $y_i$, $w^*$ will get halved.
+    \item If we double all the values of $x_i$, $w^*$ will get halved.
+    \item If we double all the values of $x_i$, $w^*$ will also get doubled.
+\end{enumerate}
+\hfill [Ans: a, c]
+\vspace{1.5em}
+
+\noindent 32. Consider the following dataset:
+\[
+D = \{(1, 2), (2, 2), (0, 1)\}
+\]
+Assume that Leave one out cross validation is applied on this dataset and the model used is $y = w_0 + w_1 x$. Suppose $w = [w_0, w_1]^T$ be the weight obtained when $(2, 2)$ is used in the validation set. Then calculate $\|w\|_2^2$.
+\vspace{0.3em}
+
+\hfill [Ans: 2]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Sep 01 ET}}}
+\vspace{0.8em}
+
+\noindent 33. Consider a linear regression problem. Which of the following is the gradient of the SSE function with respect to $\mathbf{w} \in \mathbb{R}^d$, the weight vector, for a single data-point $\mathbf{x} \in \mathbb{R}^d$? $y$ is the true label and $\hat{y}$ is the predicted label. Note that SSE is the sum of squared errors.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $(\hat{y} - y)\mathbf{x}$
+    \item $(\mathbf{w}^T \mathbf{x})\mathbf{w}$
+    \item $\hat{y}\mathbf{x}$
+    \item $\mathbf{x}y$
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Aug 04 Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 34. Consider the following training dataset for a linear regression problem with one feature:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+$x_i$ & $y_i$ \\
+\hline
+$1$ & $1.2$ \\
+\hline
+$-1$ & $0.1$ \\
+\hline
+$2$ & $2.1$ \\
+\hline
+$-2$ & $-1$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent Find the value of $w^*$, the optimal weight.
+\vspace{0.3em}
+
+\hfill [Ans: 0.73]
+\vspace{1.5em}
+
+\noindent 35. Consider the following dataset for a kernel regression problem with a polynomial kernel of degree two along with the coefficient vector $\boldsymbol{\alpha}$:
+\[
+X = \begin{bmatrix} 1 & 0 & -1 & 0 \\ 0 & 1 & 0 & -1 \end{bmatrix}, \quad y = \begin{bmatrix} 1 \\ -1 \\ 2 \\ -2 \end{bmatrix}, \quad \boldsymbol{\alpha} = \begin{bmatrix} \alpha_1 \\ -0.625 \\ \alpha_3 \\ \alpha_4 \end{bmatrix}
+\]
+If the prediction for the data-point $\begin{bmatrix} 1 \\ 1 \end{bmatrix}$ is 0, find the value of $\alpha_1$.
+\vspace{0.3em}
+
+\hfill [Ans: 0.625]
+\vspace{1.5em}
+
+\newpage
+\noindent 36. \textbf{Comprehension:} \\
+Consider a linear regression problem that has two features with a training dataset of 10,000 points. The blue point in the image below is the weight vector, $\mathbf{w}^{(t)}$, at some iteration of gradient descent. $\mathbf{w}_1, \mathbf{w}_2, \mathbf{w}_3$ are unit vectors. Specifically, $\mathbf{w}_1$ is a unit vector in the direction of the gradient at this point.
+
+\begin{center}
+    \includegraphics[width=0.45\textwidth]{q9_plot.png}
+\end{center}
+
+\noindent Based on the above data, answer the given subquestions.
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item If the next iteration of gradient descent is expressed as $\mathbf{w}^{(t+1)} = \mathbf{w}^{(t)} + \eta \mathbf{w}_k$ with $\eta > 0$, what would be the value of $k$?
+    \vspace{0.3em}
+
+    \hfill [Ans: 2]
+
+    \item If $\mathbf{w}^{(t)} = \begin{bmatrix} 0.4 \\ 0.1 \end{bmatrix}$ and $\eta = \frac{1}{\sqrt{10}}$, find $\|\mathbf{w}^{(t+1)}\|$, where we use the usual $L_2$ norm.
+    \vspace{0.3em}
+
+    \hfill [Ans: 0.1]
+\end{enumerate}
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Apr 28 ET}}}
+\vspace{0.8em}
+
+\noindent 37. Let $X$ be a data matrix of the shape $(d, n)$ and $y$ be the associated label vector of shape $(n, 1)$. Assume that a linear regression model with loss as the sum of squared error is trained on the data $\{X, y\}$. In which of the following cases, the loss on the training data will necessarily be zero? Assume that the solution of the model is obtained by the normal equation that is $w^* = (XX^T)^{-1}Xy$. (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item If $y$ lies in the space spanned of row vectors of $X$.
+    \item If $y$ lies in the space spanned of row vectors of $X^T$.
+    \item If all the data points satisfy the equality $x_1 + x_2 + \dots + x_d = 0$, where $x_i$ is the $i^{\text{th}}$ feature and $y = 0$ for all the data points.
+    \item If all the data points satisfy the equality $x_1^3 + x_2^3 + \dots + x_d^3 = 0$, where $x_i$ is the $i^{\text{th}}$ feature and $y = 0$ for all the data points.
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Apr 28 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 38. Let $X$ be a data matrix of the shape $(d, n)$ and $y$ be the associated label vector of shape $(n, 1)$. Assume that a linear regression model with loss as the sum of squared error is trained on the data $\{X, y\}$. In which of the following cases, the loss on the training data will necessarily be zero? Assume that the solution of the model is obtained by the normal equation that is $w^* = (XX^T)^{-1}Xy$. (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item If $y$ lies in the space spanned of column vectors of $X$.
+    \item If $y$ lies in the space spanned of column vectors of $X^T$.
+    \item If all the data points satisfy the equality $x_1 + x_2 + \dots + x_d = 0$, where $x_i$ is the $i^{\text{th}}$ feature and $y = 0$ for all the data points.
+    \item If all the data points satisfy the equality $x_1^3 + x_2^3 + \dots + x_d^3 = 0$, where $x_i$ is the $i^{\text{th}}$ feature and $y = 0$ for all the data points.
+\end{enumerate}
+\hfill [Ans: b, c]
+\vspace{1.5em}
+
+\newpage
 \noindent{\Large \textsf{\textbf{2024 Mar 24 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 3. \textbf{Comprehension:} \\
+\noindent 39. \textbf{Comprehension:} \\
 Consider a dataset with the following data points and the target variable:
 
 \begin{center}
@@ -138,7 +747,7 @@ Sample No & $x$ & $y$ \\
 \end{enumerate}
 \vspace{1.5em}
 
-\noindent 4. Kernel regression with a polynomial kernel of degree three is applied on a data set $\{X, y\}$. Let the weight vector be given by
+\noindent 40. Kernel regression with a polynomial kernel of degree three is applied on a data set $\{X, y\}$. Let the weight vector be given by
 \[
 w = \phi(X)[2.3, -1.0, 0.4, -0.7]^T
 \]
@@ -148,7 +757,7 @@ Here $\phi(X)$ is the transformed data matrix whose $i^{\text{th}}$ column is $\
 \hfill [Ans: 1]
 \vspace{1.5em}
 
-\noindent 5. Let $X$ be the data matrix of shape $(d, n)$ and $y$ be the corresponding label vector. A linear regression model of the form $\hat{y}_i = w^T x_i$ is fit using the squared error on the same dataset. If the solution $w^*$ to the optimization problem is orthogonal to the subspace spanned of the data point (columns of matrix $X$), what will be the squared error?
+\noindent 41. Let $X$ be the data matrix of shape $(d, n)$ and $y$ be the corresponding label vector. A linear regression model of the form $\hat{y}_i = w^T x_i$ is fit using the squared error on the same dataset. If the solution $w^*$ to the optimization problem is orthogonal to the subspace spanned of the data point (columns of matrix $X$), what will be the squared error?
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item 0
     \item 1
@@ -158,468 +767,208 @@ Here $\phi(X)$ is the transformed data matrix whose $i^{\text{th}}$ column is $\
 \hfill [Ans: c]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2024 Apr 28 ET}}}
+\noindent{\Large \textsf{\textbf{Dec 2023 End Term}}}
 \vspace{0.8em}
 
-\noindent 6. Let $X$ be a data matrix of the shape $(d, n)$ and $y$ be the associated label vector of shape $(n, 1)$. Assume that a linear regression model with loss as the sum of squared error is trained on the data $\{X, y\}$. In which of the following cases, the loss on the training data will necessarily be zero? Assume that the solution of the model is obtained by the normal equation that is $w^* = (XX^T)^{-1}Xy$. (MSQ)
-\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item If $y$ lies in the space spanned of row vectors of $X$.
-    \item If $y$ lies in the space spanned of row vectors of $X^T$.
-    \item If all the data points satisfy the equality $x_1 + x_2 + \dots + x_d = 0$, where $x_i$ is the $i^{\text{th}}$ feature and $y = 0$ for all the data points.
-    \item If all the data points satisfy the equality $x_1^3 + x_2^3 + \dots + x_d^3 = 0$, where $x_i$ is the $i^{\text{th}}$ feature and $y = 0$ for all the data points.
-\end{enumerate}
-\hfill [Ans: a]
-\vspace{1.5em}
-
-\noindent{\Large \textsf{\textbf{2024 Aug 04 Quiz 2}}}
-\vspace{0.8em}
-
-\noindent 7. Consider the following training dataset for a linear regression problem with one feature:
-
-\begin{center}
-\begin{tabular}{|c|c|}
-\hline
-$x_i$ & $y_i$ \\
-\hline
-$1$ & $1.2$ \\
-\hline
-$-1$ & $0.1$ \\
-\hline
-$2$ & $2.1$ \\
-\hline
-$-2$ & $-1$ \\
-\hline
-\end{tabular}
-\end{center}
-
-\noindent Find the value of $w^*$, the optimal weight.
-\vspace{0.3em}
-
-\hfill [Ans: 0.73]
-\vspace{1.5em}
-
-\noindent 8. Consider the following dataset for a kernel regression problem with a polynomial kernel of degree two along with the coefficient vector $\boldsymbol{\alpha}$:
-\[
-X = \begin{bmatrix} 1 & 0 & -1 & 0 \\ 0 & 1 & 0 & -1 \end{bmatrix}, \quad y = \begin{bmatrix} 1 \\ -1 \\ 2 \\ -2 \end{bmatrix}, \quad \boldsymbol{\alpha} = \begin{bmatrix} \alpha_1 \\ -0.625 \\ \alpha_3 \\ \alpha_4 \end{bmatrix}
-\]
-If the prediction for the data-point $\begin{bmatrix} 1 \\ 1 \end{bmatrix}$ is 0, find the value of $\alpha_1$.
-\vspace{0.3em}
-
-\hfill [Ans: 0.625]
-\vspace{1.5em}
-
-\newpage
-\noindent 9. \textbf{Comprehension:} \\
-Consider a linear regression problem that has two features with a training dataset of 10,000 points. The blue point in the image below is the weight vector, $\mathbf{w}^{(t)}$, at some iteration of gradient descent. $\mathbf{w}_1, \mathbf{w}_2, \mathbf{w}_3$ are unit vectors. Specifically, $\mathbf{w}_1$ is a unit vector in the direction of the gradient at this point.
-
-\begin{center}
-    \includegraphics[width=0.45\textwidth]{q9_plot.png}
-\end{center}
-
-\noindent Based on the above data, answer the given subquestions.
-\vspace{0.5em}
-
-\begin{enumerate}[label=\roman*., itemsep=1em]
-    \item If the next iteration of gradient descent is expressed as $\mathbf{w}^{(t+1)} = \mathbf{w}^{(t)} + \eta \mathbf{w}_k$ with $\eta > 0$, what would be the value of $k$?
-    \vspace{0.3em}
-
-    \hfill [Ans: 2]
-
-    \item If $\mathbf{w}^{(t)} = \begin{bmatrix} 0.4 \\ 0.1 \end{bmatrix}$ and $\eta = \frac{1}{\sqrt{10}}$, find $\|\mathbf{w}^{(t+1)}\|$, where we use the usual $L_2$ norm.
-    \vspace{0.3em}
-
-    \hfill [Ans: 0.1]
-\end{enumerate}
-\vspace{1.5em}
-
-\noindent{\Large \textsf{\textbf{2024 Sep 01 ET}}}
-\vspace{0.8em}
-
-\noindent 10. Consider a linear regression problem. Which of the following is the gradient of the SSE function with respect to $\mathbf{w} \in \mathbb{R}^d$, the weight vector, for a single data-point $\mathbf{x} \in \mathbb{R}^d$? $y$ is the true label and $\hat{y}$ is the predicted label. Note that SSE is the sum of squared errors.
-\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item $(\hat{y} - y)\mathbf{x}$
-    \item $(\mathbf{w}^T \mathbf{x})\mathbf{w}$
-    \item $\hat{y}\mathbf{x}$
-    \item $\mathbf{x}y$
-\end{enumerate}
-\hfill [Ans: a]
-\vspace{1.5em}
-
-\newpage
-\noindent{\Large \textsf{\textbf{2024 Dec 01 Quiz 2}}}
-\vspace{0.8em}
-
-\noindent 11. \textbf{Comprehension:} \\
-Kernel regression with a polynomial kernel is applied on the following dataset with two features:
-\[
-X = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix}, \quad y = [2, 1, 2]^T
-\]
-Weight vector can be written as $w = \phi(X)\alpha$, where $\phi$ is the transformation mapping corresponding to the kernel $k(x_i, x_j) = (1 + x_i^T x_j)^2$. The vector $\alpha$ is given by $(K)^{-1}y$, where $K$ is the kernel matrix.
-
-\noindent Based on the above data, answer the given subquestions.
-\vspace{0.5em}
-
-\begin{enumerate}[label=\roman*., itemsep=1em]
-    \item Compute $K$.
-    \begin{center}
-    \begin{tabular}{cc}
-    (a) $\begin{pmatrix} 1 & 1 & 1 \\ 1 & 4 & 1 \\ 4 & 1 & 1 \end{pmatrix}$ \qquad\qquad &
-    (b) $\begin{pmatrix} 1 & 4 & 1 \\ 1 & 1 & 1 \\ 4 & 1 & 1 \end{pmatrix}$ \\[1.5em]
-    (c) $\begin{pmatrix} 4 & 4 & 1 \\ 1 & 1 & 1 \\ 4 & 1 & 1 \end{pmatrix}$ \qquad\qquad &
-    (d) $\begin{pmatrix} 4 & 1 & 1 \\ 1 & 4 & 1 \\ 1 & 1 & 1 \end{pmatrix}$
-    \end{tabular}
-    \end{center}
-    \vspace{-0.5em}
-    \hfill [Ans: d]
-
-    \item What will be the prediction for the data point $[1, -1]^T$? Enter the answer correct to two decimal places.
-    \vspace{0.3em}
-
-    \hfill [Ans: 2.31 to 2.35]
-\end{enumerate}
-\vspace{1.5em}
-
-\noindent 12. Consider a linear regression model with loss
+\noindent 42. Consider a training set $\{X, y\}$, where $X \in \mathbb{R}^{d \times n}$ and the target $y \in \mathbb{R}^n$. Suppose a team decided to use linear regression model, $h = w^T X$ where $w \in \mathbb{R}^{d \times 1}$ that minimizes the objective function $L(w)$ given below
 \[
 L(w) = \sum_{i=1}^{n} (w^T x_i - y_i)^2
 \]
-where $x_i$'s are the $d$-dimensional training data points and $y_i$'s are their corresponding labels. For the optimal weight vector $w^*$, which among the following is correct? (MSQ)
+Suppose we obtain $w = w^*$ such that $L(w^*) = \sum_{i=1}^{n} ({w^*}^T x_i - y_i)^2 = 0$. Choose the following correct statements (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item If we double all the values of $y_i$, $w^*$ will also get doubled.
-    \item If we double all the values of $y_i$, $w^*$ will get halved.
-    \item If we double all the values of $x_i$, $w^*$ will get halved.
-    \item If we double all the values of $x_i$, $w^*$ will also get doubled.
+    \item The target vector $y$ is in the column space of $X$
+    \item The target vector $y$ is perpendicular to the column space of $X$
+    \item for any value $w \neq w^*$, the loss $L(w) < 0$
+    \item for any value $w \neq w^*$, the loss $L(w) > 0$
+    \item had we used gradient descent algorithm with appropriate learning rate $\eta$ to find the $w^*$, then the algorithm would have converged after some finite number of iterations
 \end{enumerate}
-\hfill [Ans: a, c]
+\hfill [Ans: a, d, e]
 \vspace{1.5em}
-
-\noindent 13. Consider the following dataset:
-\[
-D = \{(1, 2), (2, 2), (0, 1)\}
-\]
-Assume that Leave one out cross validation is applied on this dataset and the model used is $y = w_0 + w_1 x$. Suppose $w = [w_0, w_1]^T$ be the weight obtained when $(2, 2)$ is used in the validation set. Then calculate $\|w\|_2^2$.
-\vspace{0.3em}
-
-\hfill [Ans: 2]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2024 Dec 22 ET}}}
+\noindent{\Large \textsf{\textbf{2023 Sep Term Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 14. Given a training set $A_n = \{(x_1, y_1), \dots, (x_n, y_n)\}$, let $A_n^{-i}$ denote the set obtained by removing the label of the $i$-th training example. Leave one out cross validation (LOOCV) is performed as follows: for each $(x_i, y_i)$ in the training set, we train the model on the remaining $n-1$ points of $A_n^{-i}$ and test the prediction on $(x_i, y_i)$. The error is defined as
+\noindent 43. \textbf{Comprehension:} \\
+Consider a training set $\{X, y\}$, where $X \in \mathbb{R}^{d \times n}$ and the target $y \in \mathbb{R}^n$. Suppose a team decided to use linear regression model, $h = w^T X$ where $w \in \mathbb{R}^{d \times 1}$ that minimizes the objective function $L(w)$ given below
 \[
-error_L(A_n) = \frac{1}{n} \sum_{i=1}^n (y_i - \hat{f}^{-i}(x_i))^2,
+L(w) = \sum_{i=1}^{n} (w^T x_i - y_i)^2
 \]
-where $\hat{f}^{-i}(x_i)$ denote the predicted value of $y_i$ using the model trained on $A_n^{-i}$. Now, for the dataset:
-\[
-D = \{(1, 2), (2, 2), (0, 1)\},
-\]
-fit the model $\hat{f} = \beta x_i$ and find $error_L(A_3)$.
-\vspace{0.3em}
-
-\hfill [Ans: 2]
-\vspace{1.5em}
-
-\noindent 15. Perform one round of the gradient descent algorithm for the linear regression on the below data
-\[
-X = \begin{bmatrix} 1 & -2 & 0 \\ 2 & 5 & 1 \end{bmatrix}, \quad y = \begin{bmatrix} 1 \\ 6 \\ 1 \end{bmatrix}
-\]
-with the initial weight vector $w_0 = \begin{bmatrix} 1 \\ 0.5 \end{bmatrix}$ and learning rate $\eta = 0.05$. Find the updated weight vector $w_1$ after one iteration of gradient descent. \\
-\textbf{Note:} The objective function is given by $f(w) = \|X^T w - y\|^2$.
-\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item $w_1 = [0.2, 3.1]^T$
-    \item $w_1 = [0.2, 0.5]^T$
-    \item $w_1 = [1, 0.5]^T$
-    \item $w_1 = [-0.2, 3.1]^T$
-\end{enumerate}
-\hfill [Ans: d]
-
-\newpage
-\noindent{\Large \textsf{\textbf{2025 Mar 16 Quiz 2}}}
-\vspace{0.8em}
-
-\noindent 16. Polynomial kernel in kernel regression model is expressed as:
-\[
-K(x, x') = (x^T x' + 1)^d
-\]
-What role does $K(x, x')$ play in kernel regression? (MSQ)
-\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item It ensures that the regression model remains linear.
-    \item It computes the similarity between data points in a transformed feature space.
-    \item It allows the model to capture non-linear relationships by mapping data to a higher-dimensional space.
-    \item It helps in reducing the variance of the model.
-    \item It minimizes the loss function in regression problems.
-\end{enumerate}
-\hfill [Ans: b, c]
-\vspace{1.5em}
-
-\noindent 17. Consider a kernel regression problem on the following dataset with two features:
-\[
-\{(x_1, y_1), (x_2, y_2), (x_3, y_3)\}
-\]
-where:
-\[
-x_1 = [1 \quad 2]^T, \ y_1 = 3, \quad x_2 = [2 \quad 3]^T, \ y_2 = 5, \quad x_3 = [3 \quad 4]^T, \ y_3 = 7
-\]
-The kernel function is given as:
-\[
-K(x, x') = (1 + x^T x')^2
-\]
-and the optimal coefficients $\alpha_i$ are given as:
-\[
-\alpha = [0.5 \quad 1.0 \quad 1.5]^T.
-\]
-Then, what will be the predicted value for the data point $[2 \quad 2]^T$?
-\vspace{0.3em}
-
-\hfill [Ans: 483]
-\vspace{1.5em}
-
-\noindent 18. \textbf{Comprehension:} \\
-Consider a linear regression model $y_i = w^T x_i$ with an initial weight $w = [3]$.
-
-\begin{center}
-\begin{tabular}{|c|c|}
-\hline
-$x_1$ & $y$ \\
-\hline
-1 & 4 \\
-2 & 7 \\
-3 & 10 \\
-4 & 13 \\
-\hline
-\end{tabular}
-\end{center}
-
-\noindent Based on the above data, answer the given subquestions.
+Based on the above data, answer the given subquestions.
 \vspace{0.5em}
 
 \begin{enumerate}[label=\roman*., itemsep=1em]
-    \item Using the squared loss function and a learning rate of $\eta = 0.2$, compute the updated weight after one iteration of gradient descent for the given dataset: \\
-    Use $\nabla f(w) = 2(XX^T)w - 2Xy$
+    \item Let the dimensions of $d = 3$ and $n = 100$. What is the sum of the elements of $X(X^T w - y)$? If you think the given information is insufficient, enter -1.
     \vspace{0.3em}
 
-    \hfill [Ans: 7]
+    \hfill [Ans: 0]
 
-    \item If we stop the algorithm at the weight calculated in the previous question, what will be the predicted value for the data point, $x_1 = 5$?
+    \item Suppose we transform the data points $X$ using a mapping $\Phi(\cdot)$. Assume there exists a kernel matrix $K$ for the mapping $\Phi(\cdot)$. Moreover, we categorize the model as parametric and non-parametric according to the following definitions.
+    \begin{itemize}
+        \item Parametric: The samples in the training set are not necessary for making predictions on a test sample
+        \item non-Parametric: All the samples in the training set are necessary for making predictions on a test sample
+    \end{itemize}
+    Check all that is true about the kernel regression. (MSQ)
+    \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+        \item The kernel regression is parametric
+        \item The kernel regression is non-parametric
+        \item The Kernel matrix $K$ is positive semi-definite
+        \item In general, Kernel regression is computationally expensive than a simple linear regression
+    \end{enumerate}
+    \hfill [Ans: b, c, d]
+
+    \item The team modifies the relation as $y = X^T w + \epsilon$ where $\epsilon \sim \mathcal{N}(0, \sigma^2)$. Suppose that $\sigma^2 = 1$, $d = 3$ and $n = 100$. Assume that $\sum_{i=1}^{n} (w^T x_i - y_i)^2 = 0$ for $w = w^*$. What is the \textbf{negative} log-likelihood of the dataset $(X, y)$ at $w^*$? Use logarithm to base 10.
     \vspace{0.3em}
 
-    \hfill [Ans: 35]
+    \hfill [Ans: 39 to 40]
 \end{enumerate}
-
-\newpage
-\noindent{\Large \textsf{\textbf{2025 Apr 13 ET}}}
-\vspace{0.8em}
-
-\noindent 19. A kernel regression model with a polynomial kernel of degree 2 is trained on the following dataset with three features:
-\[
-X = \begin{bmatrix} 1 & 4 & 7 & 2 & 6 \\ 2 & 5 & 8 & 1 & 5 \\ 3 & 6 & 9 & 3 & 4 \end{bmatrix}.
-\]
-Let the optimal weight vector $w^*$ be given by:
-\[
-w^* = \phi(X)[1, 1.2, 0, 0.7, -0.5]^T,
-\]
-where $\phi$ is the transformation mapping corresponding to the kernel $K(x, x') = (x^T x' + 1)^2$. Compute the predicted value $y_{\text{pred}}$ for a new data point $x' = [1 \quad 1 \quad 1]^T$. Enter the answer correct to one decimal place.
-\vspace{0.3em}
-
-\hfill [Ans: 262.2 to 262.8]
-
-\newpage
-\noindent{\Large \textsf{\textbf{2025 Aug 03 Quiz 2}}}
-\vspace{0.8em}
-
-\noindent 20. Consider $n$ data points, with each feature $x_i \in \mathbb{R}^+$ and label $y_i \in \mathbb{R}$. Suppose $y_i \mid x_i \sim \mathcal{N}(\log(w x_i), 1)$, then find the ML estimate $\hat{w}_{MLE}$ of $w$, where $w > 0$.
-\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item $\hat{w}_{MLE} = \exp\left(\frac{1}{n} \sum_{i=1}^n (y_i - \log(x_i))\right)$
-    \item $\hat{w}_{MLE} = \exp\left(\frac{1}{n} \sum_{i=1}^n (x_i y_i - x_i \log(x_i))\right)$
-    \item $\hat{w}_{MLE} = \frac{1}{n} \sum_{i=1}^n (y_i - \log(x_i))$
-    \item $\hat{w}_{MLE} = \exp\left(\frac{1}{n} \sum_{i=1}^n (x_i y_i - \log(x_i))\right)$
-\end{enumerate}
-\hfill [Ans: a]
 \vspace{1.5em}
 
-\noindent 21. Consider a dataset $D = \{(x_1, y_1), \dots, (x_n, y_n)\}$. Let $w^* \in \mathbb{R}^d$ be the solution of the optimization problem $\min_{w \in \mathbb{R}^d} \|X^T w - y\|_2^2$, where $X \in \mathbb{R}^{d \times n}$ and $y \in \mathbb{R}^n$. Construct a new dataset $D_{\text{new}}$ by duplicating all points in $D$ and adding 10 new points that lie exactly on the line $y = x^T w^*$. Then, the solution $w^*_{\text{new}}$ of the corresponding optimization problem is also $w^*$.
-\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item TRUE
-    \item FALSE
-\end{enumerate}
-\hfill [Ans: a]
-\vspace{1.5em}
-
-\noindent 22. Consider the linear regression model $y = w^T x + \epsilon$. Assuming $\epsilon \sim \mathcal{N}(0, \sigma^2)$, maximizing the conditional log-likelihood of $w$ is equivalent to minimizing the sum of squared errors $\|y - X^T w\|_2^2$.
-\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item TRUE
-    \item FALSE
-\end{enumerate}
-\hfill [Ans: a]
-\vspace{1.5em}
-
-\noindent 23. Let $w^* \in \mathbb{R}^d$ be the solution of the optimization problem $\min_{w \in \mathbb{R}^d} \|X^T w - y\|_2^2$, where $X \in \mathbb{R}^{d \times n}$ and $y \in \mathbb{R}^n$. Then, which of the following statements is/are true? (MSQ)
-\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item $X^T w^*$ is the projection of the labels onto the subspace spanned by the features.
-    \item $X^T w^*$ is the projection of the labels onto the subspace spanned by the data points.
-    \item $w^*$ lies in the span of data points.
-    \item $w^*$ lies in the span of features.
-\end{enumerate}
-\hfill [Ans: a, c]
-
 \newpage
-\noindent{\Large \textsf{\textbf{2026 Apr 06 Quiz 2}}}
+\noindent{\Large \textsf{\textbf{Sep 2023 End Term}}}
 \vspace{0.8em}
 
-\noindent 24. Consider a linear regression model applied to a dataset in which each data-point is described by two features. The first feature is always $1$. The $i^{\text{th}}$ data-point's feature-label pair is represented as $((1, x_i), y_i)$. Let $(w_0^*, w_1^*) \in \mathbb{R}^2$ be the optimal weight vector that minimizes the sum of squared errors. Consider two scenarios: \\
-$S_1 : w_0^* + w_1^* x_i > y_i$, for each data-point $((1, x_i), y_i)$. \\
-$S_2 : w_0^* + w_1^* x_i < y_i$, for each data-point $((1, x_i), y_i)$. \\
-Which of the following is true?
-\begin{enumerate}[label=(\alph*), itemsep=1pt, topsep=2pt]
-    \item $S_1$ is possible, but $S_2$ is impossible.
-    \item $S_1$ is impossible, but $S_2$ is possible.
-    \item One of $S_1$ or $S_2$ is possible.
-    \item Both $S_1$ and $S_2$ are impossible.
-\end{enumerate}
-\hfill [Ans: d]
-\vspace{1.2em}
-
-\noindent 25. Consider a training dataset $(x_i, y_i)_{i=1}^n$ where all input points $x_i \in \mathbb{R}^d$ are distinct. Which of the following models is \textbf{guaranteed} to achieve a training error of zero?
-\begin{enumerate}[label=(\alph*), itemsep=1pt, topsep=2pt]
-    \item $h(x_i) = \frac{1}{n} \sum_{j=1}^n y_j \quad \forall i \in \{1, \dots, n\}$
-    \item $h(x_i) = 0 \quad \forall i \in \{1, \dots, n\}$
-    \item $h(x_i) = w^T x_i + b \quad \forall i \in \{1, \dots, n\}$, given $n > d + 1$
-    \item $h(x_i) = y_i \quad \forall i \in \{1, \dots, n\}$
-\end{enumerate}
-\hfill [Ans: d]
-\vspace{1.2em}
-
-\noindent 26. A researcher is modeling a dataset using linear regression of the form $y = X\theta + \epsilon$. They are considering two different probabilistic assumptions for the independent and identically distributed (i.i.d.) noise term $\epsilon$:
-\begin{itemize}[itemsep=0pt, topsep=1pt]
-    \item Assumption A: The noise follows a Gaussian distribution, $\epsilon \sim \mathcal{N}(0, \sigma^2)$.
-    \item Assumption B: The noise follows a Laplace distribution, $\epsilon \sim \text{Laplace}(0, b)$.
-\end{itemize}
-The training dataset is known to contain several extreme outliers resulting from sensor malfunctions. Which of the following statements correctly describes the behavior of the Maximum Likelihood Estimation (MLE) for the parameter vector $\theta$? (MSQ)
-\begin{enumerate}[label=(\alph*), itemsep=1pt, topsep=2pt]
-    \item Under Assumption A, the MLE is equivalent to minimizing Mean Squared Error (MSE), which is highly sensitive to outliers because the penalty grows quadratically.
-    \item Under Assumption B, the MLE is equivalent to L1 regularization, which is more robust to outliers because the penalty for large residuals grows linearly.
-    \item Both Assumption A and Assumption B lead to the same optimal parameter vector $\hat{\theta}$ regardless of the presence of outliers.
-    \item All the given options are correct.
-\end{enumerate}
-\hfill [Ans: a, b]
-\vspace{1.2em}
-
-\noindent 27. Let the linear regression model's solution be written as $w^* = X\alpha$, where $\alpha = [\alpha_1, \dots, \alpha_n]^T \in \mathbb{R}^n$. Let $k : \mathbb{R}^d \times \mathbb{R}^d \to \mathbb{R}$ be a valid kernel function. What will be the prediction for an unseen data point $x_{\text{test}}$?
+\noindent 44. Consider the following dataset with two features.
 \begin{center}
-\begin{tabular}{cc}
-(a) $\sum_{i=1}^n k(x_i, x_{\text{test}})$ \qquad\qquad &
-(b) $\sum_{i=1}^n \alpha_i$ \\[1em]
-(c) $\sum_{i=1}^n \alpha_i k(x_i, x_{\text{test}})$ \qquad\qquad &
-(d) $\sum_{i=1}^n \alpha_i^2 k(x_i, x_{\text{test}})$
+\begin{tabular}{|c|c|}
+\hline
+X & y \\
+\hline
+$[1,1]$ & 1 \\
+\hline
+$[-1,-1]$ & 1 \\
+\hline
+$[2,2]$ & 3 \\
+\hline
+$[-2,-2]$ & 3 \\
+\hline
 \end{tabular}
 \end{center}
-\vspace{-0.5em}
-\hfill [Ans: c]
-
-\newpage
-\noindent{\Large \textsf{\textbf{2026 Aug 14 Quiz 2}}}
-\vspace{0.8em}
-
-\noindent 28. Under the probabilistic view of linear regression, assume $y_i \sim \mathcal{N}(w^T x_i, \sigma^2)$, where the observations are independent. Suppose the true noise variance is $4\sigma^2$ instead of $\sigma^2$, while the dataset and the observed labels remain unchanged. What happens to the maximum likelihood estimator $\hat{w}_{ML} = (XX^T)^{-1}Xy$?
+Which of the following property does the solution $w$ satisfy that fits the linear regression model $y = w^T x$?
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item It is unchanged.
-    \item It is scaled by 4.
-    \item It is scaled by $1/4$.
-    \item It cannot be determined without knowing $\sigma^2$.
+    \item $w \in S$ where $S = \{u = [u_1, u_2]^T \in \mathbb{R}^2 : u_1 = u_2\}$
+    \item $w \in S$ where $S = \{u = [u_1, u_2]^T \in \mathbb{R}^2 : u_1 = -u_2\}$
+    \item $w \in S$ where $S = \{u = [u_1, u_2]^T \in \mathbb{R}^2 : u_1 = -2u_2\}$
+    \item $w \in S$ where $S = \{u = [u_1, u_2]^T \in \mathbb{R}^2 : u_1 = 2u_2\}$
 \end{enumerate}
 \hfill [Ans: a]
 \vspace{1.5em}
 
-\noindent 29. On a machine that folds plastic film, the operating temperature can be varied between $130^\circ\text{C}$ and $185^\circ\text{C}$. To study the relationship between temperature and fold thickness, $n = 12$ observations of temperature and the corresponding fold thickness were collected. The scatter plot along with the fitted simple linear regression line is shown below:
+\newpage
+\noindent{\Large \textsf{\textbf{2023 May Term Quiz 2}}}
+\vspace{0.8em}
 
-\begin{center}
-    \includegraphics[width=0.36\textwidth]{q29_plot.png}
-\end{center}
-
-\noindent Determine, by inspecting the figure, which of the following sets of parameter estimates for the simple linear regression model is most appropriate. \\
-\textbf{Note:} The regression model is $\text{Thickness}(y) = \beta_0 + \beta_1(\text{Temperature}) + \epsilon$, where $\epsilon \sim \mathcal{N}(0, \sigma^2)$. Here, $\hat{\beta}_0$ is the estimated intercept, $\hat{\beta}_1$ is the estimated slope, and $\hat{\sigma}$ is the estimated standard deviation of the error term.
+\noindent 45. Consider a training dataset of $n$ points for a regression problem. Assume that the model is linear. Let $\mathbf{w}_1$ and $\mathbf{w}_2$ be the optimal weight vectors obtained from solving the following optimization problems.
+\[
+\mathbf{w}_1 = \arg\min_{\mathbf{w}} \sum_{i=1}^{n} (\mathbf{w}^T\mathbf{x}_i - y_i)^2
+\]
+\[
+\mathbf{w}_2 = \arg\min_{\mathbf{w}} \sum_{i=1}^{n} (\mathbf{w}^T\mathbf{x}_i - y_i)^3
+\]
+Choose the most appropriate answer.
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item $\hat{\beta}_0 = 0, \quad \hat{\beta}_1 = -0.9, \quad \hat{\sigma} = 360$
-    \item $\hat{\beta}_0 = 0, \quad \hat{\beta}_1 = 0.9, \quad \hat{\sigma} = 3.6$
-    \item $\hat{\beta}_0 = 252, \quad \hat{\beta}_1 = -0.9, \quad \hat{\sigma} = 3.6$
-    \item $\hat{\beta}_0 = -252, \quad \hat{\beta}_1 = -0.9, \quad \hat{\sigma} = 360$
-    \item $\hat{\beta}_0 = 252, \quad \hat{\beta}_1 = -0.9, \quad \hat{\sigma} = 360$
+    \item $\mathbf{w}_1$ will generalize better than $\mathbf{w}_2$ on the test dataset.
+    \item $\mathbf{w}_2$ will generalize better than $\mathbf{w}_1$ on the test dataset.
+    \item Both models will show identical performance on the test dataset.
 \end{enumerate}
-\hfill [Ans: c]
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\noindent 46. Consider a linear regression model that was trained on dataset $X$ of shape $(d, n)$. Which of the following techniques could potentially decrease the loss on the training data (assuming the loss is the squared error)? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Adding a dummy feature in the dataset and learning the intercept $w_0$ as well.
+    \item Penalizing the model weights with L2 regularization.
+    \item Penalizing the model weights with L1 regularization.
+    \item Training the kernel regression model of degree 2.
+\end{enumerate}
+\hfill [Ans: a, d]
+\vspace{1.5em}
+
+\noindent 47. Consider kernel regression with the kernel function $(\mathbf{x}_1^T\mathbf{x}_2 + 2)^2$ applied on the following dataset.
+\[
+\mathbf{X} = \begin{bmatrix} 1 & 0 & 2 & 0 & 3 & 0 \\ 0 & 1 & 0 & 2 & 0 & 3 \\ 0 & 0 & 0 & 0 & 0 & 0 \end{bmatrix}
+\]
+The optimal weight vector $\mathbf{w}^*$ is given by:
+\[
+\mathbf{w}^* = \phi(X)[0.1, 2, 3.9, 5, 6, 8]^T
+\]
+where $\phi$ is transformation mapping corresponding to the given kernel. What will be the prediction for the data point $[0, 0, 1]^T$?
+\vspace{0.3em}
+
+\hfill [Ans: 100]
 \vspace{1.5em}
 
 \newpage
-\noindent 30. A student $P$ minimizes the sum of squared errors (SSE) loss
-\[
-L(w) = \frac{1}{2} \sum_{i=1}^n (w^T x_i - y_i)^2,
-\]
-while another student $Q$ minimizes the mean squared error (MSE) loss
-\[
-L'(w) = \frac{1}{2n} \sum_{i=1}^n (w^T x_i - y_i)^2.
-\]
-Both students use gradient descent with the same learning rate $\eta$ and the same initial parameter vector $w_0$. Which one of the following statements is correct?
+\noindent{\Large \textsf{\textbf{2023 Jan Term Quiz 2}}}
+\vspace{0.8em}
+
+\noindent 48. A linear regression model trained on a dataset $X \in \mathbb{R}^{d \times n}$ achieves zero training error for any label vector $y$. Which of the following options will necessarily hold true? Here $I$ denotes an identity matrix of an appropriate size.
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item They converge to different minimizers, because the losses differ.
-    \item They converge to the same minimizer, but $Q$'s steps are $n$ times smaller; $Q$ would need learning rate $n\eta$ to reproduce $P$'s trajectory.
-    \item They converge to the same minimizer, and their iterates coincide at every step.
-    \item They converge to the same minimizer, but $Q$'s steps are $n$ times larger.
+    \item $XX^T = I$
+    \item $X^T(XX^T)^{-1}X = I$
+    \item $(XX^T)^{-1}Xy$ is a vector of all ones
+    \item $(XX^T)^{-1}Xy$ is a vector of all zeros
 \end{enumerate}
 \hfill [Ans: b]
 \vspace{1.5em}
 
-\noindent 31. A dataset has $n = 3$ data points and $d = 2$ features. The two feature vectors are
-\[
-f_1 = [1 \quad 0 \quad 1]^T, \quad f_2 = [0 \quad 1 \quad 1]^T.
-\]
-For which label vector $y$ is the linear model $f(x) = w^T x$ \textit{guaranteed} to achieve exactly zero training error?
+\noindent 49. Consider the following three models for a one-dimensional dataset:
+
+\noindent Model 1: $y = w_1 x_1$ \\
+Model 2: $y = w_1^2 x_1$ \\
+Model 3: $y = w_1^2 x_1 + w_2 x_1$
+
+\noindent Select all the correct options. Assume that we have access to sufficiently large data points. (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item $y = [1 \quad 2 \quad 3]^T$
-    \item $y = [1 \quad 2 \quad 4]^T$
-    \item $y = [2 \quad 1 \quad 4]^T$
-    \item $y = [0 \quad 0 \quad 1]^T$
+    \item There may be some datasets for which model 1 performs better than model 2.
+    \item There may be some datasets for which model 2 performs better than model 1.
+    \item There may be some datasets for which model 3 performs better than model 1.
+    \item There may be some datasets for which model 3 performs better than model 2.
+    \item Model 1 and Model 3 perform equally well on all datasets.
 \end{enumerate}
-\hfill [Ans: a]
+\hfill [Ans: a, d, e]
 \vspace{1.5em}
 
-\noindent 32. Suppose the label vector $y \neq 0$ is orthogonal to every feature vector, i.e.
-\[
-f_j^T y = 0 \quad \text{for all } j = 1, \dots, d.
-\]
-$w^*$ is the optimal weight obtained after minimizing the objective function of linear regression. Which statement is correct?
+\noindent 50. Let $w$ be the solution of the linear regression model and $\tilde{w}$ be the projection of $w$ on the linear subspace spanned by the data points. Which of the following relationship is true? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item $X^T w^* = y$ and the training error is 0.
-    \item $X^T w^* = 0$ and the squared training error equals $\|y\|_2^2$.
-    \item $X^T w^* = 0$ and the squared training error equals 0.
-    \item The normal equations have no solution.
+    \item training error for $w$ = training error for $\tilde{w}$
+    \item $w = \tilde{w}$
+    \item training error for $w \neq$ training error for $\tilde{w}$
 \end{enumerate}
-\hfill [Ans: b]
-
-\newpage
-\noindent{\Large \textsf{\textbf{2026 Sep 13 ET}}}
-\vspace{0.8em}
-
-\noindent 33. Let $w^*$ be the solution to the ordinary least-squares linear regression problem
-\[
-\min_w \|y - Xw\|^2.
-\]
-Which of the following is always satisfied at $w^*$? Note that here $X$ is your feature matrix and $y$ is the label vector.
-\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item $(Xw^*)^\top (y - Xw^*) = 0$
-    \item $(Xw^*)^\top (Xw^*) = 0$
-    \item $y^\top (y - Xw^*) = 0$
-    \item $y - Xw^* = 0$
-\end{enumerate}
-\hfill [Ans: a]
+\hfill [Ans: a, b]
 \vspace{1.5em}
 
-\noindent 34. Suppose we model data as $y_i \sim \mathcal{N}(\log(w/x_i), 1)$ with a single unknown parameter $w > 0$ and known variance 1 (each $x_i > 0$). You perform maximum-likelihood estimation of $w$. The MLE of $w$ must satisfy which of the following equations? Note that $x$ is a feature and $y$ is a label.
-\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item $\sum_i y_i = \sum_i \log(w/x_i)$
-    \item $\sum_i x_i y_i = \sum_i x_i \log(w/x_i)$
-    \item $\sum_i \frac{y_i}{x_i} = \sum_i \log(w/x_i)$
-    \item $\sum_i y_i = \sum_i \frac{w}{x_i}$
+\noindent 51. Gaussian kernel regression with parameter $\sigma^2 = 1/2$ was applied to the following dataset with two features:
+\[
+X = \begin{bmatrix} 1 & 0 & 1 & 0 \\ 0 & 1 & 1 & 0 \end{bmatrix} \qquad y = [2.1, 1, 2, 1.2]^T
+\]
+The weight vector can be written as $w = \phi(X)\alpha$, where $\phi$ is the transformation mapping corresponding to the kernel. The vector $\alpha$ is given by $[2.1, -2.1, 3, 0]^T$ which is obtained as $(K)^{-1}y$, where $K$ is the kernel matrix. What will be the prediction for point $[1, 1]^T$?
+\vspace{0.3em}
+
+\hfill [Ans: 3]
+\vspace{1.5em}
+
+\noindent 52. \textbf{Comprehension:} \\
+Suppose we have 1000 training examples and want to compute the 10-fold Cross-Validation error. This error is calculated as the average of the errors obtained from $n_1$ iterations of the Cross-Validation process. Each iteration involves training a model on a subset of size $n_2$ of the training data and evaluating its performance on a disjoint subset of size $n_3$. \\
+Based on the above data, answer the given subquestions
+\vspace{0.5em}
+
+\begin{enumerate}[label=\roman*., itemsep=1em]
+    \item What is the appropriate value of $n_1$?
+    \vspace{0.3em}
+
+    \hfill [Ans: 10]
+
+    \item What is the appropriate value of $n_2$?
+    \vspace{0.3em}
+
+    \hfill [Ans: 900]
+
+    \item What is the appropriate value of $n_3$?
+    \vspace{0.3em}
+
+    \hfill [Ans: 100]
 \end{enumerate}
-\hfill [Ans: a]
+\vspace{1.5em}
 
 \end{document}

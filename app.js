@@ -4,18 +4,18 @@
  */
 
 const WEEKS_DATA = [
-  { id: 1, name: "Week-1", pdf: "output/pdf/Mlt_week_1_QP.pdf", size: "197 KB" },
-  { id: 2, name: "Week-2", pdf: "output/pdf/Mlt_week_2_QP.pdf", size: "134 KB" },
+  { id: 1, name: "Week-1", pdf: "output/pdf/Mlt_week_1_QP.pdf", size: "380 KB" },
+  { id: 2, name: "Week-2", pdf: "output/pdf/Mlt_week_2_QP.pdf", size: "153 KB" },
   { id: 3, name: "Week-3", pdf: "output/pdf/Mlt_week_3_QP.pdf", size: "2 MB" },
-  { id: 4, name: "Week-4", pdf: "output/pdf/Mlt_week_4_QP.pdf", size: "103 KB" },
-  { id: 5, name: "Week-5", pdf: "output/pdf/Mlt_week_5_QP.pdf", size: "166 KB" },
-  { id: 6, name: "Week-6", pdf: "output/pdf/Mlt_week_6_QP.pdf", size: "201 KB" },
-  { id: 7, name: "Week-7", pdf: "output/pdf/Mlt_week_7_QP.pdf", size: "253 KB" },
-  { id: 8, name: "Week-8", pdf: "output/pdf/Mlt_week_8_QP.pdf", size: "61 KB" },
-  { id: 9, name: "Week-9", pdf: "output/pdf/Mlt_week_9_QP.pdf", size: "68 KB" },
-  { id: 10, name: "Week-10", pdf: "output/pdf/Mlt_week_10_QP.pdf", size: "80 KB" },
-  { id: 11, name: "Week-11", pdf: "output/pdf/Mlt_week_11_QP.pdf", size: "347 KB" },
-  { id: 12, name: "Week-12", pdf: "output/pdf/Mlt_week_12_QP.pdf", size: "180 KB" }
+  { id: 4, name: "Week-4", pdf: "output/pdf/Mlt_week_4_QP.pdf", size: "197 KB" },
+  { id: 5, name: "Week-5", pdf: "output/pdf/Mlt_week_5_QP.pdf", size: "193 KB" },
+  { id: 6, name: "Week-6", pdf: "output/pdf/Mlt_week_6_QP.pdf", size: "253 KB" },
+  { id: 7, name: "Week-7", pdf: "output/pdf/Mlt_week_7_QP.pdf", size: "712 KB" },
+  { id: 8, name: "Week-8", pdf: "output/pdf/Mlt_week_8_QP.pdf", size: "95 KB" },
+  { id: 9, name: "Week-9", pdf: "output/pdf/Mlt_week_9_QP.pdf", size: "239 KB" },
+  { id: 10, name: "Week-10", pdf: "output/pdf/Mlt_week_10_QP.pdf", size: "464 KB" },
+  { id: 11, name: "Week-11", pdf: "output/pdf/Mlt_week_11_QP.pdf", size: "97 KB" },
+  { id: 12, name: "Week-12", pdf: "output/pdf/Mlt_week_12_QP.pdf", size: "201 KB" }
 ];
 
 // App State

@@ -43,30 +43,207 @@
 \end{center}
 \vspace{1em}
 
-\noindent{\Large \textsf{\textbf{2024 Apr 28 ET}}}
+\noindent{\Large \textsf{\textbf{2026 Sep 13 ET}}}
 \vspace{0.8em}
 
-\noindent 1. \textbf{(SA)} Consider a simple neural network with one hidden layer. The network has the following architecture: Input layer with 3 neurons. Hidden layer with 2 neurons, using the sigmoid activation function. Output layer with 1 neuron, using the linear activation function. The weights and biases for the network are as follows:
-\begin{itemize}[itemsep=0.3em]
-    \item \textbf{Hidden Layer:}
-    \begin{itemize}[itemsep=0.2em]
-        \item Neuron 1: Weights: $[0.5, -0.2, 0.8]$, Bias: $0.1$
-        \item Neuron 2: Weights: $[0.4, 0, 0.2]$, Bias: $-0.4$
-    \end{itemize}
-    \item \textbf{Output Layer:}
-    \begin{itemize}[itemsep=0.2em]
-        \item Neuron 1: Weights: $[0.2, 0.4]$, Bias: $-0.3$
-    \end{itemize}
-\end{itemize}
-Assume that the input values are $[0.6, 0.3, 0.8]$. Calculate output of Neuron 1 in hidden layer.
+\noindent 1. \textbf{(SA)} You build a fully-connected feed-forward neural network for a classification task. The input is a 5-dimensional vector; the network has two hidden layers of 10 neurons each, followed by an output layer of 3 neurons. Every layer is densely (fully) connected to the next. Ignoring all bias terms, compute the total number of weight parameters in the network. (Enter $-1$ if it cannot be determined.)
 
-\hfill [Ans: 0.70 to 0.80]
+\hfill [Ans: 180]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 May 06 ET}}}
+\vspace{0.8em}
+
+\noindent 2. \textbf{(SA)} Consider a regression problem in which we use a neural network with the following architecture:
+\begin{itemize}[itemsep=0.2em]
+    \item Input layer has 5 neurons
+    \item Three hidden layers, each with 10 neurons
+    \item Output layer with one neuron
+\end{itemize}
+Find the total number of parameters in the network. Ignore the biases.
+
+\hfill [Ans: 260]
+
+\vspace{1.8em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Dec 18 ET}}}
+\vspace{0.8em}
+
+\noindent 3. \textbf{Comprehension:} \\
+Consider the following neural network, which takes a single real-valued input $x$, passes it through two hidden ReLU units, and produces a scalar regression output. ReLU and the sigmoid activation is given by:
+\begin{align*}
+    \text{ReLU}(x) &= \max(0, x) \\
+    \sigma(x) &= \frac{1}{1 + e^{-x}}.
+\end{align*}
+The network structure is shown below:
+
+\begin{center}
+    \includegraphics[width=0.48\textwidth]{w12_q6_diagram.png}
+\end{center}
+
+\noindent Assume the following weights:
+\[
+w_1^{(1)} = 0.2, \quad w_1^{(2)} = -0.4, \quad w_1^{(\text{out})} = 1.0, \quad w_2^{(\text{out})} = -0.5.
+\]
+
+\noindent Based on the above data, answer the given subquestions.
+
+\vspace{0.8em}
+\noindent\textbf{(i)} \textbf{(SA)} For input $x = 0.5$, compute the regression output $\hat{y}$. Enter the answer correct to one decimal place.
+
+\hfill [Ans: 0.1]
+
+\vspace{1.2em}
+\noindent\textbf{(ii)} \textbf{(SA)} Suppose the target value for this input is $y = 1.2$. Compute the squared loss $L = (\hat{y} - y)^2$. Enter the answer correct to two decimal places.
+
+\hfill [Ans: 1.19 to 1.23]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Dec 18 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 4. \textbf{Comprehension:} \\
+Consider a fully connected neural network for a two-class (0, 1) classification task as follows:
+\begin{itemize}
+    \item One input neuron $x$
+    \item A single hidden layer with two neurons
+    \item One output neuron.
+\end{itemize}
+The network uses the ReLU activation function in the hidden layer and sigmoid in the output layer. ReLU and the sigmoid activation is given by:
+\begin{align*}
+    \text{ReLU}(x) &= \max(0, x) \\
+    \sigma(x) &= \frac{1}{1 + e^{-x}}.
+\end{align*}
+\begin{center}
+    \includegraphics[width=0.48\textwidth]{w12_q6_diagram.png}
+\end{center}
+Let the initial weights of the network be $w_1^{(1)} = 0.2$, $w_1^{(2)} = 0.1$, $w_1^{(out)} = 0.7$, $w_2^{(out)} = 1$.
+
+\noindent Based on the above data, answer the given subquestions.
+\vspace{0.3em}
+\begin{enumerate}[label=\roman*., itemsep=0.6em]
+    \item For input $x = 0.3$, what is the network output $\hat{y}$?
+    \begin{enumerate}[label=(\alph*), itemsep=4pt, topsep=3pt]
+        \item $\dfrac{1}{1 + e^{-0.072}}$
+        \item $\dfrac{1}{1 + e^{-0.12}}$
+        \item $\dfrac{1}{1 + e^{-0.03}}$
+        \item $\dfrac{1}{1 + e^{-0.7}}$
+    \end{enumerate}
+    \hfill [Ans: a]
+
+    \item Based on $\hat{y}$, what class would the network predict for $x$? (Predict class 1 if $\hat{y} > 0.5$)
+
+    \hfill [Ans: 1]
+\end{enumerate}
+\vspace{1.5em}
+
+\noindent 5. \textbf{Comprehension:} \\
+You aim to build a model that predicts whether a student will pass a course (label = 1) or fail (label = 0) by the end of the semester. Each student is described by two input features: $x_1$: weekly study hours and $x_2$: attendance rate. As a baseline, you train a logistic regression model that outputs a probability $p(y = 1 \mid x = (x_1, x_2))$ representing the likelihood that a student passes the course.
+
+\noindent Based on the above data, answer the given subquestions.
+\vspace{0.3em}
+\begin{enumerate}[label=\roman*., itemsep=0.6em]
+    \item How many parameters will be learned by the logistic regression model? Ignore the biases.
+
+    \hfill [Ans: 2]
+
+    \item You decide to train using a single hidden layer neural network with 2 hidden neurons on the same dataset and a single output neuron. How many parameters need to be learned?
+
+    \hfill [Ans: 6]
+\end{enumerate}
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Aug 31 ET}}}
+\vspace{0.8em}
+
+\noindent 6. \textbf{(MCQ)} Suppose we are solving a binary classification task using a neural network with the following architecture:
+\begin{itemize}[itemsep=0.2em]
+    \item Input: $x = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$
+    \item Hidden layer: 2 neurons (ReLU activation)
+    \item Output layer: 1 neuron (sigmoid activation)
+\end{itemize}
+The weight parameters of the network are given as:
+\[
+W^{(1)} = \begin{bmatrix} w_1^{(1)} & w_2^{(1)} \\ w_1^{(2)} & w_2^{(2)} \end{bmatrix} = \begin{bmatrix} 2 & -1 \\ 1 & 1 \end{bmatrix}, \quad W^{(\text{out})} = [w_1^{(\text{out})} \quad w_2^{(\text{out})}]^T = [1 \quad 2]^T,
+\]
+where $w_i^{(j)}$ represents the weight associated with the $j^{\text{th}}$ neuron for the $i^{\text{th}}$ input feature. What are the predicted probabilities?
+\begin{enumerate}[label=(\alph*)]
+    \item $P(\text{class } 1) = 0.119, \quad P(\text{class } 0) = 0.881$
+    \item $P(\text{class } 1) = 0.269, \quad P(\text{class } 0) = 0.731$
+    \item $P(\text{class } 1) = 0.731, \quad P(\text{class } 0) = 0.269$
+    \item $P(\text{class } 1) = 0.993, \quad P(\text{class } 0) = 0.007$
+\end{enumerate}
+
+\hfill [Ans: d]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Aug 31 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 7. Suppose we are solving a binary classification task using a neural network with the following architecture:
+\begin{itemize}[itemsep=0.2em]
+    \item Input: $x = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$
+    \item Hidden layer: 2 neurons (ReLU activation)
+    \item Output layer: 1 neuron (sigmoid activation)
+\end{itemize}
+The weight parameters of the network are given as:
+\[
+W^{(1)} = \begin{bmatrix} w_1^{(1)} & w_2^{(1)} \\ w_1^{(2)} & w_2^{(2)} \end{bmatrix} = \begin{bmatrix} 1 & -1 \\ 2 & 0 \end{bmatrix}, \quad W^{(out)} = \begin{bmatrix} w_1^{(out)} & w_2^{(out)} \end{bmatrix}^T = \begin{bmatrix} 1 & 0 \end{bmatrix}^T,
+\]
+where $w_i^{(j)}$ represents the weight associated with the $j$-th neuron for the $i$-th input feature. Compute the cross-entropy loss $L$. Write the answer to correct to three decimal places.
+
+\noindent\textbf{Loss function:} $L = -[y \log_e(\hat{y}) + (1 - y) \log_e(1 - \hat{y})]$, where $\hat{y}$ is the network output and $y = 1$ is the true label.
+
+\hfill [Ans: 0.69 to 0.696]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Apr 13 ET}}}
+\vspace{0.8em}
+
+\noindent 8. \textbf{(SA)} Consider a single-layer neural network comprising two neurons in the hidden layer. The parameters are given as below:
+\begin{align*}
+    w_1^{(1)} &= \frac{1}{2}, \quad w_2^{(1)} = \frac{1}{2} \\
+    w_1^{(2)} &= 1, \quad w_2^{(2)} = -1 \\
+    w^{\text{out}} &= [2 \quad -2]^T,
+\end{align*}
+where $w_i^{(j)}$ represents the weight associated with the $j^{\text{th}}$ neuron for the $i^{\text{th}}$ input feature. Suppose we are solving the regression problem, then determine the output of the neural network using ReLU as the activation function for the input $x = [1 \quad 3]^T$.
+
+\hfill [Ans: 4]
+
+\newpage
+\noindent{\Large \textsf{\textbf{2025 Apr 13 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 9. \textbf{Comprehension:} \\
+Consider a single-layer neural network with two neurons in the hidden layer. The weight parameters of the network are given as follows:
+\begin{align*}
+    w_1^{(1)} &= \frac{1}{2}, \quad w_2^{(1)} = \frac{1}{2} \\
+    w_1^{(2)} &= \frac{1}{2}, \quad w_2^{(2)} = -\frac{1}{2} \\
+    w^{out} &= [1 \quad -1]^T,
+\end{align*}
+where $w_i^{(j)}$ represents the weight associated with the $j$-th neuron for the $i$-th input feature. Assume that we are solving a binary classification problem.
+
+\noindent Based on the above data, answer the given subquestions.
+\vspace{0.3em}
+\begin{enumerate}[label=\roman*., itemsep=0.6em]
+    \item The output layer of the neural network will return a probability $p$ for the input $x_{test} = [2 \quad 4]^T$. The sigmoid function is used as the activation function in both the hidden and the output layer of the neural network. Find the value of $p$. Enter the answer correct to two decimal places.
+
+    \hfill [Ans: 0.64 to 0.68]
+
+    \item If the model predicts the label as 1 for $p$ greater than 0.5 and 0 otherwise, find the predicted label for $x_{test}$.
+
+    \hfill [Ans: 1]
+\end{enumerate}
+\vspace{1.5em}
 
 \newpage
 \noindent{\Large \textsf{\textbf{2024 Sep 01 ET}}}
 \vspace{0.8em}
 
-\noindent 2. \textbf{Comprehension:} \\
+\noindent 10. \textbf{Comprehension:} \\
 The convex surrogates for the 0-1 loss are displayed below:
 
 \begin{center}
@@ -105,9 +282,10 @@ The convex surrogates for the 0-1 loss are displayed below:
 \end{enumerate}
 
 \hfill [Ans: a]
+\vspace{1.5em}
 
 \newpage
-\noindent 3. \textbf{Comprehension:} \\
+\noindent 11. \textbf{Comprehension:} \\
 Consider the following architecture of a neural network for a binary classification problem:
 
 \vspace{0.5em}
@@ -159,97 +337,105 @@ What is the activation function used in the first hidden layer?
 \hfill [Ans: a]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Apr 13 ET}}}
+\noindent{\Large \textsf{\textbf{2024 Apr 28 ET}}}
 \vspace{0.8em}
 
-\noindent 4. \textbf{(SA)} Consider a single-layer neural network comprising two neurons in the hidden layer. The parameters are given as below:
-\begin{align*}
-    w_1^{(1)} &= \frac{1}{2}, \quad w_2^{(1)} = \frac{1}{2} \\
-    w_1^{(2)} &= 1, \quad w_2^{(2)} = -1 \\
-    w^{\text{out}} &= [2 \quad -2]^T,
-\end{align*}
-where $w_i^{(j)}$ represents the weight associated with the $j^{\text{th}}$ neuron for the $i^{\text{th}}$ input feature. Suppose we are solving the regression problem, then determine the output of the neural network using ReLU as the activation function for the input $x = [1 \quad 3]^T$.
+\noindent 12. \textbf{(SA)} Consider a simple neural network with one hidden layer. The network has the following architecture: Input layer with 3 neurons. Hidden layer with 2 neurons, using the sigmoid activation function. Output layer with 1 neuron, using the linear activation function. The weights and biases for the network are as follows:
+\begin{itemize}[itemsep=0.3em]
+    \item \textbf{Hidden Layer:}
+    \begin{itemize}[itemsep=0.2em]
+        \item Neuron 1: Weights: $[0.5, -0.2, 0.8]$, Bias: $0.1$
+        \item Neuron 2: Weights: $[0.4, 0, 0.2]$, Bias: $-0.4$
+    \end{itemize}
+    \item \textbf{Output Layer:}
+    \begin{itemize}[itemsep=0.2em]
+        \item Neuron 1: Weights: $[0.2, 0.4]$, Bias: $-0.3$
+    \end{itemize}
+\end{itemize}
+Assume that the input values are $[0.6, 0.3, 0.8]$. Calculate output of Neuron 1 in hidden layer.
 
-\hfill [Ans: 4]
+\hfill [Ans: 0.70 to 0.80]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Aug 31 ET}}}
+\noindent{\Large \textsf{\textbf{Dec 2023 End Term}}}
 \vspace{0.8em}
 
-\noindent 5. \textbf{(MCQ)} Suppose we are solving a binary classification task using a neural network with the following architecture:
-\begin{itemize}[itemsep=0.2em]
-    \item Input: $x = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$
-    \item Hidden layer: 2 neurons (ReLU activation)
-    \item Output layer: 1 neuron (sigmoid activation)
-\end{itemize}
-The weight parameters of the network are given as:
-\[
-W^{(1)} = \begin{bmatrix} w_1^{(1)} & w_2^{(1)} \\ w_1^{(2)} & w_2^{(2)} \end{bmatrix} = \begin{bmatrix} 2 & -1 \\ 1 & 1 \end{bmatrix}, \quad W^{(\text{out})} = [w_1^{(\text{out})} \quad w_2^{(\text{out})}]^T = [1 \quad 2]^T,
-\]
-where $w_i^{(j)}$ represents the weight associated with the $j^{\text{th}}$ neuron for the $i^{\text{th}}$ input feature. What are the predicted probabilities?
-\begin{enumerate}[label=(\alph*)]
-    \item $P(\text{class } 1) = 0.119, \quad P(\text{class } 0) = 0.881$
-    \item $P(\text{class } 1) = 0.269, \quad P(\text{class } 0) = 0.731$
-    \item $P(\text{class } 1) = 0.731, \quad P(\text{class } 0) = 0.269$
-    \item $P(\text{class } 1) = 0.993, \quad P(\text{class } 0) = 0.007$
+\noindent 13. Consider a classification problems with labels $y \in \{+1, -1\}$. Suppose we want to use the Gradient Descent-based algorithms to find the parameters of a classification model that minimize the loss. Then, which of the following loss functions is (are) suitable. Note: $sign()$ denotes a sign function. (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $L(w) = \sum_i (w^T x_i - y_i)^2$
+    \item $L(w) = \sum_i (sign(w^T x_i) - y_i)$
+    \item $L(w) = \sum_i max(0, (1 - y_i w^T x_i))$
+    \item $L(w) = \sum_i max(0, y_i w^T x_i)$
 \end{enumerate}
+\hfill [Ans: a, c, d]
+\vspace{1.5em}
 
-\hfill [Ans: d]
+\noindent 14. Suppose we have a dataset with 100 samples. Each samples $x_i \in \mathbb{R}^{50}$. Suppose further we use a neural network model with three hidden layers. The first hidden layer contains 80 neurons. How many parameters does the first layer of neural networks have? Assume each neuron in the network has bias (a learnable parameter) associated with it
+\vspace{0.3em}
+
+\hfill [Ans: 4081]
+
+\noindent{\small\textit{Source note: 4081 is the official key; counting $50 \times 80$ weights plus 80 biases gives 4080.}}
+\vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Dec 18 ET}}}
+\noindent{\Large \textsf{\textbf{Sep 2023 End Term}}}
 \vspace{0.8em}
 
-\noindent 6. \textbf{Comprehension:} \\
-Consider the following neural network, which takes a single real-valued input $x$, passes it through two hidden ReLU units, and produces a scalar regression output. ReLU and the sigmoid activation is given by:
-\begin{align*}
-    \text{ReLU}(x) &= \max(0, x) \\
-    \sigma(x) &= \frac{1}{1 + e^{-x}}.
-\end{align*}
-The network structure is shown below:
+\noindent 15. You are working on a binary classification problem where you need to predict whether an email is spam (1) or not (0). You have trained a machine learning model that produces predicted probabilities for each email being spam. You have two different loss functions to consider: the 0-1 loss and the squared loss.
 
+\noindent You have a test dataset with the following true labels and predicted probabilities for a set of emails:
 \begin{center}
-    \includegraphics[width=0.48\textwidth]{w12_q6_diagram.png}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Email} & \textbf{True label} & \textbf{Predicted probability} \\
+\hline
+1 & 0 & 0.8 \\
+\hline
+2 & 1 & 0.2 \\
+\hline
+3 & 0 & 0.6 \\
+\hline
+4 & 1 & 0.9 \\
+\hline
+5 & 1 & 0.3 \\
+\hline
+\end{tabular}
 \end{center}
-
-\noindent Assume the following weights:
-\[
-w_1^{(1)} = 0.2, \quad w_1^{(2)} = -0.4, \quad w_1^{(\text{out})} = 1.0, \quad w_2^{(\text{out})} = -0.5.
-\]
-
-\noindent Based on the above data, answer the given subquestions.
-
-\vspace{0.8em}
-\noindent\textbf{(i)} \textbf{(SA)} For input $x = 0.5$, compute the regression output $\hat{y}$. Enter the answer correct to one decimal place.
-
-\hfill [Ans: 0.1]
-
-\vspace{1.2em}
-\noindent\textbf{(ii)} \textbf{(SA)} Suppose the target value for this input is $y = 1.2$. Compute the squared loss $L = (\hat{y} - y)^2$. Enter the answer correct to two decimal places.
-
-\hfill [Ans: 1.19 to 1.23]
+For the given data set if Predicted probability is greater than 0.5, the predicted label will be 1 and 0 otherwise. (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item The values of 0-1 loss function will be 3
+    \item The values of squared loss will be equals to 2.14
+    \item The values of 0-1 loss equals 4.
+    \item The values of squared loss will be equals to 3.14
+\end{enumerate}
+\hfill [Ans: b, c]
+\vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2026 May 06 ET}}}
+\noindent{\Large \textsf{\textbf{Apr 2023 End Term (FN)}}}
 \vspace{0.8em}
 
-\noindent 7. \textbf{(SA)} Consider a regression problem in which we use a neural network with the following architecture:
-\begin{itemize}[itemsep=0.2em]
-    \item Input layer has 5 neurons
-    \item Three hidden layers, each with 10 neurons
-    \item Output layer with one neuron
-\end{itemize}
-Find the total number of parameters in the network. Ignore the biases.
+\noindent 16. Consider the following architecture for a neural network:
+\begin{center}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Layer} & \textbf{Neurons} \\
+\hline
+Input & 10 \\
+\hline
+Hidden Layer-1 & 20 \\
+\hline
+Hidden layer-2 & 30 \\
+\hline
+Output layer & 1 \\
+\hline
+\end{tabular}
+\end{center}
+How many weights does this network have? Assume that there is no bias associated with any neuron.
+\vspace{0.3em}
 
-\hfill [Ans: 260]
-
-\vspace{1.8em}
-
-\noindent{\Large \textsf{\textbf{2026 Sep 13 ET}}}
-\vspace{0.8em}
-
-\noindent 8. \textbf{(SA)} You build a fully-connected feed-forward neural network for a classification task. The input is a 5-dimensional vector; the network has two hidden layers of 10 neurons each, followed by an output layer of 3 neurons. Every layer is densely (fully) connected to the next. Ignoring all bias terms, compute the total number of weight parameters in the network. (Enter $-1$ if it cannot be determined.)
-
-\hfill [Ans: 180]
+\hfill [Ans: 830]
+\vspace{1.5em}
 
 \end{document}
