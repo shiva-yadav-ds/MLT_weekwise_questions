@@ -323,7 +323,9 @@ Find the training error of the decision tree for the given dataset. Enter the an
     \item Decision trees are sensitive to small perturbations in the dataset and can result in different tree structures.
     \item Decision trees can handle both numerical and categorical features.
 \end{enumerate}
-\hfill [Ans: c, d]
+\hfill [Ans: b, c, d]
+
+\noindent{\small\textit{Source note: The original paper for this shift is not available. The key was corrected from (c), (d) to (b), (c), (d): at every node the split is chosen by comparing all features, so the order of the features in the dataset does not change the tree (except when two splits tie exactly). Option (a) is false because a tree that is too shallow underfits.}}
 
 \newpage
 \noindent{\Large \textsf{\textbf{2025 Aug 31 ET (FN)}}}
