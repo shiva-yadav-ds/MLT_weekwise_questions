@@ -21,7 +21,7 @@ if url.scheme != 'https' or not url.netloc or url.query or url.fragment:
 WEEKS = CONFIG['weeks']
 esc = html.escape
 HUB = {'@type': 'Organization', 'name': 'IITM Scholar Hub', 'url': 'https://iitm-scholar-hub.vercel.app/'}
-SUBJECT_LINKS = ['https://shiva-yadav-ds.github.io/WeekWise-BusinessAnalytics-Questions/', 'https://shiva-yadav-ds.github.io/MAD-2-WeekWise-Pyq/', 'https://shiva-yadav-ds.github.io/MLP-WeekWise-Pyqs/', 'https://shiva-yadav-ds.github.io/intro-dl-and-genai-WeekWise-Pyq/', 'https://shiva-yadav-ds.github.io/Mad-1-WeekWise-Pyqs/', 'https://shiva-yadav-ds.github.io/Java-WeekWise-Pyqs/', 'https://shiva-yadav-ds.github.io/System-Commands-WeekWise-Pyqs/', 'https://23f3004032.github.io/MLF/', 'https://drive.google.com/drive/folders/16rXtil7VPZmqKIHI9Njrr5WKjwjy8Cyd']
+SUBJECT_LINKS = ['https://shiva-yadav-ds.github.io/WeekWise-BusinessAnalytics-Questions/', 'https://shiva-yadav-ds.github.io/MAD-2-WeekWise-Pyq/', 'https://shiva-yadav-ds.github.io/MLP-WeekWise-Pyqs/', 'https://shiva-yadav-ds.github.io/intro-dl-and-genai-WeekWise-Pyq/', 'https://shiva-yadav-ds.github.io/Mad-1-WeekWise-Pyqs/', 'https://shiva-yadav-ds.github.io/Java-WeekWise-Pyqs/', 'https://shiva-yadav-ds.github.io/System-Commands-WeekWise-Pyqs/', 'https://shiva-yadav-ds.github.io/BDM-WeekWise-Pyqs/', 'https://23f3004032.github.io/MLF/', 'https://drive.google.com/drive/folders/16rXtil7VPZmqKIHI9Njrr5WKjwjy8Cyd']
 FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap'
 
 
