@@ -68,7 +68,7 @@ def head(title, description, path, graph, kind='website', extra=None):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="{FONTS}" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="{FONTS}"></noscript>
-  <link rel="stylesheet" href="styles.css?v=scholar-light-3">
+  <link rel="stylesheet" href="styles.css?v=scholar-light-4">
   {schema_script(graph, extra)}'''
 
 

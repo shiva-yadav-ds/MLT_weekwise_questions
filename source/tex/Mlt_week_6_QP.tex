@@ -41,10 +41,101 @@
 \end{center}
 \vspace{1em}
 
-\noindent{\Large \textsf{\textbf{2026 Sep 13 ET}}}
+\noindent{\Large \textsf{\textbf{2026 Dec 05 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 1. Consider the effect of each operation below on a model's bias and variance. Which of the following statements are correct? (MSQ)
+\noindent 1. Consider a training set of $n = 3$ points in $\mathbb{R}^2$. The data points are the columns of $X \in \mathbb{R}^{2 \times 3}$ and the labels are collected in $y$:
+\[
+X = \begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \end{bmatrix}, \qquad
+y = \begin{bmatrix} 2 \\ 1 \\ 3 \end{bmatrix}.
+\]
+A ridge regression model (with no bias term) is trained on this dataset with regularisation parameter $\lambda = 2$. Compute the sum of squared errors of the trained model on the training dataset. Do not use any constant factor such as $\frac{1}{2}$ in the calculation of SSE. Give your answer correct to two decimal places.
+
+\hfill [Ans: 2.37 to 2.39]
+\vspace{1.5em}
+
+\noindent 2. Consider a dataset $\{(x_1, y_1), \dots, (x_n, y_n)\}$ with $x_i \in \mathbb{R}^d$ and $n = 25$. Given $w$, the labels are conditionally independent with
+\[
+p(y_i \mid x_i, w) \propto \exp\left(-\frac{(y_i - w^\top x_i)^2}{6}\right), \qquad i = 1, \dots, n,
+\]
+and the prior on $w \in \mathbb{R}^d$ is
+\[
+p(w) \propto \exp\left(-\frac{\|w\|^2}{12}\right).
+\]
+Let $\hat{w}_{\text{MAP}}$ denote the MAP estimate of $w$. Separately, consider the regularised least-squares objective
+\[
+J(w) = \frac{1}{2n}\sum_{i=1}^{n}\left(w^\top x_i - y_i\right)^2 + \frac{\lambda}{2}\|w\|^2,
+\]
+where $\lambda > 0$ is a parameter. Find the value of $\lambda$ for which $\arg\min_w J(w) = \hat{w}_{\text{MAP}}$ for every dataset.
+
+\noindent Give your answer correct to two decimal places.
+
+\hfill [Ans: 0.01 to 0.03]
+\vspace{1.5em}
+
+\noindent 3. Let $X \in \mathbb{R}^{d \times n}$ be the data matrix (data points as columns) and $y \in \mathbb{R}^n$. Consider the following two optimisation problems.
+
+\noindent \textbf{Problem A:}
+\[
+\min_{w \in \mathbb{R}^d} \|X^\top w - y\|^2 + \lambda\|w\|^2, \qquad \lambda > 0.
+\]
+\textbf{Problem B:}
+\[
+\min_{w \in \mathbb{R}^d} \|X^\top w - y\|^2 \quad \text{subject to} \quad \|w\|^2 \leq \theta.
+\]
+\enlargethispage{-3\baselineskip}Which of the following statements are correct? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item For every $\lambda > 0$, there exists a $\theta$ (which depends on $\lambda$) such that the optimal solutions of Problems A and B coincide.
+    \item Increasing $\lambda$ never increases the norm of the optimal solution of Problem A.
+    \item For every $\theta > 0$, the optimal solution of Problem B lies on the boundary $\|w\|^2 = \theta$.
+    \item If the unconstrained least-squares solution lies inside the feasible region of Problem B, it is also an optimal solution of Problem B.
+\end{enumerate}
+\hfill [Ans: a, b, d]
+\vspace{1.5em}
+
+\noindent 4. Consider a dataset containing $n$ observations. To evaluate a single value of $\lambda$, a researcher performs $K$-fold cross-validation, where $K$ divides $n$. Which of the following statements are correct? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Each model is trained using $n\left(1 - \dfrac{1}{K}\right)$ observations.
+    \item Each observation is used exactly once for validation.
+    \item When $K = n$, $K$-fold cross-validation becomes leave-one-out cross-validation.
+    \item Increasing $K$ decreases the number of models trained.
+\end{enumerate}
+\hfill [Ans: a, b, c]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 Sep 13 ET (AN)}}}
+\vspace{0.8em}
+
+\noindent 5. Assume that for a certain linear regression problem involving 4 features, the following weight vectors all produce an equal mean squared error:
+\[
+w_1 = [3, 1, 2, 1], \quad w_2 = [1, 1, 1, 1], \quad w_3 = [2, 3, 1, 2], \quad w_4 = [1, 0, 2, 1].
+\]
+Which of the weight vectors is likely to be chosen by ridge regression?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $w_1$
+    \item $w_2$
+    \item $w_3$
+    \item $w_4$
+\end{enumerate}
+\hfill [Ans: b]
+\vspace{1.5em}
+
+\noindent 6. Suppose the true data-generating process is a polynomial of degree 2. You fit three models to the data: linear regression, polynomial regression of degree 2, and polynomial regression of degree 8. Which option correctly characterizes the bias and variance of each fitted model relative to the true model?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Linear: low bias, low variance; degree-2: low bias, high variance; degree-8: high bias, high variance.
+    \item Linear: high bias, high variance; degree-2: low bias, low variance; degree-8: high bias, low variance.
+    \item Linear: low bias, high variance; degree-2: high bias, low variance; degree-8: low bias, high variance.
+    \item Linear: high bias, low variance; degree-2: low bias, low variance; degree-8: low bias, high variance.
+\end{enumerate}
+\hfill [Ans: d]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 Sep 13 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 7. Consider the effect of each operation below on a model's bias and variance. Which of the following statements are correct? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item Regularising the weights in a linear/logistic regression model increases bias and decreases variance.
     \item Increasing the maximum depth of a decision tree increases bias and decreases variance.
@@ -54,7 +145,7 @@
 \hfill [Ans: a, c, d]
 \vspace{1.5em}
 
-\noindent 2. Consider one-dimensional ridge regression with no bias term. Given
+\noindent 8. Consider one-dimensional ridge regression with no bias term. Given
 \[
 \sum_i x_i^2 = 10 \quad \text{and} \quad \sum_i x_i y_i = 4,
 \]
@@ -64,10 +155,10 @@ with $\lambda = 10$, compute the optimal $w_{\text{ridge}}$. Note that $x_i$ is 
 \hfill [Ans: 0.19 to 0.21]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2026 Aug 14 Quiz 2}}}
+\noindent{\Large \textsf{\textbf{2026 Aug 16 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 3. Let the training data be $(x_i, y_i)_{i=1}^n$, where $x_i \in \mathbb{R}^d$ and $y_i \in \mathbb{R}$. Consider the ridge regression estimator defined, for a fixed $\lambda > 0$, as
+\noindent 9. Let the training data be $(x_i, y_i)_{i=1}^n$, where $x_i \in \mathbb{R}^d$ and $y_i \in \mathbb{R}$. Consider the ridge regression estimator defined, for a fixed $\lambda > 0$, as
 \[
 \widehat{w} = \arg\min_{w \in \mathbb{R}^d} \left[ \frac{1}{2} \sum_{i=1}^n (w^T x_i - y_i)^2 + \frac{\lambda}{2} \|w\|^2 \right].
 \]
@@ -90,10 +181,10 @@ For which value of $\lambda$ do the two optimization problems become identical? 
 \hfill [Ans: d]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2026 May 06 ET}}}
+\noindent{\Large \textsf{\textbf{2026 May 10 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 4. \textbf{(MSQ)} Consider a dataset consisting of $n$ datapoints $x_1, x_2, \dots, x_n$, where each $x_i \in \mathbb{R}^4$. Let the four features be denoted by $f_1, f_2, f_3$, and $f_4$.
+\noindent 10. \textbf{(MSQ)} Consider a dataset consisting of $n$ datapoints $x_1, x_2, \dots, x_n$, where each $x_i \in \mathbb{R}^4$. Let the four features be denoted by $f_1, f_2, f_3$, and $f_4$.
 Suppose the features satisfy the following linear relationship:
 \[
 f_3 = 2f_1 + 3f_4
@@ -111,10 +202,10 @@ That is, one of the features is an exact linear combination of others. A linear 
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2026 Apr 06 Quiz 2}}}
+\noindent{\Large \textsf{\textbf{2026 Apr 12 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 5. In Ridge Regression, the optimal weight vector is given by $\hat{w} = (XX^T + \lambda I)^{-1} Xy$. The regularization parameter $\lambda$ is determined using 5-fold cross-validation. The following table summarizes the average Training Error and Validation Error (Mean Squared Error) obtained for various values of $\lambda$:
+\noindent 11. In Ridge Regression, the optimal weight vector is given by $\hat{w} = (XX^T + \lambda I)^{-1} Xy$. The regularization parameter $\lambda$ is determined using 5-fold cross-validation. The following table summarizes the average Training Error and Validation Error (Mean Squared Error) obtained for various values of $\lambda$:
 \begin{center}
 \begin{tabular}{|c|c|c|}
 \hline
@@ -140,10 +231,10 @@ Based on the cross-validation results provided, what is the most appropriate cho
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Dec 18 ET}}}
+\noindent{\Large \textsf{\textbf{2025 Dec 21 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 6. In Bayesian linear regression, suppose the prior distribution over the weight vector is
+\noindent 12. In Bayesian linear regression, suppose the prior distribution over the weight vector is
 \[
 w \sim \mathcal{N}(0, \alpha^{-1} I).
 \]
@@ -157,10 +248,10 @@ Which of the following optimization problems is equivalent to finding the Maximu
 \hfill [Ans: c]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Sep Term Quiz 2}}}
+\noindent{\Large \textsf{\textbf{2025 Nov 23 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 7. Suppose we observe data sampled from the model $y \sim \mathcal{N}(w^T x, \sigma^2)$. Since $w$ is unknown, we would like to estimate it using linear regression. Adding priors to the parameter $w$, i.e. $w_j \sim \mathcal{N}(0, \lambda^2)$ is equivalent to adding a $L_2$ penalty on the parameters in the objective function defined by the log-likelihood.
+\noindent 13. Suppose we observe data sampled from the model $y \sim \mathcal{N}(w^T x, \sigma^2)$. Since $w$ is unknown, we would like to estimate it using linear regression. Adding priors to the parameter $w$, i.e. $w_j \sim \mathcal{N}(0, \lambda^2)$ is equivalent to adding a $L_2$ penalty on the parameters in the objective function defined by the log-likelihood.
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item True
     \item False
@@ -168,7 +259,7 @@ Which of the following optimization problems is equivalent to finding the Maximu
 \hfill [Ans: a]
 \vspace{1.5em}
 
-\noindent 8. Consider four regression models (A, B, C, and D) fitted on the same dataset using Ridge or Lasso regression with different regularization parameters. Match each model with its corresponding regularization description given below.
+\noindent 14. Consider four regression models (A, B, C, and D) fitted on the same dataset using Ridge or Lasso regression with different regularization parameters. Match each model with its corresponding regularization description given below.
 
 \noindent\textbf{Models:}
 \begin{enumerate}[label=\Alph*., itemsep=1pt, topsep=2pt]
@@ -195,10 +286,10 @@ Which of the following correctly matches the models with their effects?
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Aug 31 ET}}}
+\noindent{\Large \textsf{\textbf{2025 Aug 31 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 9. \textbf{Comprehension:} \\
+\noindent 15. \textbf{Comprehension:} \\
 Consider a linear regression problem with design matrix $X \in \mathbb{R}^{d \times n}$ and target vector $Y \in \mathbb{R}^{n \times 1}$, where $n$ is the number of data points and $d$ is the number of features. Let $w \in \mathbb{R}^{d \times 1}$ denote the vector of regression coefficients:
 \[
 X = \begin{bmatrix} 2 & 0 \\ 1 & 1 \end{bmatrix}, \quad Y = \begin{bmatrix} 1 \\ 3 \end{bmatrix}.
@@ -230,7 +321,7 @@ Based on the above data, answer the given subquestions.
 \noindent{\Large \textsf{\textbf{2025 Aug 31 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 10. \textbf{Comprehension:} \\
+\noindent 16. \textbf{Comprehension:} \\
 Consider a linear regression problem with design matrix $X \in \mathbb{R}^{d \times n}$ and target vector $Y \in \mathbb{R}^{n \times 1}$, where $n$ is the number of data points and $d$ is the number of features. Let $w \in \mathbb{R}^{d \times 1}$ denote the vector of regression coefficients.
 \[
 X = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}, \quad Y = \begin{bmatrix} 5 \\ 6 \end{bmatrix}.
@@ -261,7 +352,7 @@ Based on the above data, answer the given subquestions.
 \noindent{\Large \textsf{\textbf{2025 Aug 03 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 11. In the Bayesian modeling for linear regression, we assume $y \mid x \sim \text{Normal}(w^T x, \sigma^2 I)$ and $w \sim \text{Normal}(0, \gamma^2 I)$. Under this setup, the maximum aposteriori (MAP) estimator of the weights $\hat{w}_{\text{MAP}}$ is given by:
+\noindent 17. In the Bayesian modeling for linear regression, we assume $y \mid x \sim \text{Normal}(w^T x, \sigma^2 I)$ and $w \sim \text{Normal}(0, \gamma^2 I)$. Under this setup, the maximum aposteriori (MAP) estimator of the weights $\hat{w}_{\text{MAP}}$ is given by:
 \[
 \hat{w}_{\text{MAP}} = \arg\min_w \left\{ \|y - X^T w\|^2 + \lambda \|w\|^2 \right\}.
 \]
@@ -276,7 +367,7 @@ Using the given information, find the expression for the regularization paramete
 \hfill [Ans: c]
 \vspace{1em}
 
-\noindent 12. You are evaluating the performance of a linear regression model using different hyperparameter settings (learning rate and number of iterations). Below are the results:
+\noindent 18. You are evaluating the performance of a linear regression model using different hyperparameter settings (learning rate and number of iterations). Below are the results:
 \begin{center}
 \begin{tabular}{|c|c|c|c|c|}
 \hline
@@ -299,7 +390,7 @@ Which hyperparameter setting would you choose based on the training and validati
 \hfill [Ans: b]
 \vspace{1em}
 
-\noindent 13. Consider the linear regression model $y = w^T x + \epsilon$, where $\epsilon \sim \mathcal{N}(0, \sigma^2)$. \\
+\noindent 19. Consider the linear regression model $y = w^T x + \epsilon$, where $\epsilon \sim \mathcal{N}(0, \sigma^2)$. \\
 \textbf{Note:} Here $\hat{w}_{\text{MLE}}$ is the Maximum Likelihood Estimator (MLE) of $w$, $\hat{w}_{\text{MAP}}$ is the Maximum A Posteriori (MAP) estimator of $w$, and $\mathbb{E}(\|\hat{w} - w\|^2)$ is the Mean Squared Error (MSE) between an estimator $\hat{w}$ and the true parameter $w$. \\
 Which of the following statements is/are true?
 \begin{enumerate}[label=(\alph*), itemsep=1pt, topsep=2pt]
@@ -311,10 +402,10 @@ Which of the following statements is/are true?
 \hfill [Ans: c]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Apr 13 ET}}}
+\noindent{\Large \textsf{\textbf{2025 Apr 13 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 14. What is the role of the regularization term in ridge regression?
+\noindent 20. What is the role of the regularization term in ridge regression?
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item It ensures that the dataset is normally distributed.
     \item It penalizes large coefficients to reduce overfitting.
@@ -324,7 +415,7 @@ Which of the following statements is/are true?
 \hfill [Ans: b]
 \vspace{1.5em}
 
-\noindent 15. Consider that the three weight vectors $w_1, w_2,$ and $w_3$ are learned for a four-dimensional dataset using a linear regression model or regularized linear regression model (Not in any particular order).
+\noindent 21. Consider that the three weight vectors $w_1, w_2,$ and $w_3$ are learned for a four-dimensional dataset using a linear regression model or regularized linear regression model (Not in any particular order).
 \begin{align*}
 w_1 &= [-0.41 \quad 0.26 \quad 0.54 \quad 0.17]^T \\
 w_2 &= [-0.81 \quad 0.89 \quad 0.93 \quad 0.52]^T \\
@@ -340,7 +431,7 @@ Select the most appropriate match for these weight vectors.
 \hfill [Ans: b]
 \vspace{1.5em}
 
-\noindent 16. A set of data points is generated by the following process:
+\noindent 22. A set of data points is generated by the following process:
 \[
 y_i = w_0 + w_1 x_i + w_2 x_i^2 + w_3 x_i^3 + \epsilon, \quad \text{where } \epsilon \text{ is a Gaussian noise.}
 \]
@@ -360,7 +451,7 @@ For a fixed number of training examples, select the correct options from the fol
 \noindent{\Large \textsf{\textbf{2025 Apr 13 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 17. Consider the following three weight vectors obtained by minimizing the ridge regression objective with penalty parameters $\lambda = 0.1, 10, 50$.
+\noindent 23. Consider the following three weight vectors obtained by minimizing the ridge regression objective with penalty parameters $\lambda = 0.1, 10, 50$.
 \begin{align*}
 \theta_1 &= [0.5 \quad 0.56 \quad 2.5]^T \\
 \theta_2 &= [0.05 \quad 0.1 \quad 1.23]^T \\
@@ -375,7 +466,7 @@ Select the most appropriate match for each weight vector corresponding to penalt
 \hfill [Ans: c]
 \vspace{1.5em}
 
-\noindent 18. \textbf{(MSQ)} What is the effect of increasing the regularization parameter $\lambda$ in Lasso regression?
+\noindent 24. \textbf{(MSQ)} What is the effect of increasing the regularization parameter $\lambda$ in Lasso regression?
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item It penalizes large coefficients to reduce overfitting.
     \item It shrinks the coefficients but does not set them to zero.
@@ -389,7 +480,7 @@ Select the most appropriate match for each weight vector corresponding to penalt
 \noindent{\Large \textsf{\textbf{2025 Mar 16 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 19. Below is the constrained version of the ridge regression optimization problem:
+\noindent 25. Below is the constrained version of the ridge regression optimization problem:
 \[
 \min_{w \in \mathbb{R}^d} \sum_{i=1}^n (w^T x_i - y_i)^2
 \]
@@ -413,7 +504,7 @@ If $\theta = 10$, which of the following weight vectors will be selected as the 
 \hfill [Ans: c]
 \vspace{1.5em}
 
-\noindent 20. Let $\hat{w}_R$ and $\hat{w}$ be the ridge coefficient estimate and the least squares estimate, respectively, of the linear regression problem. Which of the following holds true? (MSQ)
+\noindent 26. Let $\hat{w}_R$ and $\hat{w}$ be the ridge coefficient estimate and the least squares estimate, respectively, of the linear regression problem. Which of the following holds true? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=4pt, topsep=3pt]
     \item For $\lambda = 0, \quad \frac{\|\hat{w}_R\|^2}{\|\hat{w}\|^2} = 1$
     \item For $\lambda = 0, \quad \frac{\|\hat{w}_R\|^2}{\|\hat{w}\|^2} = 0$
@@ -423,10 +514,10 @@ If $\theta = 10$, which of the following weight vectors will be selected as the 
 \hfill [Ans: a, c]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2024 Dec 22 ET}}}
+\noindent{\Large \textsf{\textbf{2024 Dec 22 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 21. Is the following statement true or false? For a fixed size of the training and the test set, increasing the complexity of the model always leads to an increment in the test error.
+\noindent 27. Is the following statement true or false? For a fixed size of the training and the test set, increasing the complexity of the model always leads to an increment in the test error.
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item TRUE
     \item FALSE
@@ -434,7 +525,7 @@ If $\theta = 10$, which of the following weight vectors will be selected as the 
 \hfill [Ans: b]
 \vspace{1em}
 
-\noindent 22. Consider a supervised ML problem where a model is trained using a training dataset, and its performance is evaluated on both the training and validation datasets. During training, the model's loss is plotted over time for both the datasets. Assume that the loss $L(t)$ is decreasing as the model learns. \\
+\noindent 28. Consider a supervised ML problem where a model is trained using a training dataset, and its performance is evaluated on both the training and validation datasets. During training, the model's loss is plotted over time for both the datasets. Assume that the loss $L(t)$ is decreasing as the model learns. \\
 The following graph shows two curves, Curve (A) and Curve (B), representing the loss for the training and validation datasets, respectively:
 
 \begin{center}
@@ -455,7 +546,7 @@ The following graph shows two curves, Curve (A) and Curve (B), representing the 
 \noindent{\Large \textsf{\textbf{2024 Dec 01 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 23. \textbf{Comprehension:} \\
+\noindent 29. \textbf{Comprehension:} \\
 Consider the following linear regression model
 \[
 y_i \mid x_i = w^T x_i + \epsilon_i,
@@ -488,10 +579,24 @@ Based on the above data, answer the given subquestions.
 \end{enumerate}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2024 Sep 01 ET}}}
+\noindent{\Large \textsf{\textbf{2024 Sep 01 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 24. Consider a regression problem that has a training and test dataset. Ridge regression is applied on the problem for various values of $\lambda$. The training and test loss are plotted against some function of $\lambda$, which we call $f(\lambda)$. Note that the continuous curves are obtained by connecting the points using a smooth curve. What is the most appropriate choice of $f(\lambda)$? Recall that the regularized loss is the sum of the SSE and the regularization term. Note that SSE is the sum of squared errors.
+\noindent 30. Consider a dataset for a regression problem. Ridge regression is applied on the problem for various values of $\lambda$. A value of $\lambda = 0.1$ is obtained as the best choice after cross validation. Select the most appropriate answer.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\lambda = 10^{-4}$ results in overfitting, $\lambda = 10^2$ results in underfitting
+    \item $\lambda = 10^{-4}$ results in underfitting, $\lambda = 10^2$ results in overfitting
+    \item Both $\lambda = 10^{-4}$ and $\lambda = 10^2$ result in underfitting
+    \item Both $\lambda = 10^{-4}$ and $\lambda = 10^2$ result in overfitting
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Sep 01 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 31. Consider a regression problem that has a training and test dataset. Ridge regression is applied on the problem for various values of $\lambda$. The training and test loss are plotted against some function of $\lambda$, which we call $f(\lambda)$. Note that the continuous curves are obtained by connecting the points using a smooth curve. What is the most appropriate choice of $f(\lambda)$? Recall that the regularized loss is the sum of the SSE and the regularization term. Note that SSE is the sum of squared errors.
 
 \begin{center}
     \includegraphics[width=0.45\textwidth]{w6_q6_plot.png}
@@ -510,7 +615,7 @@ Based on the above data, answer the given subquestions.
 \noindent{\Large \textsf{\textbf{2024 Aug 04 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 25. \textbf{Comprehension:} \\
+\noindent 32. \textbf{Comprehension:} \\
 A dataset for ridge regression has 1000 data-points. $k$-fold cross validation is performed to estimate the value of $\lambda$ in ridge regression with $k = 4$. For a given value of $\lambda$: \\
 Based on the above data, answer the given subquestions.
 \vspace{0.5em}
@@ -529,7 +634,7 @@ Based on the above data, answer the given subquestions.
 \vspace{1.5em}
 
 \newpage
-\noindent 26. \textbf{Comprehension:} \\
+\noindent 33. \textbf{Comprehension:} \\
 Consider the following image of the parameter space in a regression problem with regularization. $f$ is the sum of squared errors (SSE) and $\lambda$ is the regularization parameter. The weight vector is $\mathbf{w} = [w_1 \quad w_2]^T$. The contours of $f$ and the regularization term in the loss are displayed below:
 
 \begin{center}
@@ -577,10 +682,10 @@ Consider the following image of the parameter space in a regression problem with
 \end{enumerate}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2024 Apr 28 ET}}}
+\noindent{\Large \textsf{\textbf{2024 Apr 28 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 27. Consider the following two models fitted on a one-dimensional dataset:
+\noindent 34. Consider the following two models fitted on a one-dimensional dataset:
 \begin{align*}
 \text{Model 1: } & \quad \hat{y} = w_0 + w_1 x \\
 \text{Model 2: } & \quad \hat{y} = w_1 x^2 + w_2 x + w_3
@@ -599,7 +704,7 @@ If both models are trained on the same one-dimensional dataset and evaluated on 
 \noindent{\Large \textsf{\textbf{2024 Apr 28 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 28. Consider the following two models fitted on a one-dimensional dataset:
+\noindent 35. Consider the following two models fitted on a one-dimensional dataset:
 \begin{align*}
 \text{Model 1: } & \quad \hat{y} = w_0 + w_1 x \\
 \text{Model 2: } & \quad \hat{y} = w_1 x^2 + w_2 x + w_3
@@ -618,7 +723,7 @@ If both models are trained on the same one-dimensional dataset and evaluated on 
 \noindent{\Large \textsf{\textbf{2024 Mar 24 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 29. \textbf{Comprehension:} \\
+\noindent 36. \textbf{Comprehension:} \\
 Consider a regression problem where you are tasked with predicting the sale prices of houses based on their square footage. You decide to experiment with two different models:
 \begin{align*}
 \text{Model } P : & \quad \hat{y}_i = w_0 + w_1 x \\
@@ -648,7 +753,7 @@ The training dataset consists of information on 200 houses, and you use the mode
 \end{enumerate}
 \vspace{1.5em}
 
-\noindent 30. Given a design matrix $X \in \mathbb{R}^{d \times n}$ and a target vector $Y \in \mathbb{R}^{n \times 1}$, where $d$ represents the number of features, $n$ represents the number of data points, and the data is defined as:
+\noindent 37. Given a design matrix $X \in \mathbb{R}^{d \times n}$ and a target vector $Y \in \mathbb{R}^{n \times 1}$, where $d$ represents the number of features, $n$ represents the number of data points, and the data is defined as:
 \[
 X = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}
 \]
@@ -666,10 +771,67 @@ Calculate the coefficients $\beta$ for Ridge regression with $\lambda = 1$.
 \hfill [Ans: c]
 
 \newpage
-\noindent{\Large \textsf{\textbf{Dec 2023 End Term}}}
+\noindent{\Large \textsf{\textbf{2023 Dec 24 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 31. Consider a Ridge Regression scenario where the feature vector $\mathbf{x}$ is given by $\mathbf{x} = [x_1, x_2, x_3, x_4]$, and the weight vector is determined using the formula:
+\noindent 38. \textbf{Comprehension:}
+
+\noindent Consider the following dataset with 3 features and 5 data points:
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Feat}$_1$ & \textbf{Feat}$_2$ & \textbf{Feat}$_3$ & $Y$ \\
+\hline
+1 & 2 & 3 & 10.5 \\
+2 & 3 & 1 & $d1$ \\
+3 & 1 & 2 & 9.5 \\
+4 & 4 & 5 & $d2$ \\
+5 & 5 & 4 & $d3$ \\
+\hline
+\end{tabular}
+
+\vspace{0.3em}
+$(d_1, d_2, d_3 \in \mathbb{R})$
+\end{center}
+You decide to train a linear regression model on this dataset. After training, you obtain the following weight vector
+\[
+\mathbf{w} = \begin{bmatrix} 1.2 \\ 0.5 \\ 2.5 \end{bmatrix}
+\]
+Now, you decide to introduce L2 regularization to your model. You train the model again with a regularization parameter ($\lambda$) set to 0.5. The new regularized weight vector is:
+\[
+\mathbf{w}_{\text{regularized}} = \begin{bmatrix} 0.9 \\ 0.4 \\ 1.5 \end{bmatrix}
+\]
+Based on the above data, answer the given subquestions.
+
+\vspace{0.5em}
+\noindent (i) Based on the given data, using the regularized model, predict the target variable ($Y$) for the following data point.
+\[
+x_{\text{new}} : \begin{bmatrix} 2 \\ 4 \\ 3 \end{bmatrix}
+\]
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item 7.9
+    \item 12.2
+    \item 11.9
+    \item None of these
+\end{enumerate}
+\hfill [Ans: a]
+
+\vspace{0.5em}
+\noindent (ii) If you further reduce the regularization parameter ($\lambda$) to zero. What would be the new prediction for the target variable?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item 7.9
+    \item 12.2
+    \item 11.9
+    \item None of these
+\end{enumerate}
+\hfill [Ans: c]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2023 Dec 24 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 39. Consider a Ridge Regression scenario where the feature vector $\mathbf{x}$ is given by $\mathbf{x} = [x_1, x_2, x_3, x_4]$, and the weight vector is determined using the formula:
 \[
 \mathbf{w}_\lambda = \left(\mathbf{X}^T\mathbf{X} + \lambda \mathbf{I}\right)^{-1} \mathbf{X}^T\mathbf{y}
 \]
@@ -683,7 +845,7 @@ Here, $\mathbf{X}$ is the design matrix, $\mathbf{y}$ is the target vector, and 
 \hfill [Ans: d]
 \vspace{1.5em}
 
-\noindent 32. We have trained four models in the same dataset with different hyperparameters. In the following table, we have recorded the training and testing errors for each of the models.
+\noindent 40. We have trained four models in the same dataset with different hyperparameters. In the following table, we have recorded the training and testing errors for each of the models.
 \begin{center}
 \begin{tabular}{|c|c|c|}
 \hline
@@ -707,10 +869,10 @@ Based on the above information, which of the following statement(s) is/are corre
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2023 Sep Term Quiz 2}}}
+\noindent{\Large \textsf{\textbf{2023 Dec 03 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 33. In a Ridge regression scenario with the following dataset:
+\noindent 41. In a Ridge regression scenario with the following dataset:
 \[
 X = \begin{bmatrix} -2 & 3 & 4 \end{bmatrix}
 \]
@@ -728,7 +890,7 @@ The regularization parameter is set at $\lambda = 3$. Calculate the ratio of the
 \hfill [Ans: a]
 \vspace{1.5em}
 
-\noindent 34. Which of the following is/are the primary advantages of using L1 regularization (MSQ)
+\noindent 42. Which of the following is/are the primary advantages of using L1 regularization (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item L1 regularization reduces the risk of overfitting.
     \item L1 regularization tends to produce sparse models.
@@ -738,7 +900,7 @@ The regularization parameter is set at $\lambda = 3$. Calculate the ratio of the
 \hfill [Ans: a, b]
 \vspace{1.5em}
 
-\noindent 35. Consider that the three weight vectors $\mathbf{w}_1, \mathbf{w}_2$, and $\mathbf{w}_3$ are learned for an eight-dimensional dataset using different regression models (Not in any particular order).
+\noindent 43. Consider that the three weight vectors $\mathbf{w}_1, \mathbf{w}_2$, and $\mathbf{w}_3$ are learned for an eight-dimensional dataset using different regression models (Not in any particular order).
 \begin{align*}
 \mathbf{w}_1 &= [0.32, -0.12, 0, 0.42, -0.18, -0.05, 0.2, -0.09] \\
 \mathbf{w}_2 &= [0.25, -0.08, 0.38, -0.22, 0.14, -0.31, 0.19, -0.12] \\
@@ -754,7 +916,7 @@ Select the most appropriate match for these weight vectors.
 \hfill [Ans: a]
 \vspace{1.5em}
 
-\noindent 36. Given a design matrix $X \in \mathbb{R}^{d \times n}$ and a target vector $Y \in \mathbb{R}^{n \times 1}$, where $d$ represents the number of features, $n$ represents the number of data points, and the data is defined as:
+\noindent 44. Given a design matrix $X \in \mathbb{R}^{d \times n}$ and a target vector $Y \in \mathbb{R}^{n \times 1}$, where $d$ represents the number of features, $n$ represents the number of data points, and the data is defined as:
 \[
 X = \begin{bmatrix} 2 & 3 \\ 4 & 1 \end{bmatrix}
 \]
@@ -775,10 +937,30 @@ Calculate the coefficients $\beta$ for Ridge regression with $\lambda = 2$.
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Sep 2023 End Term}}}
+\noindent{\Large \textsf{\textbf{2023 Sep 03 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 37. Which of the following statements is/are true? (MSQ)
+\noindent 45. Assuming that in the constrained version of ridge regression optimization problem, following are the weight vectors to be considered, along with the mean squared error (MSE) produced by each:
+
+\noindent $w_1 = [2, 2, 3, 1]$, MSE = 25 \\
+$w_2 = [1, 1, 3, 1]$, MSE = 35 \\
+$w_3 = [3, 2, 4, 1]$, MSE = 15
+
+\noindent In ridge regression we want to find $w$ that minimizes $\text{MSE} + \|w\|^2$. So according to the given data, which of the above weight vectors will be selected as solution for ridge regression?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $w_1$
+    \item $w_2$
+    \item $w_3$
+    \item Any of $w_1$ $w_2$ or $w_3$ can be the solution.
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2023 Sep 03 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 46. Which of the following statements is/are true? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item Ridge regression and Lasso regression both puts a limit on the length of weight vector.
     \item Ridge regression puts limit on length of the weight vector but LASSO regression does not put a limit on weight vector length.
@@ -789,10 +971,10 @@ Calculate the coefficients $\beta$ for Ridge regression with $\lambda = 2$.
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2023 May Term Quiz 2}}}
+\noindent{\Large \textsf{\textbf{2023 Aug 06 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 38. Which of the following statements is/are true regarding solution of Ridge regression problem? (MSQ)
+\noindent 47. Which of the following statements is/are true regarding solution of Ridge regression problem? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item If there are multiple $w$ solutions for minimizing mean square error, then $w_R$ will be the one with least norm.
     \item If there are multiple $w$ solutions for minimizing mean square error, then $w_R$ will be the one with highest norm.
@@ -802,13 +984,13 @@ Calculate the coefficients $\beta$ for Ridge regression with $\lambda = 2$.
 \hfill [Ans: a, c]
 \vspace{1.5em}
 
-\noindent 39. Consider a ridge regression model with the loss $L(\mathbf{w}) = \|X^T\mathbf{w} - \mathbf{y}\|^2 + \lambda\|\mathbf{w}\|^2$ is trained on a given dataset with $\lambda = 0.1, 0, 1, 10, 100$. Which of the following value of $\lambda$ is more likely to underfit the model?
+\noindent 48. Consider a ridge regression model with the loss $L(\mathbf{w}) = \|X^T\mathbf{w} - \mathbf{y}\|^2 + \lambda\|\mathbf{w}\|^2$ is trained on a given dataset with $\lambda = 0.1, 0, 1, 10, 100$. Which of the following value of $\lambda$ is more likely to underfit the model?
 \vspace{0.3em}
 
 \hfill [Ans: 100]
 \vspace{1.5em}
 
-\noindent 40. Consider the following data set:
+\noindent 49. Consider the following data set:
 \[
 X = [8, 6, 10]
 \]
@@ -821,10 +1003,22 @@ Assuming a ridge penalty $\lambda = 100$, what will be the value of $\dfrac{\hat
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Apr 2023 End Term (FN)}}}
+\noindent{\Large \textsf{\textbf{2023 Apr 30 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 41. In regularized linear regression, what is a common issue that can occur when the regularization parameter $\lambda$ is set too low?
+\noindent 50. In LASSO, a higher value of the regularization parameter $\lambda$ leads to more sparse weights.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item TRUE
+    \item FALSE
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2023 Apr 30 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 51. In regularized linear regression, what is a common issue that can occur when the regularization parameter $\lambda$ is set too low?
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item Overfitting
     \item Underfitting
@@ -832,7 +1026,7 @@ Assuming a ridge penalty $\lambda = 100$, what will be the value of $\dfrac{\hat
 \hfill [Ans: a]
 \vspace{1.5em}
 
-\noindent 42. Consider a supervised ML problem that has a training dataset and a validation dataset. A ML model is being trained on the training dataset using gradient descent and its performance is monitored on the validation dataset. The loss function $L(t)$ at time step $t$ is plotted against $t$.
+\noindent 52. Consider a supervised ML problem that has a training dataset and a validation dataset. A ML model is being trained on the training dataset using gradient descent and its performance is monitored on the validation dataset. The loss function $L(t)$ at time step $t$ is plotted against $t$.
 \begin{center}
     \includegraphics[width=0.45\textwidth]{w6_apr23et_loss.png}
 \end{center}
@@ -850,7 +1044,7 @@ One of these curves corresponds to the model's loss on the training dataset and 
 \noindent{\Large \textsf{\textbf{2023 Jan Term Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 43. Consider that the three weight vectors $\mathbf{w}_1, \mathbf{w}_2$, and $\mathbf{w}_3$ are learned for a six-dimensional dataset using a linear regression model or regularized linear regression model (Not in any particular order).
+\noindent 53. Consider that the three weight vectors $\mathbf{w}_1, \mathbf{w}_2$, and $\mathbf{w}_3$ are learned for a six-dimensional dataset using a linear regression model or regularized linear regression model (Not in any particular order).
 \begin{align*}
 \mathbf{w}_1 &= [0.5, 0, 0.25, 0, 0, -0.14] \\
 \mathbf{w}_2 &= [0.8, -0.23, 0.45, 0.2, 0.31, -0.54] \\
@@ -866,7 +1060,7 @@ Select the most appropriate match for these weight vectors.
 \hfill [Ans: d]
 \vspace{1.5em}
 
-\noindent 44. Consider the following statement:
+\noindent 54. Consider the following statement:
 
 \noindent MAP estimate for linear regression weights $w$ is equivalent to ridge regression.
 

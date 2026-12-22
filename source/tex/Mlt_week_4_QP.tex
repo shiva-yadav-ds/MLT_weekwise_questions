@@ -41,7 +41,7 @@
 \end{center}
 \vspace{1em}
 
-\noindent{\Large \textsf{\textbf{Sep 2026 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2026 Nov 15 Quiz 1}}}
 \vspace{0.8em}
 
 \noindent 1. A GMM has $\pi_1 = \pi_2 = 0.5$, $\mu_1 = \mu_2 = 0$, $\sigma_1^2 = 1$ and $\sigma_2^2 = 9$.
@@ -66,10 +66,24 @@ Five i.i.d. observations of $X$ are recorded, and their sum is $\sum_{i=1}^{5} x
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Jul 2026 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2026 Sep 13 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 4. Let $f : \mathbb{R} \to \mathbb{R}$ be a convex function. Which of the following choices of $(\lambda_1, \lambda_2, \lambda_3)$ \textbf{guarantee} that
+\noindent 4. Suppose $X_1, \dots, X_n$ are i.i.d. samples from the uniform distribution $U(0, \theta)$ with unknown parameter $\theta > 0$. Which of the following is the maximum-likelihood estimate of $\theta$?
+\begin{enumerate}[label=(\alph*), itemsep=3pt, topsep=3pt]
+    \item $\hat{\theta} = \max\limits_i X_i$
+    \item $\hat{\theta} = \dfrac{1}{n}\displaystyle\sum_i X_i$
+    \item $\hat{\theta} = 2 \cdot \dfrac{1}{n}\displaystyle\sum_i X_i$
+    \item $\hat{\theta} = \min\limits_i X_i$
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 Jul 19 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 5. Let $f : \mathbb{R} \to \mathbb{R}$ be a convex function. Which of the following choices of $(\lambda_1, \lambda_2, \lambda_3)$ \textbf{guarantee} that
 \[
 f(\lambda_1 a_1 + \lambda_2 a_2 + \lambda_3 a_3) \le \lambda_1 f(a_1) + \lambda_2 f(a_2) + \lambda_3 f(a_3)
 \]
@@ -84,7 +98,7 @@ holds for \textit{every} convex function $f$ and \textit{every} $a_1, a_2, a_3 \
 \hfill [Ans: b, e]
 \vspace{1.5em}
 
-\noindent 5. Consider a GMM with $K$ components. During the E-step for a single data point $x$, you are given only the following two quantities for the first component:
+\noindent 6. Consider a GMM with $K$ components. During the E-step for a single data point $x$, you are given only the following two quantities for the first component:
 \[
 \pi_1 = 0.2 \quad \text{and} \quad \gamma_1 = P(z = 1 \mid x) = 0.8,
 \]
@@ -104,7 +118,7 @@ which of the following quantities can be uniquely determined as exact numerical 
 \hfill [Ans: b, c, d]
 \vspace{1.5em}
 
-\noindent 6. Consider a two-component Gaussian Mixture Model (GMM) with mixing weights $\pi_1$ and $\pi_2$. For a particular observation $x_i$, the component conditional densities satisfy
+\noindent 7. Consider a two-component Gaussian Mixture Model (GMM) with mixing weights $\pi_1$ and $\pi_2$. For a particular observation $x_i$, the component conditional densities satisfy
 \[
 f(x_i \mid z_i = 1) = 3 f(x_i \mid z_i = 2).
 \]
@@ -114,10 +128,21 @@ During the E-step of the EM algorithm, the posterior responsibility of component
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2026 May 06 ET}}}
+\noindent{\Large \textsf{\textbf{2026 May 10 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 7. A coin is flipped 100 times, and it lands on heads 60 times. You use a $\text{Beta}(10, 40)$ prior to estimate the true probability of heads. Given these observations, calculate the posterior mean of the probability of heads. Enter the answer correct to three decimal places.
+\noindent 8. In the context of Bayesian estimation, consider a dataset $D$ having twenty points, fifteen of which are 1 and the rest are 0. We assume that a Bernoulli distribution with parameter $p$ generates the data. The prior for $p$ is assumed to be Beta$(3, 2)$. Find a point-estimate for the parameter $p$ using the expected value of the posterior. Enter your answer correct to two decimal places.
+
+\noindent \textbf{Note:} Recall that the expected value of a random variable following Beta$(\alpha, \beta)$ is given by $\dfrac{\alpha}{\alpha + \beta}$.
+
+\hfill [Ans: 0.71 to 0.73]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 May 10 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 9. A coin is flipped 100 times, and it lands on heads 60 times. You use a $\text{Beta}(10, 40)$ prior to estimate the true probability of heads. Given these observations, calculate the posterior mean of the probability of heads. Enter the answer correct to three decimal places.
 
 \noindent Note:
 \begin{itemize}[itemsep=2pt, topsep=2pt]
@@ -129,10 +154,10 @@ During the E-step of the EM algorithm, the posterior responsibility of component
 \hfill [Ans: 0.44 to 0.49]
 
 \newpage
-\noindent{\Large \textsf{\textbf{Mar 2026 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2026 Mar 15 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 8. \textbf{Comprehension:} \\
+\noindent 10. \textbf{Comprehension:} \\
 Let $X_1, X_2, \dots, X_n$ be i.i.d. observations from the mixture distribution
 \[
 f(x \mid \theta) = \theta f_1(x) + (1-\theta) f_2(x), \qquad 0 < \theta < 1
@@ -181,10 +206,10 @@ Based on the above data, answer the given subquestions.
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Dec 18 ET}}}
+\noindent{\Large \textsf{\textbf{2025 Dec 21 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 9. Suppose we have a $\text{Uniform}(1, 10)$ prior for the parameter $\theta$. Then, the value of the maximum likelihood estimate (MLE) is equal to the value of the maximum a posteriori (MAP) estimate.
+\noindent 11. Suppose we have a $\text{Uniform}(1, 10)$ prior for the parameter $\theta$. Then, the value of the maximum likelihood estimate (MLE) is equal to the value of the maximum a posteriori (MAP) estimate.
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item True
     \item False
@@ -193,10 +218,10 @@ Based on the above data, answer the given subquestions.
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Dec 18 ET (FN)}}}
+\noindent{\Large \textsf{\textbf{2025 Dec 21 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 10. Suppose you toss a coin 100 times and observe $n = 47$ heads. Let $\theta$ denote the probability of heads on each flip. Assume the following discrete prior over $\theta$:
+\noindent 12. Suppose you toss a coin 100 times and observe $n = 47$ heads. Let $\theta$ denote the probability of heads on each flip. Assume the following discrete prior over $\theta$:
 \[
 p(\theta) = \begin{cases} 0.4 & \theta = 0.5, \\ 0.6 & \theta = 0.4, \\ 0 & \text{otherwise} \end{cases}.
 \]
@@ -211,10 +236,10 @@ What will be the maximum a posteriori estimate (MAP) of the parameter $\theta$?
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Oct 2025 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2025 Oct 26 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 11. \textbf{(MSQ)} Suppose that 100 items are sampled from a manufacturing process, where three items are found to be defective. Consider $\text{Beta}(a, b)$ as a prior distribution for the proportion $\theta$ of defective items with the following parameters:
+\noindent 13. \textbf{(MSQ)} Suppose that 100 items are sampled from a manufacturing process, where three items are found to be defective. Consider $\text{Beta}(a, b)$ as a prior distribution for the proportion $\theta$ of defective items with the following parameters:
 \begin{itemize}
     \item $a = 1, b = 1$
     \item $a = 0.5, b = 0.5$
@@ -231,7 +256,7 @@ If posterior mean is used as the estimate for $\theta$, then which of the follow
 \hfill [Ans: a, d]
 \vspace{1.5em}
 
-\noindent 12. \textbf{Comprehension:} \\
+\noindent 14. \textbf{Comprehension:} \\
 Consider clustering 1D data with a mixture of 2 Gaussians using the EM algorithm. You are given the data points $x_1 = 1, x_2 = 10, x_3 = 20$.
 
 \noindent Based on the above data, answer the given subquestions.
@@ -269,10 +294,10 @@ Consider clustering 1D data with a mixture of 2 Gaussians using the EM algorithm
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Aug 31 ET}}}
+\noindent{\Large \textsf{\textbf{2025 Aug 31 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 13. A machine's lifetime (in hours) is modeled as a random variable $X \sim \text{Exponential}(\lambda)$. Suppose the observed lifetimes (in hours) of the machine over 8 trials are:
+\noindent 15. A machine's lifetime (in hours) is modeled as a random variable $X \sim \text{Exponential}(\lambda)$. Suppose the observed lifetimes (in hours) of the machine over 8 trials are:
 \[
 5.2, \quad 0.8, \quad 3.4, \quad 2.5, \quad 1.1, \quad 4.0, \quad 6.3, \quad 2.9
 \]
@@ -291,7 +316,7 @@ where $f$ is the posterior distribution.
 \noindent{\Large \textsf{\textbf{2025 Aug 31 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 14. Consider clustering 1D data with a mixture of 2 Gaussians using the EM algorithm. You are given the data points $x_1 = 1, x_2 = 10, x_3 = 20$. Suppose the output of the E-step is as follows:
+\noindent 16. Consider clustering 1D data with a mixture of 2 Gaussians using the EM algorithm. You are given the data points $x_1 = 1, x_2 = 10, x_3 = 20$. Suppose the output of the E-step is as follows:
 \[
 \lambda_1^1 = 1,\ \lambda_2^1 = 0 \qquad \lambda_1^2 = 0.4,\ \lambda_2^2 = 0.6 \qquad \lambda_1^3 = 0.1,\ \lambda_2^3 = 0.9,
 \]
@@ -306,10 +331,10 @@ where $\lambda_c^i$ denotes the probability of the $i$-th data point to be in cl
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{May 2025 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2025 Jul 13 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 15. You are presented with a dataset that has latent variables that influences your data. You are asked to use Expectation-Maximization algorithm to best capture the data. How would you define the steps in the EM (Expectation and Maximization) algorithm?
+\noindent 17. You are presented with a dataset that has latent variables that influences your data. You are asked to use Expectation-Maximization algorithm to best capture the data. How would you define the steps in the EM (Expectation and Maximization) algorithm?
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item E-step: Estimate the latent variables in the dataset, M-step: Maximize the likelihood over the model parameters.
     \item E-step: Estimate the number of latent variables in the dataset, M-step: Maximize the likelihood over the model parameters.
@@ -319,7 +344,7 @@ where $\lambda_c^i$ denotes the probability of the $i$-th data point to be in cl
 \hfill [Ans: a]
 \vspace{1.5em}
 
-\noindent 16. Which of the following statements is/are true? (MSQ)
+\noindent 18. Which of the following statements is/are true? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item EM algorithm converges to a global optimum.
     \item Lloyd's algorithm converges to a local optimum.
@@ -330,7 +355,7 @@ where $\lambda_c^i$ denotes the probability of the $i$-th data point to be in cl
 \hfill [Ans: b, d, e]
 \vspace{1.5em}
 
-\noindent 17. Let $X_1, X_2, \dots, X_n$ be an i.i.d. sample drawn from a Pareto distribution with the following probability density function:
+\noindent 19. Let $X_1, X_2, \dots, X_n$ be an i.i.d. sample drawn from a Pareto distribution with the following probability density function:
 \[
 f(x \mid \theta) = \theta x^{-\theta - 1}, \quad x \ge 1, \quad \theta > 1.
 \]
@@ -344,10 +369,10 @@ What is the maximum likelihood estimator of $\theta$ for the above sample? Enter
 \hfill [Ans: 1.147 to 1.150]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Apr 13 ET}}}
+\noindent{\Large \textsf{\textbf{2025 Apr 13 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 18. A coin is flipped 1000 times, and it lands on heads 150 times. You use a $\text{Beta}(10, 40)$ prior to estimate the true probability of heads. Given these observations, calculate the posterior mean of the probability of heads. Enter the answer correct to three decimal places.
+\noindent 20. A coin is flipped 1000 times, and it lands on heads 150 times. You use a $\text{Beta}(10, 40)$ prior to estimate the true probability of heads. Given these observations, calculate the posterior mean of the probability of heads. Enter the answer correct to three decimal places.
 
 \noindent Note:
 \begin{itemize}[itemsep=2pt, topsep=2pt]
@@ -363,7 +388,7 @@ What is the maximum likelihood estimator of $\theta$ for the above sample? Enter
 \noindent{\Large \textsf{\textbf{2025 Apr 13 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 19. Let $X_1, X_2, \dots, X_n$ be i.i.d. samples from a Uniform distribution on the interval $[0, \theta]$, where $\theta$ is an unknown parameter. The probability density function (PDF) of continuous uniform distribution is given by:
+\noindent 21. Let $X_1, X_2, \dots, X_n$ be i.i.d. samples from a Uniform distribution on the interval $[0, \theta]$, where $\theta$ is an unknown parameter. The probability density function (PDF) of continuous uniform distribution is given by:
 \[
 f(x; \theta) = \begin{cases} \frac{1}{\theta}, & 0 \le x \le \theta \\ 0, & \text{otherwise} \end{cases}.
 \]
@@ -373,16 +398,16 @@ Find the Maximum Likelihood Estimate (MLE) of $\theta$ based on a given sample 1
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Jan 2025 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2025 Feb 23 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 20. Suppose you toss a coin four times and observe no heads. You then give the coin to your friend, who tosses it until the first head occurs. Your friend tosses the coin a total of five times. Let $p$ denote the probability that the coin comes up heads. Find the maximum likelihood estimate of $p$.
+\noindent 22. Suppose you toss a coin four times and observe no heads. You then give the coin to your friend, who tosses it until the first head occurs. Your friend tosses the coin a total of five times. Let $p$ denote the probability that the coin comes up heads. Find the maximum likelihood estimate of $p$.
 \vspace{0.3em}
 
 \hfill [Ans: 0.10 to 0.12]
 \vspace{1.5em}
 
-\noindent 21. Suppose we fit a Gaussian Mixture Model with $K = 2$ for the following dataset:
+\noindent 23. Suppose we fit a Gaussian Mixture Model with $K = 2$ for the following dataset:
 \[
 D = \{x_1 = 1, x_2 = 3, x_3 = 2, x_4 = 5\}.
 \]
@@ -398,7 +423,7 @@ What is the probability that $x_1$ belongs to the first component? Enter the ans
 \hfill [Ans: 0.86 to 0.90]
 \vspace{1.5em}
 
-\noindent 22. \textbf{Comprehension:} \\
+\noindent 24. \textbf{Comprehension:} \\
 Suppose that 100 items are sampled from a manufacturing process and 10 are found to be defective. Let $p$ denote the proportion of defective items. Assume that the prior distribution for $p$ is $\text{Beta}(1, 1)$.
 
 \noindent Based on the above data, answer the given subquestions.
@@ -421,10 +446,25 @@ Suppose that 100 items are sampled from a manufacturing process and 10 are found
 \end{enumerate}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2024 Dec 22 ET}}}
+\noindent{\Large \textsf{\textbf{2024 Dec 22 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 23. A train running between two stations A and B will be late on any day by a random amount $X$, where $X \sim \text{Uniform}[0, \theta]$. Suppose the train is late by random amounts (in minutes)
+\noindent 25. A train running between two stations A and B will be late on any day by a random amount $X$, where $X \sim \text{Uniform}[0, \theta]$. Suppose the train is late by random amounts (in minutes)
+\[
+10, 45, 17, 20, 49, 52, 15, 4, 32, 35
+\]
+independently on 10 days. Consider a $\text{Uniform}[0, 60]$ prior for the parameter $\theta$. Find the maximum aposteriori (MAP) estimate of $\theta$.
+
+\noindent Recall that $\hat{\theta}_{MAP} = \arg\max\limits_\theta f(\theta \mid \{X_1, \dots, X_n\})$, where $f$ is the posterior distribution.
+
+\hfill [Ans: 52]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Dec 22 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 26. A train running between two stations A and B will be late on any day by a random amount $X$, where $X \sim \text{Uniform}[0, \theta]$. Suppose the train is late by random amounts (in minutes)
 \[
 10, 55, 17, 20, 49, 51, 15, 4, 32, 35
 \]
@@ -436,10 +476,10 @@ independently on 10 days. Consider a $\text{Uniform}[0, 60]$ prior for the param
 \hfill [Ans: 55]
 
 \newpage
-\noindent{\Large \textsf{\textbf{Sep 2024 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2024 Oct 27 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 24. Let $X_1, X_2, \dots, X_n$ be $n$ i.i.d. samples with parameter $\theta$, which follows one of the following PDFs:
+\noindent 27. Let $X_1, X_2, \dots, X_n$ be $n$ i.i.d. samples with parameter $\theta$, which follows one of the following PDFs:
 
 \noindent For $\theta = -1$, we have
 \[
@@ -466,7 +506,7 @@ Suppose we wish to find the maximum likelihood estimate of $\theta$, then which 
 \hfill [Ans: a, d]
 \vspace{1.5em}
 
-\noindent 25. Consider a GMM for 5 points:
+\noindent 28. Consider a GMM for 5 points:
 \[
 x_1 = 1, \quad x_2 = 1.2, \quad x_3 = 2, \quad x_4 = 1.5, \quad x_5 = 0.5
 \]
@@ -480,32 +520,41 @@ What is the estimate of $\mu_k$ after the M-step? Enter your answer correct to t
 \hfill [Ans: 1.50 to 1.60]
 \vspace{1.5em}
 
-\noindent 26. Consider a dataset with 100 total data points. Each data point is classified as either type A or type B. We model this using a Bernoulli distribution, where $p$ is the probability of a data point being type A. If the maximum likelihood estimate (MLE) of $p$ based on the dataset is 0.4, how many data points of type B are there in this dataset?
+\noindent 29. Consider a dataset with 100 total data points. Each data point is classified as either type A or type B. We model this using a Bernoulli distribution, where $p$ is the probability of a data point being type A. If the maximum likelihood estimate (MLE) of $p$ based on the dataset is 0.4, how many data points of type B are there in this dataset?
 \vspace{0.3em}
 
 \hfill [Ans: 60]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2024 Sep 01 ET}}}
+\noindent{\Large \textsf{\textbf{2024 Sep 01 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 27. Consider a dataset for an unsupervised learning problem in which each data-point is either 1 or 0. This dataset is modeled using a Bernoulli distribution with parameter $p$. The MLE for $p$ is 0.25. If the number of ones in the dataset is 10, find the number of zeros.
+\noindent 30. Consider a Beta prior for the parameter $p$ of a Bernoulli distribution, which is given as: $p \sim \text{Beta}(4, 3)$. The dataset has 11 ones and 2 zeros. We use the expected value of the posterior as a point-estimate for the parameter of the Bernoulli distribution. What is the value of this point-estimate $\hat{p}$?
+
+\hfill [Ans: 0.75]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Sep 01 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 31. Consider a dataset for an unsupervised learning problem in which each data-point is either 1 or 0. This dataset is modeled using a Bernoulli distribution with parameter $p$. The MLE for $p$ is 0.25. If the number of ones in the dataset is 10, find the number of zeros.
 \vspace{0.3em}
 
 \hfill [Ans: 30]
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{May 2024 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2024 Jul 07 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 28. The EM algorithm is run on a dataset of 100 points modeled using a GMM with three components. Let $\lambda_k^i$ be the values obtained in the E-step in the final iteration. Here, $i$ is the index of the data-point and $k$ is the index of a component. Also, let $\pi_1 = 0.3, \pi_2 = 0.5, \pi_3 = 0.2$ be the estimates of the mixture probabilities. $x_p$ represent one of the data-points, for some constant $p$. If $\lambda_1^p + \lambda_3^p = 0.2$, what is the probability that the second component generated $x_p$ given that we have seen the data-point?
+\noindent 32. The EM algorithm is run on a dataset of 100 points modeled using a GMM with three components. Let $\lambda_k^i$ be the values obtained in the E-step in the final iteration. Here, $i$ is the index of the data-point and $k$ is the index of a component. Also, let $\pi_1 = 0.3, \pi_2 = 0.5, \pi_3 = 0.2$ be the estimates of the mixture probabilities. $x_p$ represent one of the data-points, for some constant $p$. If $\lambda_1^p + \lambda_3^p = 0.2$, what is the probability that the second component generated $x_p$ given that we have seen the data-point?
 \vspace{0.3em}
 
 \hfill [Ans: 0.8]
 \vspace{1.5em}
 
-\noindent 29. \textbf{Comprehension:} \\
+\noindent 33. \textbf{Comprehension:} \\
 In the context of Bayesian estimation, consider a Beta prior for the parameter $p$ of a Bernoulli distribution:
 \[
 p \sim \text{Beta}(4, 3)
@@ -533,7 +582,7 @@ The dataset has 8 ones and 5 zeros.
 \vspace{1.5em}
 
 \newpage
-\noindent 30. \textbf{Comprehension:} \\
+\noindent 34. \textbf{Comprehension:} \\
 Consider a dataset of $n$ data-points all of which are non-negative integers. These data-points are sampled from a Poisson distribution, whose probability mass function is given below:
 \[
 f(x; \lambda) = \frac{e^{-\lambda} \lambda^x}{x!}, \quad \lambda > 0
@@ -574,10 +623,10 @@ Here $\lambda$ is a parameter.
 \end{enumerate}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2024 Apr 28 ET}}}
+\noindent{\Large \textsf{\textbf{2024 Apr 28 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 31. Consider a dataset of $n$ observations $\{x_1, x_2, \dots, x_n\}$, where each $x_i$ follows a Bernoulli distribution with parameter $p$, i.e., $x_i \sim \text{Bernoulli}(p)$ for $i = 1, 2, \dots, n$. However, you have reason to believe that the parameter $p$ might differ for two distinct groups within the dataset. You suspect that there are two groups in the dataset, each with its own parameter ($p_1$ and $p_2$). Now, develop an algorithm to estimate the parameters $p_1$ and $p_2$ using maximum likelihood estimation. Then, apply your algorithm to a dataset with the following observations and corresponding group labels: $\{0, 1, 1, 0, 1\}$ and $\{1, 0, 1, 0, 1\}$ for group 1 and group 2 respectively.
+\noindent 35. Consider a dataset of $n$ observations $\{x_1, x_2, \dots, x_n\}$, where each $x_i$ follows a Bernoulli distribution with parameter $p$, i.e., $x_i \sim \text{Bernoulli}(p)$ for $i = 1, 2, \dots, n$. However, you have reason to believe that the parameter $p$ might differ for two distinct groups within the dataset. You suspect that there are two groups in the dataset, each with its own parameter ($p_1$ and $p_2$). Now, develop an algorithm to estimate the parameters $p_1$ and $p_2$ using maximum likelihood estimation. Then, apply your algorithm to a dataset with the following observations and corresponding group labels: $\{0, 1, 1, 0, 1\}$ and $\{1, 0, 1, 0, 1\}$ for group 1 and group 2 respectively.
 
 \noindent Calculate the maximum likelihood estimates of $p_1$ and rounded to two decimal places.
 \vspace{0.3em}
@@ -589,7 +638,7 @@ Here $\lambda$ is a parameter.
 \noindent{\Large \textsf{\textbf{2024 Apr 28 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 32. Consider a dataset of $n$ observations $\{x_1, x_2, \dots, x_n\}$, where each $x_i$ follows a Bernoulli distribution with parameter $p$, i.e., $x_i \sim \text{Bernoulli}(p)$ for $i = 1, 2, \dots, n$. However, you have reason to believe that the parameter $p$ might differ for two distinct groups within the dataset. You suspect that there are two groups in the dataset, each with its own parameter ($p_1$ and $p_2$). Now, develop an algorithm to estimate the parameters $p_1$ and $p_2$ using maximum likelihood estimation. Then, apply your algorithm to a dataset with the following observations and corresponding group labels: $\{0, 1, 1, 0, 1\}$ and $\{1, 0, 1, 1, 1\}$ for group 1 and group 2 respectively.
+\noindent 36. Consider a dataset of $n$ observations $\{x_1, x_2, \dots, x_n\}$, where each $x_i$ follows a Bernoulli distribution with parameter $p$, i.e., $x_i \sim \text{Bernoulli}(p)$ for $i = 1, 2, \dots, n$. However, you have reason to believe that the parameter $p$ might differ for two distinct groups within the dataset. You suspect that there are two groups in the dataset, each with its own parameter ($p_1$ and $p_2$). Now, develop an algorithm to estimate the parameters $p_1$ and $p_2$ using maximum likelihood estimation. Then, apply your algorithm to a dataset with the following observations and corresponding group labels: $\{0, 1, 1, 0, 1\}$ and $\{1, 0, 1, 1, 1\}$ for group 1 and group 2 respectively.
 
 \noindent Calculate the maximum likelihood estimates of $p_2$ and rounded to two decimal places.
 \vspace{0.3em}
@@ -598,10 +647,10 @@ Here $\lambda$ is a parameter.
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Jan 2024 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2024 Feb 25 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 33. \textbf{Comprehension:} \\
+\noindent 37. \textbf{Comprehension:} \\
 Assume that you have a dataset of six points $\{x_1, x_2, x_3, x_4, x_5, x_6\}$, all of which are non-negative. You hypothesise that the data points are iid random variables with the following density:
 \[
 f(x; \lambda) = \begin{cases}
@@ -634,7 +683,7 @@ Based on the above data, answer the given subquestions.
 \vspace{1.5em}
 
 \newpage
-\noindent 34. For the given Beta distribution, choose the correct option. (MSQ)
+\noindent 38. For the given Beta distribution, choose the correct option. (MSQ)
 
 \begin{center}
     \includegraphics[width=0.35\textwidth]{q2_plot.png}
@@ -649,16 +698,41 @@ Based on the above data, answer the given subquestions.
 \hfill [Ans: b, c]
 \vspace{1.5em}
 
-\noindent 35. Consider a dataset with 100 total data points. Each data point is classified as either type A or type B. We model this using a Bernoulli distribution, where $p$ is the probability of a data point being type A. If the maximum likelihood estimate (MLE) of $p$ based on the dataset is 0.4, how many data points of type B are there in this dataset?
+\noindent 39. Consider a dataset with 100 total data points. Each data point is classified as either type A or type B. We model this using a Bernoulli distribution, where $p$ is the probability of a data point being type A. If the maximum likelihood estimate (MLE) of $p$ based on the dataset is 0.4, how many data points of type B are there in this dataset?
 \vspace{0.3em}
 
 \hfill [Ans: 60]
 
 \newpage
-\noindent{\Large \textsf{\textbf{Dec 2023 End Term}}}
+\noindent{\Large \textsf{\textbf{2023 Dec 24 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 36. We wish to fit a GMM with $K = 2$ for a dataset having 4 points. At the beginning of the $t^{\text{th}}$ time step of the EM algorithm, we have $\theta^{(t)}$ as follows:
+\noindent 40. We wish to fit a GMM with $K = 2$ for a dataset having 4 points. At the beginning of the $t^{\text{th}}$ time step of the EM algorithm, we have $\theta^{(t)}$ as follows:
+\begin{align*}
+\pi_1 &= 0.4, \quad \pi_2 = 0.6 \\
+\mu_1 &= 2, \quad \sigma_1^2 = 1 \\
+\mu_2 &= 3, \quad \sigma_2^2 = 1
+\end{align*}
+The density of the points given a particular mixture is given to you for all four points. $f$ is the density of a Gaussian.
+\begin{center}
+\begin{tabular}{ccc}
+$x_i$ & $f(x_i \mid z_i = 1)$ & $f(x_i \mid z_i = 2)$ \\
+1 & 0.242 & 0.054 \\
+2 & 0.399 & 0.242 \\
+3 & 0.242 & 0.399 \\
+4 & 0.054 & 0.242
+\end{tabular}
+\end{center}
+What is the value of $\lambda_k^i$ for $i = 1$ and $k = 2$ after the E-step? Enter your answer correct to two decimal places
+
+\hfill [Ans: 0.22 to 0.28]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2023 Dec 24 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 41. We wish to fit a GMM with $K = 2$ for a dataset having 4 points. At the beginning of the $t^{\text{th}}$ time step of the EM algorithm, we have $\theta^{(t)}$ as follows:
 \begin{align*}
 \pi_1 &= 0.3, \quad \pi_2 = 0.7 \\
 \mu_1 &= 2, \quad \sigma_1^2 = 1 \\
@@ -681,16 +755,16 @@ What is the value of $\lambda_k^i$ for $i = 1$ and $k = 2$ after the E-step? Ent
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Oct 2023 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2023 Oct 29 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 37. Consider a dataset that has 200 data-points, each of which is either a zero or one. The Bernoulli distribution is used to model this data. If the MLE estimate for the parameter $p$ of the Bernoulli distribution is 0.3, how many zeros does the dataset have?
+\noindent 42. Consider a dataset that has 200 data-points, each of which is either a zero or one. The Bernoulli distribution is used to model this data. If the MLE estimate for the parameter $p$ of the Bernoulli distribution is 0.3, how many zeros does the dataset have?
 \vspace{0.3em}
 
 \hfill [Ans: 140]
 \vspace{1.5em}
 
-\noindent 38. A GMM is fit for a dataset with 5 points. At some time-step in the EM algorithm, the following are the values of $\lambda_k^i$ for all points in the dataset for the $k^{th}$ mixture after the E-step:
+\noindent 43. A GMM is fit for a dataset with 5 points. At some time-step in the EM algorithm, the following are the values of $\lambda_k^i$ for all points in the dataset for the $k^{th}$ mixture after the E-step:
 \[
 \lambda_k^1 = 0.3, \quad \lambda_k^2 = 0.1, \quad \lambda_k^3 = 0.5, \quad \lambda_k^4 = 0.5, \quad \lambda_k^5 = 0.3
 \]
@@ -700,7 +774,7 @@ What is the estimate of $\pi_k$ after the M-step? Enter your answer correct to t
 \hfill [Ans: 0.3 to 0.4]
 \vspace{1.5em}
 
-\noindent 39. Suppose you have been given a task of estimating the conversion rate of google click of new online advertisement campaign. You have collected data from a limited sample of 50 users, where 15 of them have converted. You want to use Bayesian estimation with a prior distribution to provide a more robust estimate of the conversion rate.
+\noindent 44. Suppose you have been given a task of estimating the conversion rate of google click of new online advertisement campaign. You have collected data from a limited sample of 50 users, where 15 of them have converted. You want to use Bayesian estimation with a prior distribution to provide a more robust estimate of the conversion rate.
 
 \noindent Assume you have prior information and you decide to use a beta distribution as your prior. You choose a beta distribution with parameters $\alpha = 3$ and $\beta = 4$ to capture your prior beliefs.
 
@@ -713,10 +787,23 @@ What is the estimate of $\pi_k$ after the M-step? Enter your answer correct to t
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Sep 2023 End Term}}}
+\noindent{\Large \textsf{\textbf{2023 Sep 03 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 40. Suppose you have been given a task of estimating the conversion rate of google click of new online advertisement campaign. You have collected data from a limited sample of 1000 users, where 150 of them have converted. You want to use Bayesian estimation with a prior distribution to provide a more robust estimate of the conversion rate.
+\noindent 45. Suppose you have been given a task of estimating the conversion rate of google click of new online advertisement campaign. You have collected data from a limited sample of $50$ users, where $12$ of them have converted. You want to use Bayesian estimation with a prior distribution to provide a more robust estimate of the conversion rate.
+
+\noindent Assume you have prior information and you decide to use a beta distribution as your prior. You choose a beta distribution with parameters $\alpha = 3$ and $\beta = 4$ to capture your prior beliefs.
+
+\noindent Calculate the posterior mean?
+
+\hfill [Ans: 0.20 to 0.40]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2023 Sep 03 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 46. Suppose you have been given a task of estimating the conversion rate of google click of new online advertisement campaign. You have collected data from a limited sample of 1000 users, where 150 of them have converted. You want to use Bayesian estimation with a prior distribution to provide a more robust estimate of the conversion rate.
 
 \noindent Assume you have prior information suggesting that conversion rates of click typically fall within the range of 0.1 to 0.3, and you decide to use a beta distribution as your prior. You choose a beta distribution with parameters $\alpha = 5$ and $\beta = 20$ to capture your prior beliefs.
 
@@ -727,22 +814,22 @@ What is the estimate of $\pi_k$ after the M-step? Enter your answer correct to t
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Jul 2023 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2023 Jul 16 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 41. Consider a dataset that has 100 data-points, each of which is either a zero or one. The Bernoulli distribution is used to model this data. If the MLE estimate for the parameter $p$ of the Bernoulli distribution is 0.3, how many zeros does the dataset have?
+\noindent 47. Consider a dataset that has 100 data-points, each of which is either a zero or one. The Bernoulli distribution is used to model this data. If the MLE estimate for the parameter $p$ of the Bernoulli distribution is 0.3, how many zeros does the dataset have?
 \vspace{0.3em}
 
 \hfill [Ans: 70]
 \vspace{1.5em}
 
-\noindent 42. Consider a dataset with 60 points in which all points are either 0 or 1. We use a Bernoulli distribution with the parameter $p$ to model this problem. The prior and posterior distributions for the parameter $p$ are Beta(10,5) and Beta(30,45) respectively. How many data points have the value 0 in this dataset? Note that $p = P(x = 1)$ as usual.
+\noindent 48. Consider a dataset with 60 points in which all points are either 0 or 1. We use a Bernoulli distribution with the parameter $p$ to model this problem. The prior and posterior distributions for the parameter $p$ are Beta(10,5) and Beta(30,45) respectively. How many data points have the value 0 in this dataset? Note that $p = P(x = 1)$ as usual.
 \vspace{0.3em}
 
 \hfill [Ans: 40]
 \vspace{1.5em}
 
-\noindent 43. Consider a GMM with two components:
+\noindent 49. Consider a GMM with two components:
 \[
 \pi_1 = 0.3, \quad \pi_2 = 0.7
 \]
@@ -775,10 +862,27 @@ Enter your answer correct to three decimal places.
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Apr 2023 End Term (FN)}}}
+\noindent{\Large \textsf{\textbf{2023 Apr 30 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 44. Consider a Bayesian estimation problem for a dataset of six observations, where each observation is either one or zero. The prior (green) and posterior (blue) distributions are shown below. Recall that both are Beta distributions in this case. $p$ denotes the parameter and $f(p)$ denotes its pdf. Also recall that the observations are sampled from a Bernoulli distribution with parameter $p$
+\noindent 50. Consider a Bayesian estimation problem for a dataset of six observations, where each observation is either one or zero. The prior (green) and posterior (blue) distributions are shown below. Recall that both are Beta distributions in this case. $p$ denotes the parameter and $f(p)$ denotes its pdf. Also recall that the observations are sampled from a Bernoulli distribution with parameter $p$.
+\begin{center}
+    \includegraphics[width=0.35\textwidth]{w4_apr23et_an_beta.png}
+\end{center}
+What can you say about the number of ones in the dataset? Choose the most appropriate option.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item 1
+    \item 3
+    \item 5
+\end{enumerate}
+\hfill [Ans: c]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2023 Apr 30 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 51. Consider a Bayesian estimation problem for a dataset of six observations, where each observation is either one or zero. The prior (green) and posterior (blue) distributions are shown below. Recall that both are Beta distributions in this case. $p$ denotes the parameter and $f(p)$ denotes its pdf. Also recall that the observations are sampled from a Bernoulli distribution with parameter $p$
 \begin{center}
     \includegraphics[width=0.35\textwidth]{w4_apr23et_beta.png}
 \end{center}
@@ -792,10 +896,10 @@ What can you say about the number of ones in the dataset? Choose the most approp
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2023 Jan Term Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2023 Feb 26 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 45. Consider a GMM with 3 components that is used to model a dataset that has 100 points. The EM algorithm is run on this dataset to estimate the parameters of the GMM. After convergence, some of the values of $\lambda_k^i$ for the specific point $\mathbf{x}_{10}$ are given below:
+\noindent 52. Consider a GMM with 3 components that is used to model a dataset that has 100 points. The EM algorithm is run on this dataset to estimate the parameters of the GMM. After convergence, some of the values of $\lambda_k^i$ for the specific point $\mathbf{x}_{10}$ are given below:
 \[
 \lambda_1^{10} = 0.2, \quad \lambda_2^{10} = 0.5
 \]
@@ -809,7 +913,7 @@ Select all true statements. (MSQ)
 \hfill [Ans: b, d]
 \vspace{1.5em}
 
-\noindent 46. Consider a dataset with $n$ points and a GMM with $K$ components. If we fix $\lambda$ and maximize for $\theta$, what is our estimate for the mean of the $k^{th}$ component? (MSQ)
+\noindent 53. Consider a dataset with $n$ points and a GMM with $K$ components. If we fix $\lambda$ and maximize for $\theta$, what is our estimate for the mean of the $k^{th}$ component? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item It is the weighted mean of the $n$ points, where the weight for point $i$ in component $k$ is given by $\lambda_k^i$
     \item It is the mean of the $n$ points.
@@ -819,7 +923,7 @@ Select all true statements. (MSQ)
 \hfill [Ans: a, d]
 \vspace{1.5em}
 
-\noindent 47. Consider the following prior for the parameter $p$ of a Bernoulli distribution:
+\noindent 54. Consider the following prior for the parameter $p$ of a Bernoulli distribution:
 \[
 p \sim \text{Beta}(3, 2)
 \]
@@ -833,7 +937,7 @@ What is $\hat{p}$, a point estimate for the parameter of the Bernoulli distribut
 \hfill [Ans: 0.60 to 0.62]
 \vspace{1.5em}
 
-\noindent 48. \textbf{Comprehension:} \\
+\noindent 55. \textbf{Comprehension:} \\
 Assume that you have a dataset of five points $\{x_1, x_2, x_3, x_4, x_5\}$, all of which are non-negative. You hypothesise that the data points are iid random variables with the following density:
 \[
 f(x; \lambda) = \begin{cases}

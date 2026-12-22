@@ -41,7 +41,7 @@
 \end{center}
 \vspace{1em}
 
-\noindent{\Large \textsf{\textbf{Sep 2026 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2026 Nov 15 Quiz 1}}}
 \vspace{0.8em}
 
 \noindent 1. Which of the following matrices \textbf{can not} be represented as a valid kernel matrix $K = X^T X$ for any real matrix $X$ of a compatible shape?
@@ -73,7 +73,7 @@ For an observation $x_i$, suppose $x_i^T X_c \alpha = 12$. Find the scalar proje
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Jul 2026 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2026 Jul 19 Quiz 1}}}
 \vspace{0.8em}
 
 \noindent 4. Consider the following kernel function defined for scalar inputs $x_1,x_2\in\mathbb{R}$:
@@ -106,20 +106,34 @@ are valid (positive semi-definite) kernels. Which of the following are also vali
 \vspace{2em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Mar 2026 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2026 May 10 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 6. Consider a polynomial kernel of degree 3 on a feature space of dimension 4. How many features will the transformed space have?
+\noindent 6. Consider a polynomial kernel, $k : \mathbb{R}^d \times \mathbb{R}^d \to \mathbb{R}$ of degree $p$. Let $x, y \in \mathbb{R}^d$. Which of the following is/are true? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item If $p$ is an even number, then $k(x, y) \geq 0$ for all $x, y \in \mathbb{R}^d$.
+    \item If $x$ and $y$ are orthogonal, then $k(x, y) = 0$.
+    \item $k(x, y)$ can never be zero.
+    \item $k(x, y) = k(y, x)$ for all $x, y \in \mathbb{R}^d$.
+\end{enumerate}
+\hfill [Ans: a, d]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 Mar 15 Quiz 1}}}
+\vspace{0.8em}
+
+\noindent 7. Consider a polynomial kernel of degree 3 on a feature space of dimension 4. How many features will the transformed space have?
 
 \hfill [Ans: 35]
 \vspace{1.5em}
 
-\noindent 7. Consider the Gaussian kernel, $k:\mathbb{R}^2\times\mathbb{R}^2\to\mathbb{R}$, with $\sigma=1$. Compute the value of $k((0,1),(1,0))$ and enter your answer correct to two decimal places.
+\noindent 8. Consider the Gaussian kernel, $k:\mathbb{R}^2\times\mathbb{R}^2\to\mathbb{R}$, with $\sigma=1$. Compute the value of $k((0,1),(1,0))$ and enter your answer correct to two decimal places.
 
 \hfill [Ans: 0.34 to 0.40]
 \vspace{1.5em}
 
-\noindent 8. If $k_1:\mathbb{R}^2\times\mathbb{R}^2\to\mathbb{R}$ and $k_2:\mathbb{R}^2\times\mathbb{R}^2\to\mathbb{R}$ are valid kernels, then $2k_1+5k_2$ is also a valid kernel.
+\noindent 9. If $k_1:\mathbb{R}^2\times\mathbb{R}^2\to\mathbb{R}$ and $k_2:\mathbb{R}^2\times\mathbb{R}^2\to\mathbb{R}$ are valid kernels, then $2k_1+5k_2$ is also a valid kernel.
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item True
     \item False
@@ -127,7 +141,7 @@ are valid (positive semi-definite) kernels. Which of the following are also vali
 \hfill [Ans: a]
 \vspace{1.5em}
 
-\noindent 9. If $X$ is a data matrix of shape $d\times n$, $X^TX$ and $XX^T$ have the same eigenvectors.
+\noindent 10. If $X$ is a data matrix of shape $d\times n$, $X^TX$ and $XX^T$ have the same eigenvectors.
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item True
     \item False
@@ -135,10 +149,10 @@ are valid (positive semi-definite) kernels. Which of the following are also vali
 \hfill [Ans: b]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Dec 18 ET}}}
+\noindent{\Large \textsf{\textbf{2025 Dec 21 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 10. For the polynomial kernel $K(\mathbf{f}, \mathbf{g}) = (\mathbf{f}^T \mathbf{g} + 1)^2$, the explicit feature map for the vector $\mathbf{f} = (1, 2, -1)$ is 10-dimensional. Which of the following options is the correct transformed feature vector $\phi(\mathbf{f})$?
+\noindent 11. For the polynomial kernel $K(\mathbf{f}, \mathbf{g}) = (\mathbf{f}^T \mathbf{g} + 1)^2$, the explicit feature map for the vector $\mathbf{f} = (1, 2, -1)$ is 10-dimensional. Which of the following options is the correct transformed feature vector $\phi(\mathbf{f})$?
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item $(1, 1, 2, -1, 1, 4, 1, 2, -1, -2)$
     \item $(1, \sqrt{2}, 2\sqrt{2}, -\sqrt{2}, 1, 4, 1, 2\sqrt{2}, -\sqrt{2}, -2\sqrt{2})$
@@ -148,10 +162,10 @@ are valid (positive semi-definite) kernels. Which of the following are also vali
 \hfill [Ans: b]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Dec 18 ET (FN)}}}
+\noindent{\Large \textsf{\textbf{2025 Dec 21 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 11. Using the polynomial kernel
+\noindent 12. Using the polynomial kernel
 \[
 K(f, g) = (f^T g + 1)^2,
 \]
@@ -166,10 +180,10 @@ what is the dimension of the transformed feature space when the original input v
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Oct 2025 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2025 Oct 26 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 12. Which of the following are valid kernel functions? Select all that apply. (MSQ)
+\noindent 13. Which of the following are valid kernel functions? Select all that apply. (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item $K(\mathbf{x},\mathbf{y})=\exp\left(-\frac{\|\mathbf{x}-\mathbf{y}\|^2}{2\sigma^2}\right)$, $\sigma>0$, $\mathbf{x},\mathbf{y}\in\mathbb{R}^n$.
     \item $K(\mathbf{x},\mathbf{y})=(\mathbf{x}\cdot\mathbf{y}+c)^d$, $c\geq0$, $d\in\mathbb{N}$, $\mathbf{x},\mathbf{y}\in\mathbb{R}^n$.
@@ -180,10 +194,10 @@ what is the dimension of the transformed feature space when the original input v
 \vspace{2em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Aug 31 ET}}}
+\noindent{\Large \textsf{\textbf{2025 Aug 31 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 13. Consider the following kernel function: $k : \mathbb{R}^2 \times \mathbb{R}^2 \to \mathbb{R}$
+\noindent 14. Consider the following kernel function: $k : \mathbb{R}^2 \times \mathbb{R}^2 \to \mathbb{R}$
 \[
 k([\mathbf{x}_1, \mathbf{x}_2]^T, [\mathbf{y}_1, \mathbf{y}_2]^T) = 1 + x_1 y_1 + x_2 y_2 + x_1^2 y_1^2 x_2 y_2 + x_1 y_1 x_2^2 y_2^2
 \]
@@ -198,10 +212,10 @@ Find the appropriate transformation mapping $\phi$ for the given kernel.
 \vspace{2em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{May 2025 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2025 Jul 13 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 14. Let $k : \mathbb{R}^d \times \mathbb{R}^d \to \mathbb{R}$ be a valid kernel function such that $k(\mathbf{x}, \mathbf{y}) = \phi(\mathbf{x})^T \phi(\mathbf{y})$, where $\phi : \mathbb{R}^d \to \mathbb{R}^D$, where $d < D$. Define
+\noindent 15. Let $k : \mathbb{R}^d \times \mathbb{R}^d \to \mathbb{R}$ be a valid kernel function such that $k(\mathbf{x}, \mathbf{y}) = \phi(\mathbf{x})^T \phi(\mathbf{y})$, where $\phi : \mathbb{R}^d \to \mathbb{R}^D$, where $d < D$. Define
 \[
 k_1(\mathbf{x}, \mathbf{y}) = \frac{100k(\mathbf{x}, \mathbf{y})}{\sqrt{k(\mathbf{x}, \mathbf{x})k(\mathbf{y}, \mathbf{y})}}
 \]
@@ -215,7 +229,7 @@ Find $\phi_1 : \mathbb{R}^d \to \mathbb{R}^D$ such that $k_1(\mathbf{x}, \mathbf
 \hfill [Ans: c]
 \vspace{1.5em}
 
-\noindent 15. Kernel PCA with a polynomial kernel is applied on the following dataset with three features:
+\noindent 16. Kernel PCA with a polynomial kernel is applied on the following dataset with three features:
 \[
 X = \begin{bmatrix} 1 & 0 \\ 0 & 1 \\ 0 & 0 \end{bmatrix}
 \]
@@ -231,10 +245,10 @@ The $k$-th principal component is given by $\mathbf{w}_k = \phi(X)\boldsymbol{\a
 \hfill [Ans: b]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Apr 13 ET}}}
+\noindent{\Large \textsf{\textbf{2025 Apr 13 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 16. A dataset of 1000 second-hand cars has four features: kilometers driven ($x_1$), mileage ($x_2$), the present price of the car ($x_3$), and the selling price ($x_4$). The selling price seems to have the following relationship (approximate) with the other three features.
+\noindent 17. A dataset of 1000 second-hand cars has four features: kilometers driven ($x_1$), mileage ($x_2$), the present price of the car ($x_3$), and the selling price ($x_4$). The selling price seems to have the following relationship (approximate) with the other three features.
 \[
 x_4^2 = x_1 x_2 + x_1 x_2 x_3
 \]
@@ -251,7 +265,7 @@ If we want to project the dataset into a lower dimensional space, which of the f
 \noindent{\Large \textsf{\textbf{2025 Apr 13 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 17. \textbf{(MSQ)} Which of the following statements correctly differentiates PCA and Kernel PCA?
+\noindent 18. \textbf{(MSQ)} Which of the following statements correctly differentiates PCA and Kernel PCA?
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item PCA maximizes variance in the original feature space, while Kernel PCA maximizes variance in a higher-dimensional transformed space.
     \item PCA finds principal components using linear transformations in the original space, while Kernel PCA uses non-linear transformations to find principal components in a higher-dimensional space.
@@ -262,10 +276,10 @@ If we want to project the dataset into a lower dimensional space, which of the f
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Jan 2025 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2025 Feb 23 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 18. Which of the following statements is/are true? (MSQ)
+\noindent 19. Which of the following statements is/are true? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item $k : \mathbb{R}^2 \times \mathbb{R}^2 \to \mathbb{R},\ k(\mathbf{x}_1, \mathbf{x}_2) = (\mathbf{x}_1^T \mathbf{x}_2)^3$ is a valid kernel.
     \item $k : \mathbb{R}^n \times \mathbb{R}^n \to \mathbb{R},\ k(\mathbf{x}_1, \mathbf{x}_2) = e^{-\|\mathbf{x}_1 - \mathbf{x}_2\|^2}$ is a valid kernel.
@@ -276,10 +290,10 @@ If we want to project the dataset into a lower dimensional space, which of the f
 \vspace{2em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Sep 2024 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2024 Oct 27 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 19. Let $\mathbf{x} = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$ and $\mathbf{y} = \begin{bmatrix} y_1 \\ y_2 \end{bmatrix}$ be vectors in $\mathbb{R}^2$. Define the functions $k_1$ and $k_2$ as:
+\noindent 20. Let $\mathbf{x} = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$ and $\mathbf{y} = \begin{bmatrix} y_1 \\ y_2 \end{bmatrix}$ be vectors in $\mathbb{R}^2$. Define the functions $k_1$ and $k_2$ as:
 \[
 k_1(\mathbf{x}, \mathbf{y}) = x_1y_1 + x_2y_2 + (x_1 + x_2)(y_1 + y_2)
 \]
@@ -296,7 +310,7 @@ Which of the following statements is true?
 \hfill [Ans: b]
 \vspace{1.5em}
 
-\noindent 20. Consider the following kernel:
+\noindent 21. Consider the following kernel:
 \[
 k : \mathbb{R}^2 \times \mathbb{R}^2 \to \mathbb{R}
 \]
@@ -313,7 +327,7 @@ Which of the following transformation mapping $\phi$ may correspond to the kerne
 \hfill [Ans: a]
 \vspace{1.5em}
 
-\noindent 21. Given $n$ data points in a $d$-dimensional space with a non-linear relationship, we apply kernel PCA to reduce the dimensionality and select the first $k$ principal components. Is it possible for $k$ to be greater than $d$?
+\noindent 22. Given $n$ data points in a $d$-dimensional space with a non-linear relationship, we apply kernel PCA to reduce the dimensionality and select the first $k$ principal components. Is it possible for $k$ to be greater than $d$?
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item Yes
     \item No
@@ -321,10 +335,24 @@ Which of the following transformation mapping $\phi$ may correspond to the kerne
 \hfill [Ans: a]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2024 Sep 01 ET}}}
+\noindent{\Large \textsf{\textbf{2024 Sep 01 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 22. Consider $k : \mathbb{R}^d \times \mathbb{R}^d \to \mathbb{R}$, a polynomial kernel of degree $p$. If the kernel always outputs a non-negative value, which of the following are possible values for $p$? (MSQ)
+\noindent 23. Consider $k : \mathbb{R}^2 \times \mathbb{R}^2 \to \mathbb{R}$. Which of the following are valid kernels? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $k((x_1, x_2), (y_1, y_2)) = x_1^2y_1^2 + x_2^2y_2^2$
+    \item $k((x_1, x_2), (y_1, y_2)) = 1 + x_1y_1 + x_2y_2 + x_1^2y_1^2 + x_2^2y_2^2$
+    \item $k((x_1, x_2), (y_1, y_2)) = (x_1 + x_2)(y_1 + y_2)^2$
+    \item $k((x_1, x_2), (y_1, y_2)) = (x_1 - x_2)(y_1 + y_2)$
+\end{enumerate}
+\hfill [Ans: a, b]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Sep 01 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 24. Consider $k : \mathbb{R}^d \times \mathbb{R}^d \to \mathbb{R}$, a polynomial kernel of degree $p$. If the kernel always outputs a non-negative value, which of the following are possible values for $p$? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item 2
     \item 4
@@ -335,10 +363,10 @@ Which of the following transformation mapping $\phi$ may correspond to the kerne
 \vspace{2em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{May 2024 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2024 Jul 07 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 23. Let $\mathbf{x} = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$ and $\mathbf{y} = \begin{bmatrix} y_1 \\ y_2 \end{bmatrix}$ be two vectors in $\mathbb{R}^2$. Let $k_1$ and $k_2$ be two functions defined from $\mathbb{R}^2 \times \mathbb{R}^2 \to \mathbb{R}$:
+\noindent 25. Let $\mathbf{x} = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$ and $\mathbf{y} = \begin{bmatrix} y_1 \\ y_2 \end{bmatrix}$ be two vectors in $\mathbb{R}^2$. Let $k_1$ and $k_2$ be two functions defined from $\mathbb{R}^2 \times \mathbb{R}^2 \to \mathbb{R}$:
 \[
 k_1(\mathbf{x}, \mathbf{y}) = x_1y_1 + x_2y_2 + x_1x_2y_1y_2
 \]
@@ -355,20 +383,20 @@ Which of the following statements is true?
 \hfill [Ans: a]
 \vspace{1.5em}
 
-\noindent 24. Kernel PCA with a polynomial kernel of degree 3 is run on a dataset of 100 data-points. Let $\phi$ be the transformation corresponding to this kernel. If the largest eigenvalue of the centered kernel matrix is 10, find the largest eigenvalue of the covariance matrix of the transformed dataset, where $\phi$ is used to effect the transformation.
+\noindent 26. Kernel PCA with a polynomial kernel of degree 3 is run on a dataset of 100 data-points. Let $\phi$ be the transformation corresponding to this kernel. If the largest eigenvalue of the centered kernel matrix is 10, find the largest eigenvalue of the covariance matrix of the transformed dataset, where $\phi$ is used to effect the transformation.
 
 \hfill [Ans: 0.1]
 \vspace{1.5em}
 
-\noindent 25. $k : \mathbb{R}^2 \times \mathbb{R}^2 \to \mathbb{R}$ is a polynomial kernel of degree 4. Find the value of $k\left(\begin{bmatrix} 1 \\ -1 \end{bmatrix}, \begin{bmatrix} 2 \\ 1 \end{bmatrix}\right)$.
+\noindent 27. $k : \mathbb{R}^2 \times \mathbb{R}^2 \to \mathbb{R}$ is a polynomial kernel of degree 4. Find the value of $k\left(\begin{bmatrix} 1 \\ -1 \end{bmatrix}, \begin{bmatrix} 2 \\ 1 \end{bmatrix}\right)$.
 
 \hfill [Ans: 16]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2024 Apr 28 ET}}}
+\noindent{\Large \textsf{\textbf{2024 Apr 28 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 26. Which of the following statements accurately describes the characteristics of kernel functions? Assume the dataset to be mean-centered. (MSQ)
+\noindent 28. Which of the following statements accurately describes the characteristics of kernel functions? Assume the dataset to be mean-centered. (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item Kernel PCA can reconstruct original PCA if the kernel function is $k(\mathbf{x}_i, \mathbf{x}_j) = (\mathbf{x}_i^T \mathbf{x}_j + 1)^2$.
     \item The dimensionality of the transformed dataset $\phi(X)$, computed using the kernel function, is always smaller than the original feature space.
@@ -382,7 +410,7 @@ Which of the following statements is true?
 \noindent{\Large \textsf{\textbf{2024 Apr 28 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 27. Which of the following are true about the kernel function? Assume that the dataset $X$ is mean centered. (MSQ)
+\noindent 29. Which of the following are true about the kernel function? Assume that the dataset $X$ is mean centered. (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item The standard PCA is equivalent to kernel PCA if the kernel function is $k(\mathbf{x}_i, \mathbf{x}_j) = \mathbf{x}_i^T \mathbf{x}_j$.
     \item The standard PCA is equivalent kernel PCA if the kernel function is $k(\mathbf{x}_i, \mathbf{x}_j) = (\mathbf{x}_i^T \mathbf{x}_j + 1)^2$.
@@ -393,10 +421,10 @@ Which of the following statements is true?
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Jan 2024 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2024 Feb 25 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 28. Let $k : \mathbb{R} \times \mathbb{R} \to \mathbb{R}$ be a valid kernel. Is $\sin(x_1)\cos(x_2)k(x_1, x_2)$ a valid kernel? Here, $x_1, x_2 \in \mathbb{R}$?
+\noindent 30. Let $k : \mathbb{R} \times \mathbb{R} \to \mathbb{R}$ be a valid kernel. Is $\sin(x_1)\cos(x_2)k(x_1, x_2)$ a valid kernel? Here, $x_1, x_2 \in \mathbb{R}$?
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item Yes
     \item No
@@ -404,7 +432,7 @@ Which of the following statements is true?
 \hfill [Ans: b]
 \vspace{1.5em}
 
-\noindent 29. Consider the following kernel:
+\noindent 31. Consider the following kernel:
 \[
 k : \mathbb{R}^2 \times \mathbb{R}^2 \to \mathbb{R}
 \]
@@ -421,7 +449,7 @@ Which of the following transformation mapping $\phi$ may correspond to the kerne
 \hfill [Ans: a]
 \vspace{1.5em}
 
-\noindent 30. Consider a dataset consisting of 1000 samples in a 20-dimensional space. You apply Kernel PCA with a polynomial kernel of degree 3 to reduce the dimensionality of the data. Which of the following statements regarding Kernel PCA is true?
+\noindent 32. Consider a dataset consisting of 1000 samples in a 20-dimensional space. You apply Kernel PCA with a polynomial kernel of degree 3 to reduce the dimensionality of the data. Which of the following statements regarding Kernel PCA is true?
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item Kernel PCA always results in a lower-dimensional representation of the data compared to standard PCA.
     \item Kernel PCA can only be applied to datasets that are linearly separable.
@@ -431,10 +459,26 @@ Which of the following transformation mapping $\phi$ may correspond to the kerne
 \hfill [Ans: c]
 
 \newpage
-\noindent{\Large \textsf{\textbf{Dec 2023 End Term}}}
+\noindent{\Large \textsf{\textbf{2023 Dec 24 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 31. A team was given a dataset $X\in\mathbb{R}^{d\times n}$ where $d$ denotes the number of features and $n$ denotes the number of samples. They found that there are 10 samples in the dataset and each sample contains 100 features. Assume that the data points $\mathbf{x}_4$ to $\mathbf{x}_{10}$ are all linear combinations of the linearly independent data points $(\mathbf{x}_1,\mathbf{x}_2,\mathbf{x}_3)$.
+\noindent 33. A team was given a dataset $X \in \mathbb{R}^{d \times n}$ where $d$ denotes the number of features and $n$ denotes the number of samples. They found that there are 20 samples in the dataset and each sample contains 100 features. Assume that the datapoints $x_5$ to $x_{20}$ are all linear combination of linearly independent data points $(x_1, x_2, x_3, x_4)$.
+
+\noindent Suppose the team applies kernel PCA by computing the kernel matrix $K = X^TX$ on the dataset. Choose all the correct statements. (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item The principal directions given by the kernel PCA is the same as the one given by linear PCA
+    \item Kernel PCA takes a lesser number of computations than linear PCA to find the principal directions
+    \item The eigenvectors of the kernel matrix $K$ are pointing in the same direction as the eigenvectors of the covariance matrix $C$
+    \item Kernel PCA takes more computations than linear PCA to find the principal directions
+\end{enumerate}
+\hfill [Ans: a, b]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2023 Dec 24 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 34. A team was given a dataset $X\in\mathbb{R}^{d\times n}$ where $d$ denotes the number of features and $n$ denotes the number of samples. They found that there are 10 samples in the dataset and each sample contains 100 features. Assume that the data points $\mathbf{x}_4$ to $\mathbf{x}_{10}$ are all linear combinations of the linearly independent data points $(\mathbf{x}_1,\mathbf{x}_2,\mathbf{x}_3)$.
 
 Suppose the team applies kernel PCA by computing the kernel matrix $K=X^TX$ on the dataset. Choose all the correct statements. (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
@@ -446,10 +490,10 @@ Suppose the team applies kernel PCA by computing the kernel matrix $K=X^TX$ on t
 \hfill [Ans: a, b]
 
 \newpage
-\noindent{\Large \textsf{\textbf{Oct 2023 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2023 Oct 29 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 32. \textbf{Comprehension:} \\
+\noindent 35. \textbf{Comprehension:} \\
 Suppose that we have a dataset (data matrix) $X\in\mathbb{R}^{d\times n}$, where $d$ denotes the number of features and $n$ denotes the number of samples. Assume that $d\gg n$ and the data is centered. The representative line is given by the unit vector $\mathbf{w}$, pointing in the direction of the line. In all the cases, we maximize the objective function given below:
 \[
 f(\mathbf{w})=\mathbf{w}^TC\mathbf{w},\qquad C=\frac{1}{n}XX^T.
@@ -486,10 +530,23 @@ Here $C$ is a covariance matrix. The kernel matrix is defined to be $K=X^TX$. Ba
 \end{enumerate}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Sep 2023 End Term}}}
+\noindent{\Large \textsf{\textbf{2023 Sep 03 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 33. Which of the following matrices can be expressed as $K=X^TX$ for some data matrix $X$? Choose the most appropriate answer. (MSQ)
+\noindent 36. Which of the following matrices \textbf{cannot} be expressed as $K = X^TX$ for some data matrix $X$? Choose the most appropriate answer.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $\begin{bmatrix} 2 & 1 \\ 1 & 3 \end{bmatrix}$
+    \item $\begin{bmatrix} 4 & 2 \\ 2 & 3 \end{bmatrix}$
+    \item $\begin{bmatrix} -1 & 2 \\ 2 & 4 \end{bmatrix}$
+\end{enumerate}
+\hfill [Ans: c]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2023 Sep 03 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 37. Which of the following matrices can be expressed as $K=X^TX$ for some data matrix $X$? Choose the most appropriate answer. (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item $\begin{bmatrix}2&1\\1&3\end{bmatrix}$
     \item $\begin{bmatrix}4&2\\2&3\end{bmatrix}$
@@ -499,10 +556,10 @@ Here $C$ is a covariance matrix. The kernel matrix is defined to be $K=X^TX$. Ba
 \vspace{2em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Jul 2023 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2023 Jul 16 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 34. Which of the following statements about kernel PCA is/are always true? (MSQ)
+\noindent 38. Which of the following statements about kernel PCA is/are always true? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item The number of principal components corresponding to nonzero eigenvalues obtained using kernel PCA on a $d$-dimensional dataset cannot be more than $d$.
     \item For every transformation mapping $\phi:\mathbb{R}^d\to\mathbb{R}^D$, there exists a valid kernel function.
@@ -512,7 +569,7 @@ Here $C$ is a covariance matrix. The kernel matrix is defined to be $K=X^TX$. Ba
 \hfill [Ans: b, c]
 \vspace{1.5em}
 
-\noindent 35. Which of the following statements is/are true? (MSQ)
+\noindent 39. Which of the following statements is/are true? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item $k:\mathbb{R}^2\times\mathbb{R}^2\to\mathbb{R}$, $k(\mathbf{x}_1,\mathbf{x}_2)=(\mathbf{x}_1^T\mathbf{x}_2)^3$ is a valid kernel.
     \item $k:\mathbb{R}^2\times\mathbb{R}^2\to\mathbb{R}$, $k(\mathbf{x}_1,\mathbf{x}_2)=-(\mathbf{x}_1^T\mathbf{x}_2)^3$ is a valid kernel.
@@ -522,10 +579,10 @@ Here $C$ is a covariance matrix. The kernel matrix is defined to be $K=X^TX$. Ba
 \hfill [Ans: a, c]
 
 \newpage
-\noindent{\Large \textsf{\textbf{Apr 2023 End Term}}}
+\noindent{\Large \textsf{\textbf{2023 Apr 30 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 36. A kernel $k$ is defined as
+\noindent 40. A kernel $k$ is defined as
 \[
 k:\mathbb{R}^2\times\mathbb{R}^2\to\mathbb{R},
 \]
@@ -543,10 +600,10 @@ Which of the following transformation mappings corresponds to this kernel functi
 \vspace{2em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Apr 2023 End Term (FN)}}}
+\noindent{\Large \textsf{\textbf{2023 Apr 30 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 37. A kernel $k$ is defined as
+\noindent 41. A kernel $k$ is defined as
 \[
 k : \mathbb{R}^2 \times \mathbb{R}^2 \to \mathbb{R}
 \]
@@ -564,10 +621,10 @@ Which of the following transformation mappings corresponds to this kernel functi
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2023 Jan Term Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2023 Feb 26 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 38. Consider that 1000 data points belonging to $d$-dimensional space have a non-linear relationship. We apply kernel PCA to reduce the dimension of the data points and take the first $k$ principal components. Can the value of $k$ be larger than $d$?
+\noindent 42. Consider that 1000 data points belonging to $d$-dimensional space have a non-linear relationship. We apply kernel PCA to reduce the dimension of the data points and take the first $k$ principal components. Can the value of $k$ be larger than $d$?
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item Yes
     \item No
@@ -575,7 +632,7 @@ Which of the following transformation mappings corresponds to this kernel functi
 \hfill [Ans: a]
 \vspace{1.5em}
 
-\noindent 39. Let $X$ be the data matrix of shape $d \times n$ with $d > n$ for a centered dataset. The eigenvector corresponding to the largest eigenvalue $\lambda$ of $X^TX$ is $\alpha_1$. What will be the first principal component of the dataset?
+\noindent 43. Let $X$ be the data matrix of shape $d \times n$ with $d > n$ for a centered dataset. The eigenvector corresponding to the largest eigenvalue $\lambda$ of $X^TX$ is $\alpha_1$. What will be the first principal component of the dataset?
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item $\alpha_1$
     \item $\dfrac{\alpha_1}{\sqrt{\lambda}}$
@@ -585,7 +642,7 @@ Which of the following transformation mappings corresponds to this kernel functi
 \hfill [Ans: d]
 \vspace{1.5em}
 
-\noindent 40. Is the following statement true or false?
+\noindent 44. Is the following statement true or false?
 
 \noindent For any desired transformation $\phi(x)$, we can design a kernel function $k(x_1, x_2)$ that will evaluate $\phi(x_1)^T\phi(x_2)$.
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
@@ -595,17 +652,17 @@ Which of the following transformation mappings corresponds to this kernel functi
 \hfill [Ans: a]
 \vspace{1.5em}
 
-\noindent 41. A dataset containing 200 examples in three-dimensional space has been transformed into a higher-dimensional space using a polynomial kernel of degree two. What will be the dimension of the transformed feature space?
+\noindent 45. A dataset containing 200 examples in three-dimensional space has been transformed into a higher-dimensional space using a polynomial kernel of degree two. What will be the dimension of the transformed feature space?
 \vspace{0.3em}
 
 \hfill [Ans: 10]
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Dec 2022 End Term}}}
+\noindent{\Large \textsf{\textbf{2022 Dec 11 ET}}}
 \vspace{0.8em}
 
-\noindent 42. Let $k:\mathbb{R}\times\mathbb{R}\to\mathbb{R}$ be a valid kernel. Is $x_1x_2k(x_1,x_2)$ a valid kernel? Here $x_1,x_2\in\mathbb{R}$.
+\noindent 46. Let $k:\mathbb{R}\times\mathbb{R}\to\mathbb{R}$ be a valid kernel. Is $x_1x_2k(x_1,x_2)$ a valid kernel? Here $x_1,x_2\in\mathbb{R}$.
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item Yes
     \item No
@@ -613,10 +670,10 @@ Which of the following transformation mappings corresponds to this kernel functi
 \hfill [Ans: a]
 
 \newpage
-\noindent{\Large \textsf{\textbf{Oct 2022 Quiz 1}}}
+\noindent{\Large \textsf{\textbf{2022 Oct 16 Quiz 1}}}
 \vspace{0.8em}
 
-\noindent 43. A function $k$ is defined as
+\noindent 47. A function $k$ is defined as
 \[
 k:\mathbb{R}\times\mathbb{R}\to\mathbb{R},\qquad
 k(x_1,x_2)=x_1+x_1^2x_2^2+x_1x_2+1.
@@ -629,7 +686,7 @@ Is $k$ a valid kernel?
 \hfill [Ans: b]
 \vspace{1.5em}
 
-\noindent 44. Consider the dataset as shown in the figure. We want to project the dataset into another feature space so that it lives in a linear subspace of a higher-dimensional space. We apply kernel PCA with a polynomial kernel of the appropriate degree to achieve the same. What will be the dimension of the transformed feature space?
+\noindent 48. Consider the dataset as shown in the figure. We want to project the dataset into another feature space so that it lives in a linear subspace of a higher-dimensional space. We apply kernel PCA with a polynomial kernel of the appropriate degree to achieve the same. What will be the dimension of the transformed feature space?
 \begin{center}
     \includegraphics[width=0.88\textwidth]{w2_q19_plot.png}
 \end{center}

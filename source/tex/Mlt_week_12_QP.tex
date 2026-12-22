@@ -43,18 +43,57 @@
 \end{center}
 \vspace{1em}
 
-\noindent{\Large \textsf{\textbf{2026 Sep 13 ET}}}
+\noindent{\Large \textsf{\textbf{2026 Sep 13 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 1. \textbf{(SA)} You build a fully-connected feed-forward neural network for a classification task. The input is a 5-dimensional vector; the network has two hidden layers of 10 neurons each, followed by an output layer of 3 neurons. Every layer is densely (fully) connected to the next. Ignoring all bias terms, compute the total number of weight parameters in the network. (Enter $-1$ if it cannot be determined.)
+\noindent 1. You build a fully-connected feed-forward neural network. The input is a 4-dimensional vector; the network has two hidden layers of 8 and 6 neurons respectively, followed by an output layer of 2 neurons. Every layer is densely connected to the next. \textbf{Ignoring all bias terms}, compute the total number of weight parameters in the network. \textit{(Enter $-1$ if it cannot be determined.)}
+
+\hfill [Ans: 92]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 Sep 13 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 2. \textbf{(SA)} You build a fully-connected feed-forward neural network for a classification task. The input is a 5-dimensional vector; the network has two hidden layers of 10 neurons each, followed by an output layer of 3 neurons. Every layer is densely (fully) connected to the next. Ignoring all bias terms, compute the total number of weight parameters in the network. (Enter $-1$ if it cannot be determined.)
 
 \hfill [Ans: 180]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2026 May 06 ET}}}
+\noindent{\Large \textsf{\textbf{2026 May 10 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 2. \textbf{(SA)} Consider a regression problem in which we use a neural network with the following architecture:
+\noindent 3. Consider a regression problem in which we use a neural network with the following architecture:
+\begin{itemize}[itemsep=0.2em]
+    \item Input layer has 10 neurons
+    \item Two hidden layers, each with 30 neurons
+    \item Output layer with one neuron
+\end{itemize}
+Find the total number of parameters in the network. Ignore the biases.
+
+\hfill [Ans: 1230]
+\vspace{1.5em}
+
+\noindent 4. Two loss functions are plotted in this graph. What are the two? (MSQ)
+
+\noindent \textbf{Note:} On the horizontal-axis, we have the quantity $u = (w^T x)y$. The vertical axis is the loss expressed as a function of $u$.
+\begin{center}
+\includegraphics[width=0.45\textwidth]{w12_may26et_an_losses.png}
+\end{center}
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Logistic loss
+    \item Hinge loss
+    \item Squared loss
+    \item 0-1 loss
+\end{enumerate}
+\hfill [Ans: a, b]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 May 10 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 5. \textbf{(SA)} Consider a regression problem in which we use a neural network with the following architecture:
 \begin{itemize}[itemsep=0.2em]
     \item Input layer has 5 neurons
     \item Three hidden layers, each with 10 neurons
@@ -67,10 +106,10 @@ Find the total number of parameters in the network. Ignore the biases.
 \vspace{1.8em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Dec 18 ET}}}
+\noindent{\Large \textsf{\textbf{2025 Dec 21 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 3. \textbf{Comprehension:} \\
+\noindent 6. \textbf{Comprehension:} \\
 Consider the following neural network, which takes a single real-valued input $x$, passes it through two hidden ReLU units, and produces a scalar regression output. ReLU and the sigmoid activation is given by:
 \begin{align*}
     \text{ReLU}(x) &= \max(0, x) \\
@@ -100,10 +139,10 @@ w_1^{(1)} = 0.2, \quad w_1^{(2)} = -0.4, \quad w_1^{(\text{out})} = 1.0, \quad w
 \hfill [Ans: 1.19 to 1.23]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Dec 18 ET (FN)}}}
+\noindent{\Large \textsf{\textbf{2025 Dec 21 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 4. \textbf{Comprehension:} \\
+\noindent 7. \textbf{Comprehension:} \\
 Consider a fully connected neural network for a two-class (0, 1) classification task as follows:
 \begin{itemize}
     \item One input neuron $x$
@@ -138,7 +177,7 @@ Let the initial weights of the network be $w_1^{(1)} = 0.2$, $w_1^{(2)} = 0.1$, 
 \end{enumerate}
 \vspace{1.5em}
 
-\noindent 5. \textbf{Comprehension:} \\
+\noindent 8. \textbf{Comprehension:} \\
 You aim to build a model that predicts whether a student will pass a course (label = 1) or fail (label = 0) by the end of the semester. Each student is described by two input features: $x_1$: weekly study hours and $x_2$: attendance rate. As a baseline, you train a logistic regression model that outputs a probability $p(y = 1 \mid x = (x_1, x_2))$ representing the likelihood that a student passes the course.
 
 \noindent Based on the above data, answer the given subquestions.
@@ -155,10 +194,10 @@ You aim to build a model that predicts whether a student will pass a course (lab
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Aug 31 ET}}}
+\noindent{\Large \textsf{\textbf{2025 Aug 31 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 6. \textbf{(MCQ)} Suppose we are solving a binary classification task using a neural network with the following architecture:
+\noindent 9. \textbf{(MCQ)} Suppose we are solving a binary classification task using a neural network with the following architecture:
 \begin{itemize}[itemsep=0.2em]
     \item Input: $x = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$
     \item Hidden layer: 2 neurons (ReLU activation)
@@ -182,7 +221,7 @@ where $w_i^{(j)}$ represents the weight associated with the $j^{\text{th}}$ neur
 \noindent{\Large \textsf{\textbf{2025 Aug 31 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 7. Suppose we are solving a binary classification task using a neural network with the following architecture:
+\noindent 10. Suppose we are solving a binary classification task using a neural network with the following architecture:
 \begin{itemize}[itemsep=0.2em]
     \item Input: $x = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$
     \item Hidden layer: 2 neurons (ReLU activation)
@@ -200,10 +239,10 @@ where $w_i^{(j)}$ represents the weight associated with the $j$-th neuron for th
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Apr 13 ET}}}
+\noindent{\Large \textsf{\textbf{2025 Apr 13 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 8. \textbf{(SA)} Consider a single-layer neural network comprising two neurons in the hidden layer. The parameters are given as below:
+\noindent 11. \textbf{(SA)} Consider a single-layer neural network comprising two neurons in the hidden layer. The parameters are given as below:
 \begin{align*}
     w_1^{(1)} &= \frac{1}{2}, \quad w_2^{(1)} = \frac{1}{2} \\
     w_1^{(2)} &= 1, \quad w_2^{(2)} = -1 \\
@@ -217,7 +256,7 @@ where $w_i^{(j)}$ represents the weight associated with the $j^{\text{th}}$ neur
 \noindent{\Large \textsf{\textbf{2025 Apr 13 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 9. \textbf{Comprehension:} \\
+\noindent 12. \textbf{Comprehension:} \\
 Consider a single-layer neural network with two neurons in the hidden layer. The weight parameters of the network are given as follows:
 \begin{align*}
     w_1^{(1)} &= \frac{1}{2}, \quad w_2^{(1)} = \frac{1}{2} \\
@@ -240,10 +279,61 @@ where $w_i^{(j)}$ represents the weight associated with the $j$-th neuron for th
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2024 Sep 01 ET}}}
+\noindent{\Large \textsf{\textbf{2024 Sep 01 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 10. \textbf{Comprehension:} \\
+\noindent 13. \textbf{Comprehension:}
+
+\noindent Consider the following architecture of a neural network for a binary classification problem:
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Layer type} & \textbf{Number of neurons} \\
+\hline
+Input & 4 \\
+\hline
+Hidden layer-1 & 10 \\
+\hline
+Hidden layer-2 & 15 \\
+\hline
+Output & 1 \\
+\hline
+\end{tabular}
+\end{center}
+\noindent Based on the above data, answer the given subquestions.
+
+\vspace{0.5em}
+\noindent (i) How many learnable parameters does this network have? Ignore the biases in the computation.
+
+\hfill [Ans: 205]
+
+\vspace{0.5em}
+\noindent (ii) What is the most appropriate choice of activation function for the output layer if the binary cross-entropy loss is used?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Sigmoid
+    \item Linear
+    \item ReLU
+\end{enumerate}
+\hfill [Ans: a]
+
+\vspace{0.5em}
+\noindent (iii) For a particular data-point, the activations after the first hidden layer in the forward pass is given to be
+\[
+[0.4 \quad 0.3 \quad 1.8 \quad 0.3 \quad 0.1 \quad 0 \quad 0.7 \quad 1.9 \quad 1 \quad 0]^T.
+\]
+What is the activation function used in the first hidden layer?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item ReLU
+    \item Sigmoid
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Sep 01 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 14. \textbf{Comprehension:} \\
 The convex surrogates for the 0-1 loss are displayed below:
 
 \begin{center}
@@ -285,7 +375,7 @@ The convex surrogates for the 0-1 loss are displayed below:
 \vspace{1.5em}
 
 \newpage
-\noindent 11. \textbf{Comprehension:} \\
+\noindent 15. \textbf{Comprehension:} \\
 Consider the following architecture of a neural network for a binary classification problem:
 
 \vspace{0.5em}
@@ -337,10 +427,10 @@ What is the activation function used in the first hidden layer?
 \hfill [Ans: a]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2024 Apr 28 ET}}}
+\noindent{\Large \textsf{\textbf{2024 Apr 28 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 12. \textbf{(SA)} Consider a simple neural network with one hidden layer. The network has the following architecture: Input layer with 3 neurons. Hidden layer with 2 neurons, using the sigmoid activation function. Output layer with 1 neuron, using the linear activation function. The weights and biases for the network are as follows:
+\noindent 16. \textbf{(SA)} Consider a simple neural network with one hidden layer. The network has the following architecture: Input layer with 3 neurons. Hidden layer with 2 neurons, using the sigmoid activation function. Output layer with 1 neuron, using the linear activation function. The weights and biases for the network are as follows:
 \begin{itemize}[itemsep=0.3em]
     \item \textbf{Hidden Layer:}
     \begin{itemize}[itemsep=0.2em]
@@ -357,10 +447,39 @@ Assume that the input values are $[0.6, 0.3, 0.8]$. Calculate output of Neuron 1
 \hfill [Ans: 0.70 to 0.80]
 
 \newpage
-\noindent{\Large \textsf{\textbf{Dec 2023 End Term}}}
+\noindent{\Large \textsf{\textbf{2023 Dec 24 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 13. Consider a classification problems with labels $y \in \{+1, -1\}$. Suppose we want to use the Gradient Descent-based algorithms to find the parameters of a classification model that minimize the loss. Then, which of the following loss functions is (are) suitable. Note: $sign()$ denotes a sign function. (MSQ)
+\noindent 17. Consider a binary classification problem. Suppose that we have 10 samples and each sample belongs to a positive ($+1$) or a negative class ($-1$). Suppose we define the squared error loss as follows
+\[
+L(w) = \sum (h(x_i)y_i - y_i)^2
+\]
+For which of the following $h(x)$ the loss function values can never be greater than 10? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=3pt, topsep=3pt]
+    \item $h(x_i) = w^Tx_i$
+    \item $h(x_i) = \dfrac{1}{1 + exp(-w^Tx_i)}$
+    \item $h(x_i) = sign(w^Tx_i)$
+\end{enumerate}
+\hfill [Ans: b, c]
+
+\noindent{\small\textit{Source note: this is the official key. Since $y_i^2 = 1$, each term equals $(h(x_i) - 1)^2$. It is at most 1 for (b), but for (c) it is 4 whenever $sign(w^Tx_i) = -1$, so with $\pm 1$ outputs the loss in (c) can exceed 10.}}
+\vspace{1.5em}
+
+\noindent 18. Choose all the correct statements about neural networks (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item It can not be used for both regression and classification problems
+    \item It can have more than two hidden layers
+    \item The activation functions have to be non-linear to separate not linearly separable data points
+    \item Each neuron in the neural network may or may not have bias associated with it
+\end{enumerate}
+\hfill [Ans: b, c, d]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2023 Dec 24 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 19. Consider a classification problems with labels $y \in \{+1, -1\}$. Suppose we want to use the Gradient Descent-based algorithms to find the parameters of a classification model that minimize the loss. Then, which of the following loss functions is (are) suitable. Note: $sign()$ denotes a sign function. (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item $L(w) = \sum_i (w^T x_i - y_i)^2$
     \item $L(w) = \sum_i (sign(w^T x_i) - y_i)$
@@ -370,7 +489,7 @@ Assume that the input values are $[0.6, 0.3, 0.8]$. Calculate output of Neuron 1
 \hfill [Ans: a, c, d]
 \vspace{1.5em}
 
-\noindent 14. Suppose we have a dataset with 100 samples. Each samples $x_i \in \mathbb{R}^{50}$. Suppose further we use a neural network model with three hidden layers. The first hidden layer contains 80 neurons. How many parameters does the first layer of neural networks have? Assume each neuron in the network has bias (a learnable parameter) associated with it
+\noindent 20. Suppose we have a dataset with 100 samples. Each samples $x_i \in \mathbb{R}^{50}$. Suppose further we use a neural network model with three hidden layers. The first hidden layer contains 80 neurons. How many parameters does the first layer of neural networks have? Assume each neuron in the network has bias (a learnable parameter) associated with it
 \vspace{0.3em}
 
 \hfill [Ans: 4081]
@@ -379,10 +498,46 @@ Assume that the input values are $[0.6, 0.3, 0.8]$. Calculate output of Neuron 1
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Sep 2023 End Term}}}
+\noindent{\Large \textsf{\textbf{2023 Sep 03 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 15. You are working on a binary classification problem where you need to predict whether an email is spam (1) or not (0). You have trained a machine learning model that produces predicted probabilities for each email being spam. You have two different loss functions to consider: the 0-1 loss and the squared loss.
+\noindent 21. You are working on a binary classification problem where you need to predict whether an email is spam (1) or not (0). You have trained a machine learning model that produces predicted probabilities for each email being spam. You have two different loss functions to consider: the 0-1 loss and the cross entropy loss.
+
+\noindent You have a test dataset with the following true labels and predicted probabilities for a set of emails:
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Email} & \textbf{True label} & \textbf{Predicted probability} \\
+\hline
+1 & 0 & 0.8 \\
+\hline
+2 & 1 & 0.2 \\
+\hline
+3 & 0 & 0.6 \\
+\hline
+4 & 1 & 0.9 \\
+\hline
+5 & 1 & 0.3 \\
+\hline
+\end{tabular}
+\end{center}
+For the given data set if Predicted probability is greater than 0.5, the predicted label will be 1 and 0 otherwise. (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item The values of 0-1 loss function will be 3
+    \item The values of cross entropy loss will be equals to 3.65
+    \item The values of 0-1 loss equals 4.
+    \item The values of cross entropy loss will be equals to 6.35
+\end{enumerate}
+\hfill [Ans: b, c]
+
+\noindent{\small\textit{Source note: this is the official key. Recomputing the summed cross entropy with the natural logarithm gives about 5.44, which matches neither (b) nor (d); the 0-1 loss is 4 as in (c).}}
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2023 Sep 03 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 22. You are working on a binary classification problem where you need to predict whether an email is spam (1) or not (0). You have trained a machine learning model that produces predicted probabilities for each email being spam. You have two different loss functions to consider: the 0-1 loss and the squared loss.
 
 \noindent You have a test dataset with the following true labels and predicted probabilities for a set of emails:
 \begin{center}
@@ -413,10 +568,49 @@ For the given data set if Predicted probability is greater than 0.5, the predict
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Apr 2023 End Term (FN)}}}
+\noindent{\Large \textsf{\textbf{2023 Apr 30 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 16. Consider the following architecture for a neural network:
+\noindent 23. Let $L$ be the set of loss functions:
+\[
+L = \{\text{Hinge loss}, \text{Logistic loss}, \text{Squared loss}, \text{0-1 loss}\}
+\]
+All the loss functions mentioned are evaluated for a single data-point $(\mathbf{x}, y)$ and weight vector $\mathbf{w}$. Select all true statements. (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item The hinge loss is always greater than the logistic loss.
+    \item If $(\mathbf{w}^T\mathbf{x})y = 1$, then the logistic loss is greater than the following losses: squared loss, hinge loss, 0-1 loss
+    \item The 0-1 loss is convex
+    \item The squared loss has the maximum value among all the loss functions in $L$ when $(\mathbf{w}^T\mathbf{x})y$ is a very large number.
+\end{enumerate}
+\hfill [Ans: b, d]
+\vspace{1.5em}
+
+\noindent 24. Consider the following architecture for a neural network:
+\begin{center}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Layer} & \textbf{Neurons} \\
+\hline
+Input & 5 \\
+\hline
+Hidden Layer-1 & 30 \\
+\hline
+Hidden layer-2 & 10 \\
+\hline
+Output layer & 1 \\
+\hline
+\end{tabular}
+\end{center}
+How many weights does this network have? Assume that there is no bias associated with any neuron.
+
+\hfill [Ans: 460]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2023 Apr 30 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 25. Consider the following architecture for a neural network:
 \begin{center}
 \begin{tabular}{|l|c|}
 \hline

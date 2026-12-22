@@ -43,7 +43,7 @@
 \end{center}
 \vspace{1em}
 
-\noindent{\Large \textsf{\textbf{2026 Sep 13 ET}}}
+\noindent{\Large \textsf{\textbf{2026 Sep 13 ET (FN)}}}
 \vspace{0.8em}
 
 \noindent 1. \textbf{(MSQ)} Which of the following statements about bagging are correct?
@@ -58,10 +58,24 @@
 \hfill [Ans: a, c, d]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2026 May 06 ET}}}
+\noindent{\Large \textsf{\textbf{2026 May 10 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 2. \textbf{(MCQ)} Which of the following statements is correct?
+\noindent 2. In the context of bagging, consider a dataset of size $n$. A bag is a set of $n$ points that is obtained by sampling uniformly at random from the dataset with replacement. Which of the following represents the probability that a data-point $(x_i, y_i)$ is not a part of the bag?
+\begin{enumerate}[label=(\alph*), itemsep=3pt, topsep=3pt]
+    \item $\dfrac{1}{n}$
+    \item $1 - \dfrac{1}{n}$
+    \item $\left(1 - \dfrac{1}{n}\right)^n$
+    \item $1 - \left(1 - \dfrac{1}{n}\right)^n$
+\end{enumerate}
+\hfill [Ans: c]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 May 10 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 3. \textbf{(MCQ)} Which of the following statements is correct?
 \begin{enumerate}[label=(\alph*)]
     \item Bagging reduces variance, Boosting reduces bias
     \item Bagging reduces bias, Boosting reduces variance
@@ -72,10 +86,10 @@
 \hfill [Ans: a]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Dec 18 ET}}}
+\noindent{\Large \textsf{\textbf{2025 Dec 21 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 3. \textbf{(MSQ)} In a random forest classifier with $p$ total features, each split is chosen by evaluating a randomly selected subset of $m$ features. Consider how changing $m$ affects the behavior of the forest. Which of the following statements are correct?
+\noindent 4. \textbf{(MSQ)} In a random forest classifier with $p$ total features, each split is chosen by evaluating a randomly selected subset of $m$ features. Consider how changing $m$ affects the behavior of the forest. Which of the following statements are correct?
 \begin{enumerate}[label=(\alph*)]
     \item Increasing $m$ reduces the correlation between any two trees in the forest.
     \item Decreasing $m$ reduces the correlation between any two trees in the forest.
@@ -88,7 +102,7 @@
 
 \vspace{1.5em}
 
-\noindent 4. \textbf{Comprehension:} \\
+\noindent 5. \textbf{Comprehension:} \\
 Consider the following one-dimensional dataset with binary labels $y \in \{+1, -1\}$.
 
 \vspace{0.5em}
@@ -145,10 +159,10 @@ h_1(x) = \begin{cases} +1, & x < 3, \\ -1, & x \geq 3. \end{cases}
 \hfill [Ans: a, b]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Dec 18 ET (FN)}}}
+\noindent{\Large \textsf{\textbf{2025 Dec 21 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 5. \textbf{(MSQ)} In a random forest model, let $p$ be the total number of features and $m$ be the number of features randomly selected at each node to determine the best split. Which of the following statements are true?
+\noindent 6. \textbf{(MSQ)} In a random forest model, let $p$ be the total number of features and $m$ be the number of features randomly selected at each node to determine the best split. Which of the following statements are true?
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item Increasing $m$ reduces the correlation between any two trees in the forest.
     \item Decreasing $m$ reduces the correlation between any two trees in the forest.
@@ -160,25 +174,7 @@ h_1(x) = \begin{cases} +1, & x < 3, \\ -1, & x \geq 3. \end{cases}
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Aug 31 ET (FN)}}}
-\vspace{0.8em}
-
-\noindent 6. Consider a binary classification problem with three data points, denoted by $\{(x_i, y_i)\}$, where $x_i$ represents a one-dimensional feature and $y_i$ is the corresponding class label, as given below:
-\[
-\{(1, +1), (2, -1), (3, +1)\}
-\]
-Each data point gets uniform initial weights $w_1^{(0)} = w_2^{(0)} = w_3^{(0)} = \frac{1}{3}$, where $w_i^{(t)}$ denotes the weight of $i$-th data point for $t^{th}$ iteration. Following are the two decision stumps given to us:
-\[
-h_1(x) = \begin{cases} +1, & \text{if } x \le 2 \\ -1, & \text{if } x > 2 \end{cases}, \qquad
-h_2(x) = \begin{cases} +1, & \text{if } x \le 1 \\ -1, & \text{if } x > 1 \end{cases}.
-\]
-We run the AdaBoost algorithm for one iteration by selecting the decision stump with the lowest training error. Then, find the value of $w_1^{(1)} + w_2^{(1)}$. Enter the answer correct to one decimal place.
-
-\hfill [Ans: 0.5]
-\vspace{1.5em}
-
-\newpage
-\noindent{\Large \textsf{\textbf{2025 Aug 31 ET (QDF4)}}}
+\noindent{\Large \textsf{\textbf{2025 Aug 31 ET (AN)}}}
 \vspace{0.8em}
 
 \noindent 7. \textbf{(SA)} A random forest model consists of three decision trees. For a given test point, each tree outputs the following class probabilities for class $+1$ and class $-1$:
@@ -193,51 +189,28 @@ The random forest predicts the final label by averaging the class probabilities 
 \hfill [Ans: 1]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Apr 13 ET (FN)}}}
+\noindent{\Large \textsf{\textbf{2025 Aug 31 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 8. Consider a dataset with 4 datapoints:
+\noindent 8. Consider a binary classification problem with three data points, denoted by $\{(x_i, y_i)\}$, where $x_i$ represents a one-dimensional feature and $y_i$ is the corresponding class label, as given below:
 \[
-\{(\mathrm{x}_1, y_1), (\mathrm{x}_2, y_2), (\mathrm{x}_3, y_3), (\mathrm{x}_4, y_4)\},
+\{(1, +1), (2, -1), (3, +1)\}
 \]
-where $y_i \in \{+1, -1\}$ and $\mathrm{x}_i \in \mathbb{R}^2$. In the first iteration of the AdaBoost algorithm, suppose a decision stump $f_1$ is chosen, which correctly classifies the first three data points and incorrectly classifies the last data point. Assume the initial distribution of the dataset assigns equal weights to all data points, i.e., $D_0(i) = \frac{1}{4}$, for $i = 1, 2, 3, 4$. What will be the updated distribution of the weights of the data points after the first iteration?
-\begin{enumerate}[label=(\alph*), itemsep=4pt, topsep=3pt]
-    \item $D_1(i) = \begin{cases} \frac{1}{3}, & i = 1, 2, 3 \\ 0, & i = 4 \end{cases}$
-    \item $D_1(i) = \begin{cases} \frac{1}{6}, & i = 1, 2, 3 \\ \frac{1}{2}, & i = 4 \end{cases}$
-    \item $D_1(i) = \begin{cases} \frac{1}{4}, & i = 1, 2, 3, 4 \\ 0, & \text{otherwise} \end{cases}$
-    \item $D_1(i) = \begin{cases} \frac{1}{5}, & i = 1, 2, 3 \\ \frac{2}{5}, & i = 4 \end{cases}$
-\end{enumerate}
-\hfill [Ans: b]
-\vspace{1.5em}
+Each data point gets uniform initial weights $w_1^{(0)} = w_2^{(0)} = w_3^{(0)} = \frac{1}{3}$, where $w_i^{(t)}$ denotes the weight of $i$-th data point for $t^{th}$ iteration. Following are the two decision stumps given to us:
+\[
+h_1(x) = \begin{cases} +1, & \text{if } x \le 2 \\ -1, & \text{if } x > 2 \end{cases}, \qquad
+h_2(x) = \begin{cases} +1, & \text{if } x \le 1 \\ -1, & \text{if } x > 1 \end{cases}.
+\]
+We run the AdaBoost algorithm for one iteration by selecting the decision stump with the lowest training error. Then, find the value of $w_1^{(1)} + w_2^{(1)}$. Enter the answer correct to one decimal place.
 
-\noindent 9. \textbf{(MSQ)} Which of the following statements are true for bagging?
-\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
-    \item The final model has lesser variance than the individual learners.
-    \item The final model has a higher variance than the individual learners.
-    \item Estimators in bagging can be trained parallelly.
-    \item If the number of data points is large, typically two-third of the data points remain unselected in bags.
-\end{enumerate}
-\hfill [Ans: a, c]
+\hfill [Ans: 0.5]
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Apr 13 ET (QIM4)}}}
+\noindent{\Large \textsf{\textbf{2025 Apr 13 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 10. \textbf{(MSQ)} Let $w^*$, $\xi^*$ be the optimal primal solutions, and $\alpha^*$, $\beta^*$ be the optimal dual solutions of the soft-margin SVM problem. Select the options which are \textbf{always true}.
-\begin{enumerate}[label=(\alph*)]
-    \item If $\alpha_i^* = C$, the $i^{\text{th}}$ point is incorrectly classified by $w^*$.
-    \item If $\alpha_i^* = 0$, the $i^{\text{th}}$ point is correctly classified by $w^*$.
-    \item If the $i^{\text{th}}$ data point lies on one of the supporting hyperplanes, then $\alpha_i^* = 0$.
-    \item If the $i^{\text{th}}$ data point lies on one of the supporting hyperplanes, it does not pay any bribes.
-    \item If the $i^{\text{th}}$ data point lies between the supporting hyperplanes, it always pays a positive bribe.
-\end{enumerate}
-
-\hfill [Ans: b, d, e]
-
-\vspace{1.5em}
-
-\noindent 11. \textbf{(MCQ)} Weak learners used in the ensemble method typically perform slightly better than random guessing.
+\noindent 9. \textbf{(MCQ)} Weak learners used in the ensemble method typically perform slightly better than random guessing.
 \begin{enumerate}[label=(\alph*)]
     \item TRUE
     \item FALSE
@@ -247,7 +220,7 @@ where $y_i \in \{+1, -1\}$ and $\mathrm{x}_i \in \mathbb{R}^2$. In the first ite
 
 \vspace{1.5em}
 
-\noindent 12. \textbf{Comprehension:} \\
+\noindent 10. \textbf{Comprehension:} \\
 Consider a single iteration of the AdaBoost algorithm run on five sample points \\
 $\{x_1, x_2, x_3, x_4, x_5\}$ with labels $1$ or $-1$, starting with uniform weights. Two classifiers $h_1$ and $h_2$ predict the labels as shown in the below table:
 
@@ -294,10 +267,52 @@ $x_5$ & $-1$ & $-1$ & $1$  \\
 \hfill [Ans: b]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2024 Dec 22 ET}}}
+\noindent{\Large \textsf{\textbf{2025 Apr 13 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 13. \textbf{(MCQ)} In each round of AdaBoost, the weight for a particular training observation is decreased from round $t$ to round $t + 1$ if the observation was:
+\noindent 11. Consider a dataset with 4 datapoints:
+\[
+\{(\mathrm{x}_1, y_1), (\mathrm{x}_2, y_2), (\mathrm{x}_3, y_3), (\mathrm{x}_4, y_4)\},
+\]
+where $y_i \in \{+1, -1\}$ and $\mathrm{x}_i \in \mathbb{R}^2$. In the first iteration of the AdaBoost algorithm, suppose a decision stump $f_1$ is chosen, which correctly classifies the first three data points and incorrectly classifies the last data point. Assume the initial distribution of the dataset assigns equal weights to all data points, i.e., $D_0(i) = \frac{1}{4}$, for $i = 1, 2, 3, 4$. What will be the updated distribution of the weights of the data points after the first iteration?
+\begin{enumerate}[label=(\alph*), itemsep=4pt, topsep=3pt]
+    \item $D_1(i) = \begin{cases} \frac{1}{3}, & i = 1, 2, 3 \\ 0, & i = 4 \end{cases}$
+    \item $D_1(i) = \begin{cases} \frac{1}{6}, & i = 1, 2, 3 \\ \frac{1}{2}, & i = 4 \end{cases}$
+    \item $D_1(i) = \begin{cases} \frac{1}{4}, & i = 1, 2, 3, 4 \\ 0, & \text{otherwise} \end{cases}$
+    \item $D_1(i) = \begin{cases} \frac{1}{5}, & i = 1, 2, 3 \\ \frac{2}{5}, & i = 4 \end{cases}$
+\end{enumerate}
+\hfill [Ans: b]
+\vspace{1.5em}
+
+\noindent 12. \textbf{(MSQ)} Which of the following statements are true for bagging?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item The final model has lesser variance than the individual learners.
+    \item The final model has a higher variance than the individual learners.
+    \item Estimators in bagging can be trained parallelly.
+    \item If the number of data points is large, typically two-third of the data points remain unselected in bags.
+\end{enumerate}
+\hfill [Ans: a, c]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Dec 22 ET (AN)}}}
+\vspace{0.8em}
+
+\noindent 13. Which of the following options are \textbf{not} correct? Select all that apply.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Underfitted models generally have less bias and high variance.
+    \item A decision tree with the maximum possible length may lead to overfitting.
+    \item Weak learners are those whose performance is slightly better than the random classifier.
+    \item All the estimators in bagging can be trained parallelly.
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Dec 22 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 14. \textbf{(MCQ)} In each round of AdaBoost, the weight for a particular training observation is decreased from round $t$ to round $t + 1$ if the observation was:
 \begin{enumerate}[label=(\alph*)]
     \item classified incorrectly by the weak learner trained in the round.
     \item classified correctly by the weak learner trained in the round.
@@ -309,7 +324,7 @@ $x_5$ & $-1$ & $-1$ & $1$  \\
 
 \vspace{1.5em}
 
-\noindent 14. \textbf{(MSQ)} Which of the following options are correct? Select all that apply.
+\noindent 15. \textbf{(MSQ)} Which of the following options are correct? Select all that apply.
 \begin{enumerate}[label=(\alph*)]
     \item Underfitted models generally have less bias and high variance.
     \item A decision tree with the maximum possible length may lead to overfitting.
@@ -320,10 +335,10 @@ $x_5$ & $-1$ & $-1$ & $1$  \\
 \hfill [Ans: b, c, d]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2024 Sep 01 ET}}}
+\noindent{\Large \textsf{\textbf{2024 Sep 01 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 15. \textbf{(MCQ)} Match the characteristics given below with the appropriate ensemble technique.
+\noindent 16. \textbf{(MCQ)} Match the characteristics given below with the appropriate ensemble technique.
 \begin{enumerate}
     \item Decision stumps
     \item Deep decision trees
@@ -342,10 +357,10 @@ $x_5$ & $-1$ & $-1$ & $1$  \\
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2024 Apr 28 ET}}}
+\noindent{\Large \textsf{\textbf{2024 Apr 28 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 16. \textbf{Comprehension:} \\
+\noindent 17. \textbf{Comprehension:} \\
 Consider the following two-dimensional dataset with two classes: $+1$ for blue points and $-1$ for red points. An AdaBoost algorithm was run on this dataset using decision stumps as weak learners.
 
 \begin{center}
@@ -355,7 +370,7 @@ Consider the following two-dimensional dataset with two classes: $+1$ for blue p
 \noindent When training the new weak learner $h_t(x)$ (decision stump at $t^{\text{th}}$ iteration), we choose the split that minimizes the weighted miss-classification error with respect to current weights $D_t$ i.e.\ choose $h_t$ that minimizes $\sum_{i=1}^n D_t(i)\mathbf{1}(h_t(x_i) \neq y_i)$. Based on the above data, answer the below given question.
 
 \vspace{0.8em}
-\noindent\textbf{(i)} Consider the following two-dimensional dataset with two classes: $+1$ for blue points and $-1$ for red points. An AdaBoost algorithm was run on this dataset using decision stumps as weak learners. To train the second decision stump, which pair of points will be assigned equal weights to create the training data-set?
+\noindent\textbf{(i)} Consider the following two-dimensional dataset with two classes: $+1$ for blue points and $-1$ for red points. An AdaBoost algorithm was run on this dataset using decision stumps as weak learners. To train the second decision stump, which pair of points will be assigned equal weights to create the training data-set? (MSQ)
 \begin{enumerate}[label=(\alph*)]
     \item $[2,2]^T,\, [1,2]^T$
     \item $[2,2]^T,\, [1,4]^T$
@@ -363,7 +378,7 @@ Consider the following two-dimensional dataset with two classes: $+1$ for blue p
     \item $[3,1]^T,\, [3,4]^T$
 \end{enumerate}
 
-\hfill [Ans: a]
+\hfill [Ans: c, d]
 
 \vspace{1.2em}
 
@@ -392,7 +407,7 @@ Based on the above data, what will be the updated weight for point $x_2$? Enter 
 \noindent{\Large \textsf{\textbf{2024 Apr 28 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 17. Consider the following two-dimensional dataset with two classes: $+1$ for blue points and $-1$ for red points. An AdaBoost algorithm was run on this dataset using decision stumps as weak learners. (MSQ)
+\noindent 18. Consider the following two-dimensional dataset with two classes: $+1$ for blue points and $-1$ for red points. An AdaBoost algorithm was run on this dataset using decision stumps as weak learners. (MSQ)
 
 \begin{center}
     \includegraphics[width=0.42\textwidth]{w11_q3_plot.png}
@@ -411,10 +426,25 @@ Based on the above data, what will be the updated weight for point $x_2$? Enter 
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Dec 2023 End Term}}}
+\noindent{\Large \textsf{\textbf{2023 Dec 24 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 18. Which of the following statements are \textbf{correct}? (MSQ)
+\noindent 19. Which of the following statements are \textbf{correct}? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Underfitting models have high bias and low variance.
+    \item Overfitting models have low bias and high variance.
+    \item Generally, weak learners in the random forest tend to underfit.
+    \item If the performance of each estimator in the bagging algorithm is almost identical, the benefit of using bagging to combine them may be minimal or insignificant.
+    \item In random forests, multiple decision trees (estimators) are trained simultaneously, allowing for parallel processing and faster model training.
+\end{enumerate}
+\hfill [Ans: a, b, d, e]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2023 Dec 24 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 20. Which of the following statements are \textbf{correct}? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item Overfitting models have high bias and low variance.
     \item Underfitting models have low bias and high variance.
@@ -426,10 +456,10 @@ Based on the above data, what will be the updated weight for point $x_2$? Enter 
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Sep 2023 End Term}}}
+\noindent{\Large \textsf{\textbf{2023 Sep 03 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 19. In a random forest model, let $p < d$ be the number of randomly selected features that are used to identify the best split at any node of a tree. Here $d$ is the total number of features. Which of the following is/are true? (MSQ)
+\noindent 21. In a random forest model, let $p < d$ be the number of randomly selected features that are used to identify the best split at any node of a tree. Here $d$ is the total number of features. Which of the following is/are true? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item Increasing $p$ reduces the correlation between any two trees in the forest.
     \item Decreasing $p$ reduces the correlation between any two trees in the forest.
@@ -441,10 +471,24 @@ Based on the above data, what will be the updated weight for point $x_2$? Enter 
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Apr 2023 End Term (FN)}}}
+\noindent{\Large \textsf{\textbf{2023 Apr 30 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 20. In a random forest model, let $p < d$ be the number of randomly selected features that are used to identify the best split at any node of a tree. Which of the following is/are true? ($d$ is the total number of features) (MSQ)
+\noindent 22. Choose the correct statements. (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item If the performance of each estimator in the bagging algorithm is almost identical, the benefit of using bagging to combine them may be minimal or insignificant.
+    \item Weak learners have low bias and high variance.
+    \item In random forests, multiple decision trees (estimators) are trained simultaneously, allowing for parallel processing and faster model training.
+    \item In the random forest algorithm, multiple decision trees are trained on the same dataset to create an ensemble model.
+\end{enumerate}
+\hfill [Ans: a, c]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2023 Apr 30 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 23. In a random forest model, let $p < d$ be the number of randomly selected features that are used to identify the best split at any node of a tree. Which of the following is/are true? ($d$ is the total number of features) (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item Increasing $p$ reduces the correlation between any two trees in the forest.
     \item Decreasing $p$ reduces the correlation between any two trees in the forest.
@@ -454,7 +498,7 @@ Based on the above data, what will be the updated weight for point $x_2$? Enter 
 \hfill [Ans: b, c]
 \vspace{1.5em}
 
-\noindent 21. \textbf{Comprehension:} \\
+\noindent 24. \textbf{Comprehension:} \\
 Consider the following two-dimensional dataset with two classes: $+1$ for blue points and $-1$ for red points. An AdaBoost algorithm was run on this dataset using decision stumps as weak learners.
 \begin{center}
     \includegraphics[width=0.42\textwidth]{w11_q3_plot.png}

@@ -41,10 +41,128 @@
 \end{center}
 \vspace{1em}
 
-\noindent{\Large \textsf{\textbf{2026 Sep 13 ET}}}
+\noindent{\Large \textsf{\textbf{2026 Dec 05 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 1. Identify the correct relationship(s) between bias, variance, and the hyperparameter $k$ in the $k$-Nearest Neighbours algorithm. (MSQ)
+\noindent 1. Consider the following feature vectors that make up the training dataset:
+\[
+\mathbf{x}_1 = \begin{bmatrix} 2 \\ 0 \\ 1 \\ 1 \end{bmatrix}, \quad
+\mathbf{x}_2 = \begin{bmatrix} 0 \\ 2 \\ 2 \\ 0 \end{bmatrix}, \quad
+\mathbf{x}_3 = \begin{bmatrix} 6 \\ -2 \\ 4 \\ 9 \end{bmatrix}, \quad
+\mathbf{x}_4 = \begin{bmatrix} 1 \\ 3 \\ 0 \\ 2 \end{bmatrix}, \quad
+\mathbf{x}_5 = \begin{bmatrix} -7 \\ 5 \\ 8 \\ -4 \end{bmatrix}
+\]
+The labels of these five points are:
+\[
+y_1 = 1,\ y_2 = 0,\ y_3 = 1,\ y_4 = 0,\ y_5 = 1
+\]
+If we use a $k$-NN algorithm with $k = 3$ and Euclidean distance, what would be the predicted label for the following test point? (Enter 0 or 1)
+\[
+\mathbf{x}_{\text{test}} = \begin{bmatrix} 1 \\ 1 \\ 1 \\ 1 \end{bmatrix}
+\]
+\hfill [Ans: 0]
+\vspace{1.5em}
+
+\noindent 2. Let $S = \{-2, -1, 1, 2\}$. The training dataset consists of all possible ordered pairs $\mathbf{x} = (x_1, x_2)$ of elements of $S$, with repetition allowed (that is, $x_1 = x_2$ is permitted). Each such pair appears exactly once in the dataset. Each point is labelled $y = +1$ if $x_1$ and $x_2$ have the same sign (quadrants 1 and 3), and $y = -1$ if they have opposite signs (quadrants 2 and 4).
+
+\noindent A decision tree is a binary tree in which every internal node applies an axis-aligned test $x_j \leq t$ ($j \in \{1, 2\}$, $t \in \mathbb{R}$) and every leaf predicts the majority label of the training points that reach it. Which of the following statements are correct? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Every possible test $x_j \leq t$ at the root has information gain exactly $0$.
+    \item The two lines $x_1 = 0$ and $x_2 = 0$ separate the classes, so a tree with 2 internal nodes can reach 100\% training accuracy.
+    \item A greedy learner that, at each node, picks the test with maximum information gain and stops splitting a node when this maximum is $0$, returns a tree with 50\% training accuracy.
+    \item If the root test is $x_1 \leq 0$, then the test $x_2 \leq 0$ applied in either child node has information gain $0.5$.
+\end{enumerate}
+\hfill [Ans: a, c]
+\vspace{1.5em}
+
+\noindent 3. \textbf{Comprehension:} \textbf{Decision trees for regression}
+
+\noindent A decision tree is used for \textit{regression}. A training set has a single feature $x$ and a real-valued target $y$:
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$x$ & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline
+$y$ & 1 & 3 & 2 & 6 & 11 & 17 \\ \hline
+\end{tabular}
+\end{center}
+Each split in the tree is a test of the form $x \leq t$. \textbf{In every question of this set, the threshold $t$ is always the midpoint between two neighbouring values of $x$ in the table}, so the only possible thresholds are $t = 1.5, 2.5, 3.5, 4.5, 5.5$.
+
+\noindent Based on the above data, answer the given subquestions.
+
+\vspace{0.5em}
+\noindent (i) A regression tree is built in the same way as a classification tree: the splits divide the training points into nodes. The difference is in what is predicted. In regression the targets are real numbers, so each node predicts a real number: every training point that reaches the node gets the \textbf{same predicted number}, which we call $c$. The numbers predicted at the leaves are the final predictions of the tree.
+
+\noindent To choose $c$, we use an error function $E(c)$. Suppose a node contains $m$ training points with targets $y_1, \dots, y_m$. Then $E(c)$ measures the error we make when we predict the value $c$ for \textbf{every one} of these $m$ points. The tree uses $E(c)$ in two places:
+
+\noindent \textbf{Prediction at a node.} The node predicts the value of $c$ for which $E(c)$ is smallest. Here $E(c)$ is computed using only the $m$ training points in that node, not the whole training set.
+
+\noindent \textbf{Choice of a split.} For a candidate split $x \leq t$, each of the two child nodes finds its own best value of $c$, using only its own training points (as above). Let $E_{\text{left}}$ and $E_{\text{right}}$ be the errors of the two children at these best values. The split chosen is the one for which $E_{\text{left}} + E_{\text{right}}$ is smallest.
+
+\noindent Which of the following is the most suitable choice for the error function $E(c)$?
+\begin{enumerate}[label=(\alph*), itemsep=3pt, topsep=3pt]
+    \item 0--1 loss: $E(c) = \displaystyle\sum_{i=1}^{m} \mathbf{1}\,[y_i \neq c]$
+    \item Sum of errors: $E(c) = \displaystyle\sum_{i=1}^{m} (y_i - c)$
+    \item Sum of squared errors: $E(c) = \displaystyle\sum_{i=1}^{m} (y_i - c)^2$
+    \item Hinge loss: $E(c) = \displaystyle\sum_{i=1}^{m} \max(0, 1 - y_i c)$
+\end{enumerate}
+\hfill [Ans: c]
+
+\vspace{0.5em}
+\noindent (ii) Suppose we choose the splits on the training set in the passage using entropy and information gain, as we do in decision trees for classification: every distinct value of $y$ is treated as a separate class, and each leaf predicts the majority class. Which of the following statements are correct? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item The node containing the points with $x = 2, 3$ (targets $3, 2$) has the same entropy as the node containing the points with $x = 4, 5$ (targets $6, 11$).
+    \item Since all six training targets are different, a node has zero entropy only when it contains exactly one training point.
+    \item Entropy cannot be computed in this setting, because the targets are real numbers rather than class labels.
+    \item At a leaf whose targets are all different, for example the leaf containing the points with $x = 3, 4, 5$ (targets $2, 6, 11$), majority voting gives a unique prediction.
+\end{enumerate}
+\hfill [Ans: a, b]
+
+\vspace{0.5em}
+\noindent (iii) Suppose the root test $x \leq t$ is now chosen using the most suitable error function from the first question of this comprehension set: each child predicts the value that minimises this error over its own targets, and $t$ is chosen so that the total error of the two children is as small as possible. For the training set in the passage, which root test is chosen?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item $x \leq 2.5$
+    \item $x \leq 3.5$
+    \item $x \leq 4.5$
+    \item $x \leq 5.5$
+\end{enumerate}
+\hfill [Ans: c]
+
+\vspace{0.5em}
+\noindent (iv) Suppose the tree is grown further. Every leaf still predicts a single constant value, and thresholds are placed as described in the passage. Which of the following statements are correct? (MSQ)
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item As a function of $x$, the prediction of the tree is piecewise constant (a step function).
+    \item If the tree is grown until every leaf contains exactly one training point, its training error becomes $0$, so it will also make the smallest errors on new data.
+    \item For a new point $x = 100$, the tree predicts the same value as for $x = 6$.
+    \item The tree can give different predictions for $x = 4.2$ and $x = 4.4$.
+\end{enumerate}
+\hfill [Ans: a, c]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 Sep 13 ET (AN)}}}
+\vspace{0.8em}
+
+\noindent 4. A decision-tree node contains 8 training examples: 4 positive and 4 negative. A candidate split divides them into two children: one child with 3 positive and 1 negative, the other with 1 positive and 3 negative. Using entropy (base-2 logarithms), compute the information gain of this split. \textit{(Round to 2 decimal places.)}
+
+\hfill [Ans: 0.16 to 0.22]
+\vspace{1.5em}
+
+\noindent 5. In $k$-nearest-neighbours, as the hyperparameter $k$ is increased from $1$ towards $N$ (the size of the training set), which of the following best describes the trend in the model's bias and variance?
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item Bias increases, variance decreases.
+    \item Bias decreases, variance increases.
+    \item Both bias and variance increase.
+    \item Both bias and variance decrease.
+\end{enumerate}
+\hfill [Ans: a]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 Sep 13 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 6. Identify the correct relationship(s) between bias, variance, and the hyperparameter $k$ in the $k$-Nearest Neighbours algorithm. (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item Increasing $k$ leads to an increase in bias.
     \item Decreasing $k$ leads to an increase in bias.
@@ -54,7 +172,7 @@
 \hfill [Ans: a, d]
 \vspace{1.5em}
 
-\noindent 2. Which of the following statements about entropy and information gain in decision-tree learning are correct? (MSQ)
+\noindent 7. Which of the following statements about entropy and information gain in decision-tree learning are correct? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item If a feature splits a node into perfectly pure children, its information gain at that node equals the entropy of that node.
     \item A node whose examples all belong to a single class has entropy 0 and needs no further splitting.
@@ -64,10 +182,10 @@
 \hfill [Ans: a, b]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2026 Aug 14 Quiz 2}}}
+\noindent{\Large \textsf{\textbf{2026 Aug 16 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 3. Consider a binary classification problem in $\mathbb{R}^2$. The feature space is partitioned into the following four regions:
+\noindent 8. Consider a binary classification problem in $\mathbb{R}^2$. The feature space is partitioned into the following four regions:
 \[
 R_1 = \{(x_1, x_2) \mid x_1 \ge 0, \, x_2 \ge 0\}, \quad R_2 = \{(x_1, x_2) \mid x_1 < 0, \, x_2 \ge 0\},
 \]
@@ -84,7 +202,7 @@ Each region contains the same number of observations. All observations in region
 \hfill [Ans: a]
 \vspace{1.5em}
 
-\noindent 4. A node in a decision tree contains an equal number of positive and negative training examples. What is the entropy of this node?
+\noindent 9. A node in a decision tree contains an equal number of positive and negative training examples. What is the entropy of this node?
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item 0
     \item 0.5
@@ -94,7 +212,7 @@ Each region contains the same number of observations. All observations in region
 \hfill [Ans: c]
 \vspace{1.5em}
 
-\noindent 5. Which of the following statements about the K-Nearest Neighbours (KNN) algorithm are correct? (MSQ)
+\noindent 10. Which of the following statements about the K-Nearest Neighbours (KNN) algorithm are correct? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item The choice of distance metric can affect the predicted class.
     \item Once trained, KNN makes predictions without referring to the training data.
@@ -104,10 +222,23 @@ Each region contains the same number of observations. All observations in region
 \hfill [Ans: a, d]
 
 \newpage
-\noindent{\Large \textsf{\textbf{2026 May 06 ET}}}
+\noindent{\Large \textsf{\textbf{2026 May 10 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 6. Consider the two decision trees shown in the figure.
+\noindent 11. Consider the following decision tree for a binary classification problem with features in $\mathbb{R}^2$ and labels in $\{1, 0\}$.
+\begin{center}
+\includegraphics[width=0.4\textwidth]{w7_may26et_an_tree.png}
+\end{center}
+If $S$ denotes the set of all points in $\mathbb{R}^2$ for which the decision tree outputs 0 as the predicted label, find the area corresponding to the region $S$. Enter the nearest integer as your answer.
+
+\hfill [Ans: 10]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2026 May 10 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 12. Consider the two decision trees shown in the figure.
 
 \begin{center}
     \includegraphics[width=0.62\textwidth]{w10_q10_trees.png}
@@ -125,7 +256,7 @@ Which of the following statements is correct?
 \hfill [Ans: a]
 \vspace{1.5em}
 
-\noindent 7. \textbf{Comprehension:} \\
+\noindent 13. \textbf{Comprehension:} \\
 Consider the given 2D diagram. The datapoints are slightly exaggerated for better visualization. Red points represent the negative class ($-1$) and green points represent the positive class ($+1$). A test point $x_{test}$ is shown. Use the K-Nearest Neighbors (KNN) algorithm with $K = 3$.
 \begin{center}
     \includegraphics[width=0.65\textwidth]{w7_may26et_knn_grid.png}
@@ -154,10 +285,10 @@ Based on the above data, answer the given subquestions.
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2026 Apr 06 Quiz 2}}}
+\noindent{\Large \textsf{\textbf{2026 Apr 12 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 8. Consider a training dataset for a classification problem with four data-points. Red circles represent data-points with label $-1$ and green squares represent data-points with label $+1$. A test-point is located at $(0, 0)$. Dotted circles centered at $(0, 0)$ with radii $1, 2, 3$ and $4$ are drawn for your convenience.
+\noindent 14. Consider a training dataset for a classification problem with four data-points. Red circles represent data-points with label $-1$ and green squares represent data-points with label $+1$. A test-point is located at $(0, 0)$. Dotted circles centered at $(0, 0)$ with radii $1, 2, 3$ and $4$ are drawn for your convenience.
 
 \begin{center}
     \includegraphics[width=0.32\textwidth]{w7_q18_circles.png}
@@ -174,7 +305,7 @@ Note: We use KNN with $k = 3$ for both datasets.
 \hfill [Ans: a]
 \vspace{1.5em}
 
-\noindent 9. \textbf{Comprehension:} \\
+\noindent 15. \textbf{Comprehension:} \\
 Consider a node in a decision tree that has 5 data-points. The $i^{\text{th}}$ data-point is represented by a feature-label pair $(x_i, y_i)$, where $y_i \in \{-1, 1\}$.
 \begin{center}
 \begin{tabular}{|c|c|c|}
@@ -211,7 +342,7 @@ where $p$ is the fraction of positive data-points in the node. Use at least thre
 \end{enumerate}
 \vspace{1.5em}
 
-\noindent 10. Perform a 3-NN regressor for the following dataset:
+\noindent 16. Perform a 3-NN regressor for the following dataset:
 \begin{center}
 \begin{tabular}{|c|c|c|}
 \hline
@@ -231,7 +362,7 @@ where, $x = [x_1 \quad x_2]^T$ is a feature vector and $y$ is the label. What wi
 \hfill [Ans: 4.5]
 \vspace{1.5em}
 
-\noindent 11. Consider the following classification models and their geometric properties:
+\noindent 17. Consider the following classification models and their geometric properties:
 \begin{center}
 \begin{tabular}{|l|l|}
 \hline
@@ -260,10 +391,10 @@ Select the correct many-to-one matching:
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Dec 18 ET (FN)}}}
+\noindent{\Large \textsf{\textbf{2025 Dec 21 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 12. Suppose you have a binary classification problem with 3-dimensional feature vectors $\mathbf{x} \in \mathbb{R}^3$. You are given 50 positive and 50 negative training examples, and you want to build a decision tree classifier. Consider 4 possible splits at the root node:
+\noindent 18. Suppose you have a binary classification problem with 3-dimensional feature vectors $\mathbf{x} \in \mathbb{R}^3$. You are given 50 positive and 50 negative training examples, and you want to build a decision tree classifier. Consider 4 possible splits at the root node:
 \begin{center}
     \includegraphics[width=0.75\textwidth]{w7_dec25etfn_four_trees.png}
 \end{center}
@@ -278,10 +409,10 @@ Which of the following splits gives the highest information gain?
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Sep Term Quiz 2}}}
+\noindent{\Large \textsf{\textbf{2025 Nov 23 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 13. Consider the following trained decision tree learned for the dataset in Figure 1.
+\noindent 19. Consider the following trained decision tree learned for the dataset in Figure 1.
 \begin{center}
     \includegraphics[width=0.6\textwidth]{w7_sep25q2_tree_dataset.png}
 \end{center}
@@ -290,7 +421,7 @@ Find the training error of the decision tree for the given dataset. Enter the an
 \hfill [Ans: 0.4]
 \vspace{1.5em}
 
-\noindent 14. \textbf{(MSQ)} Consider a dataset of 1000 points for a classification problem using $k$-NN algorithm. Select the correct statements from the following:
+\noindent 20. \textbf{(MSQ)} Consider a dataset of 1000 points for a classification problem using $k$-NN algorithm. Select the correct statements from the following:
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item If $k = 5$, it is enough if we store any 5 points in the training dataset.
     \item If $k = 5$, we need to store the entire dataset.
@@ -300,7 +431,7 @@ Find the training error of the decision tree for the given dataset. Enter the an
 \hfill [Ans: b, d]
 \vspace{1.5em}
 
-\noindent 15. Consider a dataset $\{x_1, x_2, \dots, x_n\}$, where $x_i \in \mathbb{R}^2$. Each of the features is binary. Find the maximum number of leaf nodes possible in the decision tree.
+\noindent 21. Consider a dataset $\{x_1, x_2, \dots, x_n\}$, where $x_i \in \mathbb{R}^2$. Each of the features is binary. Find the maximum number of leaf nodes possible in the decision tree.
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item $n$
     \item 2
@@ -313,25 +444,25 @@ Find the training error of the decision tree for the given dataset. Enter the an
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Aug 31 ET}}}
+\noindent{\Large \textsf{\textbf{2025 Aug 31 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 16. Which of the following statements are true about the decision tree algorithm? (MSQ)
+\noindent 22. Which of the following statements are true about the decision tree algorithm? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item Decision trees are prone to overfitting if the maximum depth is set too shallow.
     \item Decision trees are not affected by the order of features in the dataset.
     \item Decision trees are sensitive to small perturbations in the dataset and can result in different tree structures.
     \item Decision trees can handle both numerical and categorical features.
 \end{enumerate}
-\hfill [Ans: b, c, d]
+\hfill [Ans: c, d]
 
-\noindent{\small\textit{Source note: The original paper for this shift is not available. The key was corrected from (c), (d) to (b), (c), (d): at every node the split is chosen by comparing all features, so the order of the features in the dataset does not change the tree (except when two splits tie exactly). Option (a) is false because a tree that is too shallow underfits.}}
+\noindent{\small\textit{Source note: (c), (d) is the official key. The split at each node is chosen by comparing all the features, so apart from exact ties their order does not change the tree; option (b) therefore also looks defensible.}}
 
 \newpage
 \noindent{\Large \textsf{\textbf{2025 Aug 31 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 17. \textbf{(MSQ)} Which among the following is TRUE for $k$-NN algorithm? Select all that apply.
+\noindent 23. \textbf{(MSQ)} Which among the following is TRUE for $k$-NN algorithm? Select all that apply.
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item 1-nearest neighbour is sensitive to outliers.
     \item $k$-NN can only be applied to a classification problem.
@@ -346,7 +477,7 @@ Find the training error of the decision tree for the given dataset. Enter the an
 \noindent{\Large \textsf{\textbf{2025 Aug 03 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 18. Perform a 3-NN regressor for the following dataset:
+\noindent 24. Perform a 3-NN regressor for the following dataset:
 \begin{center}
 \begin{tabular}{|c|c|c|}
 \hline
@@ -367,7 +498,7 @@ where, $x = [x_1 \quad x_2]^T$ is a feature vector and $y$ is the label. What wi
 \vspace{1.5em}
 
 \newpage
-\noindent 19. \textbf{Comprehension:} \\
+\noindent 25. \textbf{Comprehension:} \\
 Consider the following decision tree for a binary classification problem with two features $f_1$ and $f_2$:
 
 \begin{center}
@@ -409,7 +540,7 @@ Consider the following decision tree for a binary classification problem with tw
 \end{enumerate}
 \vspace{1.5em}
 
-\noindent 20. \textbf{Comprehension:} \\
+\noindent 26. \textbf{Comprehension:} \\
 Suppose you want to build a decision tree to help diagnose a certain disease based on patient data. You have a dataset of 1000 patients labeled as either ``positive'' or ``negative''. Here, positive represents patients with the disease and negative represents no disease. One of the feature used to diagnose is \textit{headache}. Below is the breakdown of the patients reporting headache:
 
 \noindent Headache present: 300 positive, 50 negative \\
@@ -440,10 +571,10 @@ Headache not present: 100 positive, 550 negative
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2025 Apr 13 ET}}}
+\noindent{\Large \textsf{\textbf{2025 Apr 13 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 21. Which of the following conditions must be satisfied for a decision tree to be pure at a given node? (MSQ)
+\noindent 27. Which of the following conditions must be satisfied for a decision tree to be pure at a given node? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item The entropy of the node is maximum.
     \item The information gain at the node is negative.
@@ -457,7 +588,7 @@ Headache not present: 100 positive, 550 negative
 \noindent{\Large \textsf{\textbf{2025 Apr 13 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 22. For a given dataset, a 1-Nearest Neighbor (1-NN) and a 3-Nearest Neighbor (3-NN) classifier are applied. Which classifier is likely to exhibit a higher Leave-One-Out Cross Validation (LOOCV) error? In case of tie-breaker, assign a positive class (+) to the data point.
+\noindent 28. For a given dataset, a 1-Nearest Neighbor (1-NN) and a 3-Nearest Neighbor (3-NN) classifier are applied. Which classifier is likely to exhibit a higher Leave-One-Out Cross Validation (LOOCV) error? In case of tie-breaker, assign a positive class (+) to the data point.
 \begin{center}
     \includegraphics[width=0.45\textwidth]{w7_apr25etfn_loocv_points.png}
 \end{center}
@@ -469,7 +600,7 @@ Headache not present: 100 positive, 550 negative
 \hfill [Ans: a]
 \vspace{1.5em}
 
-\noindent 23. For a decision tree, each node has exactly two child nodes (balanced tree). If the tree has a depth of 3, how many leaf nodes are there?
+\noindent 29. For a decision tree, each node has exactly two child nodes (balanced tree). If the tree has a depth of 3, how many leaf nodes are there?
 
 \hfill [Ans: 8]
 \vspace{1.5em}
@@ -478,7 +609,7 @@ Headache not present: 100 positive, 550 negative
 \noindent{\Large \textsf{\textbf{2025 Mar 16 Quiz 2}}}
 \vspace{0.6em}
 
-\noindent 24. $p$ is the proportion of points with label 1 in some node in a decision tree. Which of the following statements are true?
+\noindent 30. $p$ is the proportion of points with label 1 in some node in a decision tree. Which of the following statements are true?
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item As the value of $p$ increases from 0 to 1, the impurity of the node increases.
     \item As the value of $p$ increases from 0 to 1, the impurity of the node decreases.
@@ -488,7 +619,7 @@ Headache not present: 100 positive, 550 negative
 \hfill [Ans: d]
 \vspace{1em}
 
-\noindent 25. Consider the following feature ($x$) along with its label ($y$):
+\noindent 31. Consider the following feature ($x$) along with its label ($y$):
 \vspace{0.4em}
 
 \noindent
@@ -527,7 +658,7 @@ $\log_2(3/4) = -0.41$, $\log_2(4/5) = -0.32$, $\log_2(1/5) = -2.32$, $\log_2(1/4
 \hfill [Ans: a]
 \vspace{1em}
 
-\noindent 26. \textbf{Comprehension:} \\
+\noindent 32. \textbf{Comprehension:} \\
 Consider the following 2D data points along with their labels:
 \begin{center}
 \small
@@ -564,7 +695,7 @@ Based on the above data, answer the given subquestions.
 \noindent{\Large \textsf{\textbf{2024 Dec 01 Quiz 2}}}
 \vspace{0.6em}
 
-\noindent 27. Consider the following feature vectors in $\mathbb{R}^3$:
+\noindent 33. Consider the following feature vectors in $\mathbb{R}^3$:
 \[
 x_1 = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}, \quad
 x_2 = \begin{bmatrix} -1 \\ -2 \\ 0 \end{bmatrix}, \quad
@@ -578,7 +709,7 @@ If we use a $k$-NN algorithm with $k = 3$, what would be the predicted label for
 \hfill [Ans: 0]
 \vspace{1em}
 
-\noindent 28. \textbf{Comprehension:} \\
+\noindent 34. \textbf{Comprehension:} \\
 Consider a binary classification problem with a training dataset of 100 points, evenly distributed between two classes (50 points in each class). You decide to train a $k$-NN algorithm with $k = 3$. Each point is considered its own neighbor during classification. \\
 Based on the above data, answer the given subquestions.
 \vspace{0.3em}
@@ -597,7 +728,7 @@ Based on the above data, answer the given subquestions.
 \end{enumerate}
 \vspace{1em}
 
-\noindent 29. \textbf{Comprehension:} \\
+\noindent 35. \textbf{Comprehension:} \\
 Consider a binary classification problem in which a decision tree is classifying data points into two classes, A and B. In a particular node of the tree, 60\% of the data points belong to class A, while the remaining 40\% belong to class B. \\
 Based on the above data, answer the given subquestions.
 \vspace{0.3em}
@@ -616,7 +747,7 @@ Based on the above data, answer the given subquestions.
 \end{enumerate}
 \vspace{1.5em}
 
-\noindent 30. Select all true statements. (MSQ)
+\noindent 36. Select all true statements. (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item In Decision tree, if a question $Q_1$ is ``better'' than question $Q_2$, then information gains for $Q_1$ is greater than information gains $Q_2$ always.
     \item The training dataset is not required while predicting the label of a test-point in the $k$-NN algorithm.
@@ -628,10 +759,23 @@ Based on the above data, answer the given subquestions.
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2024 Sep 01 ET}}}
+\noindent{\Large \textsf{\textbf{2024 Sep 01 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 31. Consider a decision stump (parent with two children). The parent node has 200 data-points out of which 50 belong to the positive class. The left child has 100 data-points out of which 50 belong to the positive class. Find the information gain. Use $\log_2$. Enter your answer correct to three decimal places.
+\noindent 37. Consider a dataset of eight points for a binary classification problem with one feature with labels in $\{1, -1\}$:
+\[
+D = \{(-4, 1), (-3, 1), (-2, 1), (-1, 1), (1, -1), (2, -1), (3, -1), (4, 1)\}
+\]
+Each element of $D$ is of the form $(x, y)$. A decision stump trained on this dataset results in the question $x < 0$ at the parent. Find the information gain. Use $\log_2$. Recall that a decision stump has just one parent and two children. Enter your answer correct to three decimal places.
+
+\hfill [Ans: 0.50 to 0.60]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2024 Sep 01 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 38. Consider a decision stump (parent with two children). The parent node has 200 data-points out of which 50 belong to the positive class. The left child has 100 data-points out of which 50 belong to the positive class. Find the information gain. Use $\log_2$. Enter your answer correct to three decimal places.
 
 \hfill [Ans: 0.26 to 0.37]
 \vspace{1em}
@@ -640,7 +784,7 @@ Based on the above data, answer the given subquestions.
 \noindent{\Large \textsf{\textbf{2024 Aug 04 Quiz 2}}}
 \vspace{0.6em}
 
-\noindent 32. Which of the following classifiers are certainly capable of achieving zero training error for any binary classification problem with features in $\mathbb{R}^2$? Note: while computing the training error for KNN, each data-point is its own neighbor. (MSQ)
+\noindent 39. Which of the following classifiers are certainly capable of achieving zero training error for any binary classification problem with features in $\mathbb{R}^2$? Note: while computing the training error for KNN, each data-point is its own neighbor. (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item Decision tree
     \item KNN with $k = 1$
@@ -650,7 +794,7 @@ Based on the above data, answer the given subquestions.
 \hfill [Ans: a, b]
 \vspace{1em}
 
-\noindent 33. Consider the following decision boundary obtained for a decision tree trained on a dataset in $\mathbb{R}^3$ for a binary classification problem. All green points (label 1) lie inside the box and the red points (label 0) are outside it. What is the minimum depth of this tree? Recall that the depth is the number of edges on the longest path from the root to a leaf.
+\noindent 40. Consider the following decision boundary obtained for a decision tree trained on a dataset in $\mathbb{R}^3$ for a binary classification problem. All green points (label 1) lie inside the box and the red points (label 0) are outside it. What is the minimum depth of this tree? Recall that the depth is the number of edges on the longest path from the root to a leaf.
 
 \begin{center}
     \includegraphics[width=0.36\textwidth]{w7_q5_box_diagram.png}
@@ -660,7 +804,7 @@ Based on the above data, answer the given subquestions.
 \vspace{1.5em}
 
 \newpage
-\noindent 34. \textbf{Comprehension:} \\
+\noindent 41. \textbf{Comprehension:} \\
 Consider the following training dataset for a binary classification problem with the data-points in $\mathbb{R}^2$, the labels in the set $\{0, 1\}$ and a decision tree grown from it that achieves zero training error:
 \[
 \mathbf{X} = \begin{bmatrix}
@@ -708,10 +852,10 @@ Consider the following training dataset for a binary classification problem with
 \end{enumerate}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2024 Apr 28 ET}}}
+\noindent{\Large \textsf{\textbf{2024 Apr 28 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 35. Consider the following decision tree for a classification problem in which all the data-points are constrained to lie in the unit square in the first quadrant. That is $0 \le x_1, x_2 \le 1$. If a point is picked uniformly at random from the unit square, what is the probability that the decision tree predicts this point as belonging to class 1?
+\noindent 42. Consider the following decision tree for a classification problem in which all the data-points are constrained to lie in the unit square in the first quadrant. That is $0 \le x_1, x_2 \le 1$. If a point is picked uniformly at random from the unit square, what is the probability that the decision tree predicts this point as belonging to class 1?
 
 \begin{center}
     \includegraphics[width=0.26\textwidth]{w7_q3_tree.png}
@@ -724,7 +868,7 @@ Consider the following training dataset for a binary classification problem with
 \noindent{\Large \textsf{\textbf{2024 Apr 28 ET (FN)}}}
 \vspace{0.8em}
 
-\noindent 36. Consider the following decision tree for a classification problem in which all the data-points are constrained to lie in the unit square in the first quadrant. That is $0 \ge x_1, x_2 \le 1$. If a point is picked uniformly at random from the unit square, what is the probability that the decision tree predicts this point as belonging to class 0? Enter your answer correct to two decimal place.
+\noindent 43. Consider the following decision tree for a classification problem in which all the data-points are constrained to lie in the unit square in the first quadrant. That is $0 \ge x_1, x_2 \le 1$. If a point is picked uniformly at random from the unit square, what is the probability that the decision tree predicts this point as belonging to class 0? Enter your answer correct to two decimal place.
 
 \begin{center}
     \includegraphics[width=0.26\textwidth]{w7_q3_tree.png}
@@ -737,7 +881,7 @@ Consider the following training dataset for a binary classification problem with
 \noindent{\Large \textsf{\textbf{2024 Mar 24 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 37. \textbf{Comprehension:} \\
+\noindent 44. \textbf{Comprehension:} \\
 Consider a binary classification problem with a training dataset of 80 points, evenly distributed between two classes (40 points in each class). You decide to train a $k$-NN algorithm with $k = 3$. Each point is considered its own neighbor during classification. \\
 Based on the above data, answer the given subquestions.
 \vspace{0.5em}
@@ -755,7 +899,7 @@ Based on the above data, answer the given subquestions.
 \end{enumerate}
 \vspace{1.5em}
 
-\noindent 38. Select all true statements. (MSQ)
+\noindent 45. Select all true statements. (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item In Decision tree, if a question $Q_1$ is ``better'' than question $Q_2$, then information gains for $Q_1$ is greater than information gains $Q_2$ always.
     \item The training dataset is required while predicting the label of a test-point in the $k$-NN algorithm.
@@ -766,10 +910,38 @@ Based on the above data, answer the given subquestions.
 \hfill [Ans: a, b, d]
 
 \newpage
-\noindent{\Large \textsf{\textbf{Dec 2023 End Term}}}
+\noindent{\Large \textsf{\textbf{2023 Dec 24 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 39. Consider the following training dataset for a binary classification task:
+\noindent 46. Consider the following training dataset for a binary classification task:
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+$X$ & $y$ \\
+\hline
+6 & 1 \\
+20 & 0 \\
+16 & 0 \\
+$-4$ & 1 \\
+0 & 1 \\
+18 & 0 \\
+\hline
+\end{tabular}
+\end{center}
+The following decision tree cleanly separates the two classes, such that the resulting leaves are pure.
+\begin{center}
+    \includegraphics[width=0.18\textwidth]{w7_dec23et_tree.png}
+\end{center}
+Q-1 is of form $x < p$. How many possible integer value can $p$ take?
+
+\hfill [Ans: 10]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2023 Dec 24 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 47. Consider the following training dataset for a binary classification task:
 \begin{center}
 \begin{tabular}{|c|c|}
 \hline
@@ -795,10 +967,10 @@ Q-1 is of form $x < p$. How many possible integer value can $p$ take?
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2023 Sep Term Quiz 2}}}
+\noindent{\Large \textsf{\textbf{2023 Dec 03 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 40. Select all the statements that are true about decision trees and k-Nearest Neighbors (k-NN) in machine learning: (MSQ)
+\noindent 48. Select all the statements that are true about decision trees and k-Nearest Neighbors (k-NN) in machine learning: (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item Decision trees are a supervised learning algorithm used for classifications.
     \item The k-NN algorithm is a lazy learner, which means it doesn't build an explicit model during the training phase.
@@ -809,7 +981,7 @@ Q-1 is of form $x < p$. How many possible integer value can $p$ take?
 \hfill [Ans: a, b, e]
 \vspace{1.5em}
 
-\noindent 41. You are working on a decision tree algorithm to classify whether a bank loan applicant will default on their loan based on several financial factors. The dataset includes Credit Score, Annual Income, Loan Amount, Loan Term as features.
+\noindent 49. You are working on a decision tree algorithm to classify whether a bank loan applicant will default on their loan based on several financial factors. The dataset includes Credit Score, Annual Income, Loan Amount, Loan Term as features.
 
 \noindent The target variable is binary: 1 for ``Default'' and 0 for ``No Default.''
 
@@ -822,23 +994,62 @@ Calculate the Entropy for the initial dataset.
 \hfill [Ans: 0.83 to 0.92]
 \vspace{1.5em}
 
-\noindent 42. Given a training dataset with 100 data points, how many distances would we have to compute in the process of predicting the label of test-point in the k-NN algorithm with $k = 5$
+\noindent 50. Given a training dataset with 100 data points, how many distances would we have to compute in the process of predicting the label of test-point in the k-NN algorithm with $k = 5$
 \vspace{0.3em}
 
 \hfill [Ans: 100]
 \vspace{1.5em}
 
-\noindent 43. If the proportion of points belonging to class 1 in a node is $p$, for what value of $p$ is the node's entropy maximum?
+\noindent 51. If the proportion of points belonging to class 1 in a node is $p$, for what value of $p$ is the node's entropy maximum?
 \vspace{0.3em}
 
 \hfill [Ans: 0.5]
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Sep 2023 End Term}}}
+\noindent{\Large \textsf{\textbf{2023 Sep 03 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 44. You are working on a spam email classification problem. You have collected a dataset of some 1000 emails, labeled as either ``Spam'' or ``Not Spam,'' and you want to build a decision tree to classify them based on certain features. One of the features is the presence of a specific keyword: ``Won.''
+\noindent 52. \textbf{Comprehension:}
+
+\noindent Suppose you are working as a data scientist for a company that sells different types of phone. You are given a dataset containing information about customers and whether they purchased a phone (binary outcome). The dataset has three features: Age group, Income level, and Location.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Customer} & \textbf{Age group} & \textbf{Income level} & \textbf{Location} & \textbf{Purchased Phone} \\
+\hline
+Ram & Young & High & Urban & Yes \\
+\hline
+Karthik & Senior & Low & Suburban & Yes \\
+\hline
+Vishal & Young & Low & Rural & No \\
+\hline
+Nitin & Senior & High & Urban & Yes \\
+\hline
+Srikanth & Young & Low & Suburban & No \\
+\hline
+\end{tabular}
+\end{center}
+You want to build a decision tree to predict whether a customer will purchase a smartphone based on these features.
+
+\noindent Based on the above data, answer the given subquestions.
+
+\vspace{0.5em}
+\noindent (i) Calculate the information gain for the ``Age Group'' feature.
+
+\hfill [Ans: 0.20 to 0.60]
+
+\vspace{0.5em}
+\noindent (ii) Calculate the information gain for the ``Income level'' feature.
+
+\hfill [Ans: 0.20 to 0.60]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2023 Sep 03 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 53. You are working on a spam email classification problem. You have collected a dataset of some 1000 emails, labeled as either ``Spam'' or ``Not Spam,'' and you want to build a decision tree to classify them based on certain features. One of the features is the presence of a specific keyword: ``Won.''
 
 \noindent Here's the breakdown of emails containing or not containing the keyword: ``Won.''
 
@@ -851,7 +1062,7 @@ Calculate the Entropy for the initial dataset.
 \hfill [Ans: 0.10 to 0.60]
 \vspace{1.5em}
 
-\noindent 45. Which of the following statements is/are true about the K-NN algorithm? (MSQ)
+\noindent 54. Which of the following statements is/are true about the K-NN algorithm? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item K-NN is sensitive to outliers in the dataset.
     \item K-NN is a supervised learning algorithm used for classification.
@@ -862,10 +1073,10 @@ Calculate the Entropy for the initial dataset.
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{2023 May Term Quiz 2}}}
+\noindent{\Large \textsf{\textbf{2023 Aug 06 Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 46. Which of the following statements are true about the decision tree algorithm? (MSQ)
+\noindent 55. Which of the following statements are true about the decision tree algorithm? (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item Decision trees are prone to overfit if the maximum depth is set too low.
     \item Decision trees are prone to underfit if the maximum depth is set too low.
@@ -875,7 +1086,7 @@ Calculate the Entropy for the initial dataset.
 \hfill [Ans: b, c, d]
 \vspace{1.5em}
 
-\noindent 47. \textbf{Comprehension:} \\
+\noindent 56. \textbf{Comprehension:} \\
 Consider a binary classification problem and a decision tree that is being trained to classify the points. In one of the internal nodes in this tree, 75\% of the data-points belong to one of the two classes and the rest belong to the other class. You are not given the information about which class is more numerous in this node. \\
 Based on the above data, answer the given subquestions.
 \vspace{0.5em}
@@ -898,10 +1109,24 @@ Based on the above data, answer the given subquestions.
 \vspace{1.5em}
 
 \newpage
-\noindent{\Large \textsf{\textbf{Apr 2023 End Term (FN)}}}
+\noindent{\Large \textsf{\textbf{2023 Apr 30 ET (AN)}}}
 \vspace{0.8em}
 
-\noindent 48. There are 100 data-points at some node in a decision tree. If the entropy of this node is 0.722, which of the following could be the number of data-points that belong to the positive class in this node? Choose all appropriate answers. Use $\log_2$ as always. (MSQ)
+\noindent 57. Consider a decision stump. The information gain for the question at the parent is \textbf{zero}. If the entropy of the left-child is equal to the entropy of the parent, what is the entropy of the right child? Assume that each child has at least one data-point in it and that the entropy of the parent is non-zero.
+\begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
+    \item The entropy of the right-child is equal to half the entropy of the left-child.
+    \item The entropy of the right-child is equal to twice the entropy of the left-child.
+    \item The entropy of the right-child is equal to the entropy of the parent.
+    \item The entropy of the right-child is the sum of the entropies of the parent and the left-child.
+\end{enumerate}
+\hfill [Ans: c]
+\vspace{1.5em}
+
+\newpage
+\noindent{\Large \textsf{\textbf{2023 Apr 30 ET (FN)}}}
+\vspace{0.8em}
+
+\noindent 58. There are 100 data-points at some node in a decision tree. If the entropy of this node is 0.722, which of the following could be the number of data-points that belong to the positive class in this node? Choose all appropriate answers. Use $\log_2$ as always. (MSQ)
 \begin{enumerate}[label=(\alph*), itemsep=2pt, topsep=3pt]
     \item 80
     \item 20
@@ -917,13 +1142,13 @@ Based on the above data, answer the given subquestions.
 \noindent{\Large \textsf{\textbf{2023 Jan Term Quiz 2}}}
 \vspace{0.8em}
 
-\noindent 49. Suppose we have a binary classification dataset with 1000 data points, consisting of 600 points belonging to class 0 and 400 points belonging to class 1. If we use a $k$-nearest neighbor ($k$-NN) model with $k = 900$ to predict the class labels of the data points, how many data points will be classified correctly?
+\noindent 59. Suppose we have a binary classification dataset with 1000 data points, consisting of 600 points belonging to class 0 and 400 points belonging to class 1. If we use a $k$-nearest neighbor ($k$-NN) model with $k = 900$ to predict the class labels of the data points, how many data points will be classified correctly?
 \vspace{0.3em}
 
 \hfill [Ans: 600]
 \vspace{1.5em}
 
-\noindent 50. \textbf{Comprehension:} \\
+\noindent 60. \textbf{Comprehension:} \\
 Consider the following training dataset for a binary classification problem on the left and some decision tree for it on the right. The labels lie in the set $\{+1, -1\}$.
 \begin{center}
     \includegraphics[width=0.85\textwidth]{w7_jan23q2_tree.png}
