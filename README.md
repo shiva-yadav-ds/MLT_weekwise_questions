@@ -24,6 +24,25 @@ python3 scripts/build-seo.py --site-url https://your-domain.example/
 
 Keep only the preferred live domain indexed; use redirects from an old domain when your host supports them. Do not change the deployment URL just to gain rankings.
 
+## Topic filter and question analysis
+
+The reader has a "Filter questions by" menu. *Default* shows the weekly PDF as it is. *Topic-wise* shows the same questions grouped by topic, and one topic can be picked. *Question Analysis* (under Week-12 in the sidebar) counts the questions by week and topic. Direct links: `index.html?week=6&view=topics&topic=ridge` and `index.html?view=analysis&week=6`.
+
+`source/topics.json` holds the topic list and, for every question, a stable id, one main topic and optional further topics (`also`). A question is matched by a fingerprint of its text.
+
+A question with parts (i, ii, …) stores a topic for each part under `parts` instead. *Topic-wise* prints it under every topic it has parts of: the complete shared text once, then only the parts of that topic with their original numbers. `needs` names an earlier part of another topic that a part builds on, which is then printed too. Every part is counted once; the repeated text is never counted.
+
+Topics stand in learning order, not by count or name: what a topic builds on comes before it. `learningOrder` of a topic gives its place in each week (`{"1": 3}` is third in Week 1), and the check stops when a week is not numbered 1, 2, 3, …. The topic menu, *All Topics* and the count tables of the analysis follow it; the charts there rank by count.
+
+After changing a `.tex` source or a topic, run:
+
+```sh
+python3 scripts/build-topics.py --check   # every question has its topic?
+python3 scripts/build-topics.py           # build (needs xelatex, pdftotext and the Python package pypdf)
+```
+
+A new or edited question makes the check stop and print its week, exam and fingerprint: add or update its entry in `source/topics.json`. The build writes `output/pdf/topics/` and `data/topics.json`, which both the filter and the analysis read, so no count is stored anywhere else. The weekly PDFs are never touched.
+
 ## Publish and indexing
 
 1. Publish the updated files through the repository's existing GitHub Pages setup.
