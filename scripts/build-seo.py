@@ -39,6 +39,8 @@ def schema_script(graph, extra=None):
 def head(title, description, path, graph, kind='website', extra=None):
     canonical = BASE + path
     image = BASE + 'assets/mlt-social.png'
+    # the reader opens on the homepage: it needs PDF.js
+    cdn = '  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>\n' if kind == 'website' else ''
     return f'''  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{esc(title)}</title>
@@ -64,7 +66,7 @@ def head(title, description, path, graph, kind='website', extra=None):
   <meta name="twitter:description" content="{esc(description, quote=True)}">
   <meta name="twitter:image" content="{esc(image, quote=True)}">
   <meta name="twitter:image:alt" content="IITM MLT Week Wise Questions — Machine Learning Techniques, Weeks 1–12">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+{cdn}  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="{FONTS}" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="{FONTS}"></noscript>
