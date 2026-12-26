@@ -7,7 +7,7 @@
   <meta name="description" content="Practice IITM MLT Week 4: Maximum Likelihood and MAP Estimation. Browse 55 numbered questions with answer keys, topic guidance and a downloadable Machine Learning Techniques PDF.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Shiva Yadav">
-  <meta name="theme-color" content="#f9f9f6">
+  <meta name="theme-color" content="#f7f8f5">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://shiva-yadav-ds.github.io/MLT_weekwise_questions/week-4.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -26,11 +26,9 @@
   <meta name="twitter:description" content="Practice IITM MLT Week 4: Maximum Likelihood and MAP Estimation. Browse 55 numbered questions with answer keys, topic guidance and a downloadable Machine Learning Techniques PDF.">
   <meta name="twitter:image" content="https://shiva-yadav-ds.github.io/MLT_weekwise_questions/assets/mlt-social.png">
   <meta name="twitter:image:alt" content="IITM MLT Week Wise Questions — Machine Learning Techniques, Weeks 1–12">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap"></noscript>
-  <link rel="stylesheet" href="styles.css?v=scholar-light-5">
+  <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=hub-1">
+  <script src="site.js?v=hub-1" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -101,42 +99,111 @@
 </head>
 <body>
   <a class="skip-link" href="#week-content">Skip to week questions</a>
-  <header class="top-header">
-    <div class="brand-section"><a class="brand-badge" href="https://iitm-scholar-hub.pages.dev/" target="_blank" rel="noopener" title="Part of IITM Scholar Hub">IITM Scholar Hub</a><div class="brand-title">MLT <span>Question Portal</span></div></div>
-    <a class="btn-minimal" href="index.html">All Weeks</a>
-  </header>
-  <main id="week-content" class="week-page">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">IITM MLT questions</a> / Week 4</nav>
-    <div class="gallery-header">
-      <div class="gallery-eyebrow">Machine Learning Techniques · IIT Madras BS</div>
-      <h1 class="gallery-title">IITM MLT Week 4 Questions</h1>
-      <p class="gallery-subtitle">Maximum Likelihood and MAP Estimation</p>
-      <p class="resource-meta">55 numbered question groups · PDF with answer keys · Free to read and download</p>
+  <header class="site-header">
+    <div class="shell site-header-row">
+      <a class="site-brand" href="https://iitm-scholar-hub.pages.dev/" aria-label="Scholar Hub, home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.500"/></svg><span>Scholar Hub</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="https://iitm-scholar-hub.pages.dev/#weekwise-pyqs" class="is-current">PYQs</a>
+        <a href="https://iitm-scholar-hub.pages.dev/course-resources">Courses</a>
+        <details class="menu" data-menu><summary>Calculators <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <ul>
+            <li><a href="https://iitm-scholar-hub.pages.dev/grade-calculator">Grade Calculator</a></li>
+            <li><a href="https://iitm-scholar-hub.pages.dev/cgpa-calculator">CGPA Calculator</a></li>
+            <li><a href="https://iitm-scholar-hub.pages.dev/endterm-marks-predictor">End-Term Marks Predictor</a></li>
+          </ul>
+        </details>
+        <details class="menu" data-menu><summary>Career <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <ul>
+            <li><a href="https://iitm-scholar-hub.pages.dev/resume-generator">Resume Generator</a></li>
+            <li><a href="https://iitm-scholar-hub.pages.dev/roadmaps">Career Roadmaps</a></li>
+          </ul>
+        </details>
+      </nav>
+      <a class="site-search" href="https://iitm-scholar-hub.pages.dev/#search" aria-label="Search Scholar Hub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.300-4.300"/></svg></a>
+      <details class="menu course-menu" data-menu><summary><span class="sr-only">Change course, now </span>MLT <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <ul aria-label="Week-wise courses">
+          <li><a class="menu-link" href="index.html" aria-current="true">Machine Learning Techniques</a></li>
+          <li><a class="subject-link" href="https://shiva-yadav-ds.github.io/MLP-WeekWise-Pyqs/">Machine Learning Practice</a></li>
+          <li><a class="subject-link" href="https://shiva-yadav-ds.github.io/BDM-WeekWise-Pyqs/">Business Data Management</a></li>
+          <li><a class="subject-link" href="https://shiva-yadav-ds.github.io/WeekWise-BusinessAnalytics-Questions/">Business Analytics</a></li>
+          <li><a class="subject-link" href="https://shiva-yadav-ds.github.io/intro-dl-and-genai-WeekWise-Pyq/">Intro to DL &amp; GenAI</a></li>
+          <li><a class="subject-link" href="https://shiva-yadav-ds.github.io/Java-WeekWise-Pyqs/">Programming Concepts Using Java</a></li>
+          <li><a class="subject-link" href="https://shiva-yadav-ds.github.io/Mad-1-WeekWise-Pyqs/">Application Development-1</a></li>
+          <li><a class="subject-link" href="https://shiva-yadav-ds.github.io/MAD-2-WeekWise-Pyq/">Application Development-2</a></li>
+          <li><a class="subject-link" href="https://shiva-yadav-ds.github.io/System-Commands-WeekWise-Pyqs/">System Commands</a></li>
+          <li><a class="subject-link" href="https://23f3004032.github.io/MLF/" target="_blank" rel="noopener">Machine Learning Foundations<span class="menu-by">by 23f3004032</span></a></li>
+          <li><a class="subject-link" href="https://drive.google.com/drive/folders/16rXtil7VPZmqKIHI9Njrr5WKjwjy8Cyd" target="_blank" rel="noopener">Database Management Systems<span class="menu-by">by Preethy, on Google Drive</span></a></li>
+        </ul>
+      </details>
     </div>
-    <section class="study-section" aria-labelledby="question-heading">
-      <h2 id="question-heading">Week 4 question PDF</h2>
-      <p>Practice estimating distribution parameters from observations. The questions cover likelihoods, log-likelihoods, priors and the difference between maximum likelihood and maximum a posteriori estimation.</p>
-      <div class="resource-actions">
-        <a class="btn-primary" href="index.html?week=4">Read Week 4 questions</a>
-        <a class="btn-minimal" href="output/pdf/Mlt_week_4_QP.pdf" download>Download Week 4 PDF</a>
-        <a class="btn-minimal" href="output/pdf/Mlt_week_4_QP.pdf" target="_blank" rel="noopener">Open PDF in new tab</a>
+  </header>
+  <main id="week-content" class="shell week-page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://iitm-scholar-hub.pages.dev/">Home</a></li>
+        <li><a href="https://iitm-scholar-hub.pages.dev/#weekwise-pyqs">Week-wise PYQs</a></li>
+        <li><a href="index.html">MLT</a></li>
+        <li aria-current="page">Week 4</li>
+      </ol>
+    </nav>
+    <article>
+      <p class="course-line">Machine Learning Techniques</p>
+      <h1>Week 4: Maximum Likelihood and MAP Estimation</h1>
+      <p class="resource-meta">55 numbered question groups · PDF with answer keys · Free to read and download</p>
+      <div class="actions">
+        <a class="button button-primary" href="index.html?week=4">Read questions</a>
+        <a class="button" href="output/pdf/Mlt_week_4_QP.pdf" download>Download PDF</a>
+        <a class="text-link" href="output/pdf/Mlt_week_4_QP.pdf" target="_blank" rel="noopener">Open PDF in new tab</a>
       </div>
-      <p>The complete question statements, options, numerical data and any supporting graphs or tables are in the PDF. Numbered comprehension questions can include several subquestions. Answer keys are included for checking your attempt; these are not full worked solutions.</p>
-    </section>
-    <section class="study-section" aria-labelledby="topics-heading">
-      <h2 id="topics-heading">Topics covered in this collection</h2>
-      <ul class="revision-list"><li>Likelihood and log-likelihood</li><li>Maximum likelihood estimation (MLE)</li><li>Beta distributions and Bayesian priors</li><li>Maximum a posteriori estimation (MAP)</li></ul>
-    </section>
-    <section class="study-section" aria-labelledby="revision-heading">
-      <h2 id="revision-heading">How to approach these questions</h2>
-      <ul class="revision-list"><li>Write the joint likelihood for independent observations before taking logarithms.</li><li>Differentiate with respect to the parameter and check the allowed parameter range.</li><li>For MAP estimation, include the prior as well as the likelihood before finding the optimum.</li></ul>
-      <p>Attempt the questions using the assumptions and notation stated in each problem. For short-answer questions, round only at the final step to the requested precision. Check the provided key after solving and revisit the relevant concept when an answer differs.</p>
-    </section>
-    <nav class="week-pagination" aria-label="Adjacent weeks"><a href="week-3.html">← Week 3</a><a href="index.html">All 12 weeks</a><a href="week-5.html">Week 5 →</a></nav>
-    <nav class="study-section" aria-label="All week topic guides"><h2>More MLT week wise questions</h2><p><a href="week-1.html">Week 1: Principal Component Analysis (PCA)</a> · <a href="week-2.html">Week 2: Kernels and Kernel PCA</a> · <a href="week-3.html">Week 3: K-means Clustering</a> · <a href="week-4.html">Week 4: Maximum Likelihood and MAP Estimation</a> · <a href="week-5.html">Week 5: Linear and Kernel Regression</a> · <a href="week-6.html">Week 6: Ridge Regression and Model Selection</a> · <a href="week-7.html">Week 7: K-nearest Neighbors and Decision Trees</a> · <a href="week-8.html">Week 8: Naive Bayes Classification</a> · <a href="week-9.html">Week 9: Perceptron and Logistic Regression</a> · <a href="week-10.html">Week 10: Support Vector Machines (Hard and Soft Margin)</a> · <a href="week-11.html">Week 11: Ensemble Learning: Bagging and Boosting</a> · <a href="week-12.html">Week 12: Neural Networks and Loss Functions</a></p></nav>
-    <footer class="gallery-footer">
-      <p class="footer-disclaimer-text">Curated by <a href="https://shiva-yadav-ds.vercel.app/" rel="noopener">Shiva (25f1000035)</a>. Unofficial student-created resource for study and revision. Not affiliated with IIT Madras.</p>
-    </footer>
+      <p>Practice estimating distribution parameters from observations. The questions cover likelihoods, log-likelihoods, priors and the difference between maximum likelihood and maximum a posteriori estimation.</p>
+      <section aria-labelledby="topics-heading">
+        <h2 id="topics-heading">Topics covered</h2>
+        <ul class="plain-list"><li>Likelihood and log-likelihood</li><li>Maximum likelihood estimation (MLE)</li><li>Beta distributions and Bayesian priors</li><li>Maximum a posteriori estimation (MAP)</li></ul>
+      </section>
+      <section aria-labelledby="revision-heading">
+        <h2 id="revision-heading">How to approach these questions</h2>
+        <ul class="plain-list"><li>Write the joint likelihood for independent observations before taking logarithms.</li><li>Differentiate with respect to the parameter and check the allowed parameter range.</li><li>For MAP estimation, include the prior as well as the likelihood before finding the optimum.</li></ul>
+        <p>Attempt the questions using the assumptions and notation stated in each problem. For short-answer questions, round only at the final step to the requested precision. Check the provided key after solving and revisit the relevant concept when an answer differs.</p>
+      </section>
+      <section aria-labelledby="pdf-heading">
+        <h2 id="pdf-heading">What is in the PDF</h2>
+        <p>The complete question statements, options, numerical data and any supporting graphs or tables are in the PDF. Numbered comprehension questions can include several subquestions. Answer keys are included for checking your attempt; these are not full worked solutions.</p>
+      </section>
+      <nav class="steps" aria-label="Previous and next week"><a class="step step-prev" rel="prev" href="week-3.html"><span>Previous</span><strong>Week 3: K-means Clustering</strong></a><a class="step step-next" rel="next" href="week-5.html"><span>Next</span><strong>Week 5: Linear and Kernel Regression</strong></a></nav>
+    </article>
+    <nav class="other-weeks" aria-labelledby="weeks-heading">
+      <h2 id="weeks-heading">MLT weeks</h2>
+      <ol>
+          <li><a href="week-1.html">Week 1: Principal Component Analysis (PCA)</a></li>
+          <li><a href="week-2.html">Week 2: Kernels and Kernel PCA</a></li>
+          <li><a href="week-3.html">Week 3: K-means Clustering</a></li>
+          <li><a href="week-4.html" aria-current="page">Week 4: Maximum Likelihood and MAP Estimation</a></li>
+          <li><a href="week-5.html">Week 5: Linear and Kernel Regression</a></li>
+          <li><a href="week-6.html">Week 6: Ridge Regression and Model Selection</a></li>
+          <li><a href="week-7.html">Week 7: K-nearest Neighbors and Decision Trees</a></li>
+          <li><a href="week-8.html">Week 8: Naive Bayes Classification</a></li>
+          <li><a href="week-9.html">Week 9: Perceptron and Logistic Regression</a></li>
+          <li><a href="week-10.html">Week 10: Support Vector Machines (Hard and Soft Margin)</a></li>
+          <li><a href="week-11.html">Week 11: Ensemble Learning: Bagging and Boosting</a></li>
+          <li><a href="week-12.html">Week 12: Neural Networks and Loss Functions</a></li>
+      </ol>
+      <a class="text-link" href="index.html?view=analysis&amp;week=4">Week 4 question analysis</a>
+    </nav>
   </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <nav aria-label="Scholar Hub">
+        <a href="https://iitm-scholar-hub.pages.dev/#weekwise-pyqs">Week-wise PYQs</a>
+        <a href="https://iitm-scholar-hub.pages.dev/course-resources">Courses</a>
+        <a href="https://iitm-scholar-hub.pages.dev/grade-calculator">Grade Calculator</a>
+        <a href="https://iitm-scholar-hub.pages.dev/cgpa-calculator">CGPA Calculator</a>
+        <a href="https://iitm-scholar-hub.pages.dev/endterm-marks-predictor">End-Term Marks Predictor</a>
+        <a href="https://iitm-scholar-hub.pages.dev/resume-generator">Resume Generator</a>
+        <a href="https://iitm-scholar-hub.pages.dev/roadmaps">Career Roadmaps</a>
+      </nav>
+      <p>Curated by Shiva (25f1000035): <a href="https://shiva-yadav-ds.vercel.app/" target="_blank" rel="noopener">Portfolio</a>, <a href="https://github.com/shiva-yadav-ds" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.linkedin.com/in/shiva-yadav-4043912b9/" target="_blank" rel="noopener">LinkedIn</a></p>
+      <p>Unofficial student-created resource for study and revision. Not affiliated with IIT Madras.</p>
+    </div>
+  </footer>
 </body>
 </html>

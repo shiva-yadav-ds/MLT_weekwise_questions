@@ -19,13 +19,16 @@ const WEEKS_DATA = [
 ];
 const PDF_VERSION = "b6b6eb385a05";
 const pdfUrl = week => `${week.pdf}?v=${PDF_VERSION}`;
-const ANALYSIS_VERSION = "1";
+const ANALYSIS_VERSION = "2";
 const ANALYSIS_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17V5"/></svg>`;
+const COURSE = "MLT";
+const weekLabel = week => week.name.replace("-", " ");      // "Week 3"
 
 // App State
 let currentWeekId = null;
 let isDrawerCollapsed = false;
 let readerView = { view: "", topic: "" };   // how the reader shows its week: "" is the exam order, "topics" is topic-wise
+const isSmall = () => window.innerWidth <= 768;  // the weeks open over the page there
 let readerWeekId = null;                    // the week in the reader, also while the analysis covers it
 
 // DOM Elements
@@ -36,6 +39,7 @@ const leftDrawer = document.getElementById("leftDrawer");
 const weeksGrid = document.getElementById("weeksGrid");
 const drawerWeeksList = document.getElementById("drawerWeeksList");
 const collapsedRailItems = document.getElementById("collapsedRailItems");
+const rightStage = document.getElementById("rightStage");
 
 const pdfFrame = document.getElementById("pdfFrame");
 
@@ -86,8 +90,8 @@ function renderPdfStatus(week, mode) {
     <p class="pdf-status-hint">${hint}</p>
     ${mode === "loading" ? "" : `
       <div class="pdf-status-actions">
-        <a class="btn-primary" href="${url}" target="_blank" rel="noopener">Open PDF</a>
-        <a class="btn-minimal" href="${url}" download="${week.pdf.split("/").pop()}">Download</a>
+        <a class="button button-primary" href="${url}" target="_blank" rel="noopener">Open PDF</a>
+        <a class="button" href="${url}" download="${week.pdf.split("/").pop()}">Download</a>
       </div>`}`;
   pdfStatus.hidden = false;
 }
@@ -128,7 +132,15 @@ function readerUrlFor(weekId) {
 // The reader reports here when its filter changes, so that the next week opens in the same view
 function readerChanged(view, topic) {
   readerView = { view, topic };
-  if (readerWeekId) pdfFrame.dataset.src = readerUrlFor(readerWeekId);
+  if (!readerWeekId) return;
+  pdfFrame.dataset.src = readerUrlFor(readerWeekId);
+  setAddress(weekAddress(readerWeekId), true);
+}
+
+// The frame moves without adding steps to the browser's history, so Back goes to the last page of this site.
+function openFrame(address) {
+  if (pdfFrame.contentWindow) pdfFrame.contentWindow.location.replace(address);
+  else pdfFrame.src = address;
 }
 
 async function loadPdf(week) {
@@ -142,7 +154,7 @@ async function loadPdf(week) {
     pdfFrame.hidden = false;
     if (pdfFrame.dataset.src === readerUrl) return; // this week is already open
     pdfFrame.dataset.src = readerUrl;
-    pdfFrame.src = readerUrl;
+    openFrame(readerUrl);
     return;
   }
 
@@ -217,14 +229,10 @@ function stopPdfLoading() {
 const currentWeekTitle = document.getElementById("currentWeekTitle");
 
 const btnCollapseDrawer = document.getElementById("btnCollapseDrawer");
-const btnHeaderHome = document.getElementById("btnHeaderHome");
 const btnPdfHome = document.getElementById("btnPdfHome");
 
 const btnDownloadPdf = document.getElementById("btnDownloadPdf");
 const btnFullscreenPdf = document.getElementById("btnFullscreenPdf");
-const subjectLinks = document.getElementById("subjectLinks");
-const subjectScrollPrev = document.getElementById("subjectScrollPrev");
-const subjectScrollNext = document.getElementById("subjectScrollNext");
 
 /**
  * Initialize Portal
@@ -235,29 +243,54 @@ function init() {
   renderCollapsedRail();
   attachEventListeners();
 
-  // Check URL query parameters (e.g. ?week=1)
-  const params = new URLSearchParams(window.location.search);
-  const weekParam = params.get("week");
-  if (params.get("view") === "analysis") {
-    openAnalysis(weekParam);
-  } else if (weekParam) {
-    const weekId = parseInt(weekParam, 10);
-    if (!isNaN(weekId) && WEEKS_DATA.some(w => w.id === weekId)) {
-      const topic = params.get("topic") ?? "";
-      selectWeek(weekId, params.get("view") === "topics" ? { view: "topics", topic: /^[a-z0-9-]+$/.test(topic) ? topic : "" } : undefined);
-    }
-  }
+  followAddress();
+  window.addEventListener("popstate", followAddress);
 }
 
 /**
- * Render Centered Week Cards (6 Left, 6 Right List, no duplicate titles)
+ * The address says what is open (?week=3, ?week=3&view=topics&topic=ID, ?view=analysis), so
+ * reload, bookmarks and the Back button work.
+ */
+let following = false;                      // the address was changed by the browser: do not change it again
+function setAddress(query, replace = false) {
+  if (following || !window.history?.pushState || query === window.location.search) return;
+  window.history[replace ? "replaceState" : "pushState"](null, "", window.location.pathname + query);
+}
+
+function weekAddress(weekId) {
+  const { view, topic } = readerView;
+  return `?week=${weekId}${view ? `&view=${view}` : ""}${topic ? `&topic=${topic}` : ""}`;
+}
+
+function followAddress() {
+  const params = new URLSearchParams(window.location.search);
+  const weekParam = params.get("week"), weekId = parseInt(weekParam, 10);
+  following = true;
+  if (params.get("view") === "analysis") {
+    openAnalysis(weekParam);
+  } else if (WEEKS_DATA.some(w => w.id === weekId)) {
+    const topic = params.get("topic") ?? "";
+    selectWeek(weekId, params.get("view") === "topics" ? { view: "topics", topic: /^[a-z0-9-]+$/.test(topic) ? topic : "" } : { view: "", topic: "" });
+  } else if (currentWeekId || !analysisView.hidden) {
+    returnToCenter();
+  }
+  following = false;
+}
+
+/**
+ * The week rows are links in the HTML, so they work without JavaScript. Here they open the reader directly.
  */
 function renderCenterGallery() {
-  // Links and their text are rendered in HTML so they work without JavaScript.
+  const plain = event => !(event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey);
+  document.querySelectorAll("[data-open-analysis]").forEach(link => link.addEventListener("click", event => {
+    if (!plain(event)) return;
+    event.preventDefault();
+    openAnalysis(0);
+  }));
   weeksGrid.querySelectorAll("a[data-week-id]").forEach(card => {
     card.addEventListener("click", event => {
       // Preserve normal new-tab behavior and the dedicated week overview URL.
-      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (!plain(event)) return;
       event.preventDefault();
       selectWeek(Number(card.dataset.weekId));
     });
@@ -265,76 +298,77 @@ function renderCenterGallery() {
 }
 
 /**
- * Render Clean Weeks List in Drawer (Week-1 to Week-7 buttons)
+ * The week list beside the reader
  */
 function renderDrawerWeeksList() {
+  const topics = new Map([...weeksGrid.querySelectorAll("a[data-week-id]")].map(row => [Number(row.dataset.weekId), row.querySelector(".week-row-topic").textContent]));
   drawerWeeksList.innerHTML = "";
-  WEEKS_DATA.forEach(week => {
-    const btn = document.createElement("button");
-    btn.className = `week-nav-btn ${week.id === currentWeekId ? "active" : ""}`;
-    btn.setAttribute("data-nav-week-id", week.id);
-    btn.innerHTML = `
-      <span>Week-${week.id}</span>
-      <span class="week-nav-arrow">→</span>
-    `;
-    btn.addEventListener("click", () => {
-      selectWeek(week.id);
-      // On mobile / tablet screens, collapse drawer after picking a week so PDF is immediately visible
-      if (window.innerWidth <= 768) {
-        toggleDrawer(true);
-      }
-    });
-    drawerWeeksList.appendChild(btn);
-  });
 
   const analysisBtn = document.createElement("button");
   analysisBtn.className = "week-nav-btn";
+  analysisBtn.setAttribute("type", "button");
   analysisBtn.setAttribute("data-nav-analysis", "");
-  analysisBtn.innerHTML = `<span class="week-nav-icon">${ANALYSIS_ICON}Question Analysis</span>`;
-  analysisBtn.addEventListener("click", () => openAnalysis());
+  analysisBtn.innerHTML = `${ANALYSIS_ICON}Question Analysis`;
+  analysisBtn.addEventListener("click", () => { openAnalysis(); if (isSmall()) toggleDrawer(true); });
   drawerWeeksList.appendChild(analysisBtn);
+
+  WEEKS_DATA.forEach(week => {
+    const item = document.createElement("div");
+    const btn = document.createElement("button");
+    btn.className = "week-nav-btn";
+    btn.setAttribute("type", "button");
+    btn.setAttribute("data-nav-week-id", week.id);
+    btn.innerHTML = `<b>${weekLabel(week)}</b><span></span>`;
+    if (topics.has(week.id)) btn.querySelector("span").textContent = topics.get(week.id);
+    btn.addEventListener("click", () => {
+      selectWeek(week.id);
+      if (isSmall()) toggleDrawer(true);
+    });
+    item.appendChild(btn);
+    const about = document.createElement("a");
+    about.className = "text-link week-about";
+    about.href = `week-${week.id}.html`;
+    about.textContent = "Topics and tips";
+    item.appendChild(about);
+    drawerWeeksList.appendChild(item);
+  });
 }
 
 /**
- * Render Collapsed Rail (5-space slim vertical rail)
+ * The slim rail that stays when the week list is closed on a wide screen
  */
 function renderCollapsedRail() {
   collapsedRailItems.innerHTML = "";
 
-  // Expand Button
   const expandBtn = document.createElement("button");
   expandBtn.className = "rail-btn";
-  expandBtn.title = "Expand Weeks Sidebar";
-  expandBtn.setAttribute("aria-label", "Expand weeks sidebar");
-  expandBtn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m13 9 3 3-3 3"/></svg>`;
-  expandBtn.addEventListener("click", () => toggleDrawer(false));
+  expandBtn.id = "btnExpandDrawer";
+  expandBtn.title = "Open the week list";
+  expandBtn.setAttribute("type", "button");
+  expandBtn.setAttribute("aria-label", "Open the week list");
+  expandBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m13 9 3 3-3 3"/></svg>`;
+  expandBtn.addEventListener("click", () => { toggleDrawer(false); btnCollapseDrawer.focus(); });
   collapsedRailItems.appendChild(expandBtn);
-
-  // Home Button
-  const homeBtn = document.createElement("button");
-  homeBtn.className = "rail-btn";
-  homeBtn.title = "Return to All Weeks";
-  homeBtn.innerHTML = `⌂`;
-  homeBtn.addEventListener("click", returnToCenter);
-  collapsedRailItems.appendChild(homeBtn);
 
   const divider = document.createElement("div");
   divider.className = "rail-divider";
   collapsedRailItems.appendChild(divider);
 
-  // Vertical stacked week buttons: W1, W2, ..., W7
   WEEKS_DATA.forEach(week => {
     const btn = document.createElement("button");
-    btn.className = `rail-btn ${week.id === currentWeekId ? "active" : ""}`;
+    btn.className = "rail-btn";
+    btn.setAttribute("type", "button");
     btn.setAttribute("data-rail-week-id", week.id);
-    btn.title = `Week-${week.id}`;
-    btn.textContent = `W${week.id}`;
+    btn.setAttribute("aria-label", weekLabel(week));
+    btn.title = weekLabel(week);
+    btn.textContent = weekLabel(week).startsWith("Week ") ? `W${week.id}` : "Old";
     btn.addEventListener("click", () => selectWeek(week.id));
     collapsedRailItems.appendChild(btn);
   });
 
   const analysisBtn = document.createElement("button");
   analysisBtn.className = "rail-btn";
+  analysisBtn.setAttribute("type", "button");
   analysisBtn.setAttribute("data-nav-analysis", "");
   analysisBtn.title = "Question Analysis";
   analysisBtn.setAttribute("aria-label", "Question Analysis");
@@ -343,21 +377,24 @@ function renderCollapsedRail() {
   collapsedRailItems.appendChild(analysisBtn);
 }
 
+// Marks the open week, or the analysis, in the list and the rail
+function markOpen(weekId) {
+  document.querySelectorAll("[data-nav-week-id], [data-rail-week-id]").forEach(btn => {
+    const on = weekId !== null && Number(btn.getAttribute("data-nav-week-id") ?? btn.getAttribute("data-rail-week-id")) === weekId;
+    btn.classList.toggle("active", on);
+    on ? btn.setAttribute("aria-current", "true") : btn.removeAttribute("aria-current");
+  });
+}
+
 // Show the weeks sidebar with the stage next to it
 function openSplitView() {
   // Reclaim vertical screen space: hide main top-header in PDF mode
   document.body.classList.add("pdf-active");
   appViewport.classList.add("state-split");
 
-  // On mobile / tablet devices (<= 768px), direct open PDF immediately without blocking drawer!
-  if (window.innerWidth <= 768) {
-    toggleDrawer(true);
-  } else {
-    // On desktop, keep drawer open or maintain user preference
-    if (isDrawerCollapsed) {
-      toggleDrawer(false);
-    }
-  }
+  // On a small screen the questions come first; the weeks open over them
+  if (isSmall()) toggleDrawer(true);
+  else if (isDrawerCollapsed) toggleDrawer(false);
 }
 
 /**
@@ -372,51 +409,46 @@ function selectWeek(weekId, reading) {
   if (reading) readerView = { ...reading };
   else if (weekId !== readerWeekId) readerView.topic = "";
   readerWeekId = weekId;
-  openSplitView();
+  if (!appViewport.classList.contains("state-split")) openSplitView();
   showAnalysis(false);
+  setAddress(weekAddress(weekId));
+  document.title = `${weekLabel(week)} questions | ${COURSE} | IITM Scholar Hub`;
 
   // Update PDF viewer
   loadPdf(week);
   currentWeekTitle.textContent = `Week-${week.id}`;
   pdfFrame.title = `IITM MLT Week ${week.id} questions and answer key`;
-
-  // Update active state in Drawer buttons
-  document.querySelectorAll("[data-nav-week-id]").forEach(btn => {
-    const id = parseInt(btn.getAttribute("data-nav-week-id"), 10);
-    btn.classList.toggle("active", id === weekId);
-  });
-
-  // Update active state in Rail buttons
-  document.querySelectorAll("[data-rail-week-id]").forEach(btn => {
-    const id = parseInt(btn.getAttribute("data-rail-week-id"), 10);
-    btn.classList.toggle("active", id === weekId);
-  });
+  markOpen(weekId);
 }
 
 /**
  * Question Analysis (analysis.js and analysis.css, fetched when it is opened first)
  */
+const HOME_TITLE = document.title;
 const analysisView = document.getElementById("analysisView");
 let analysisReady = null;
 
 function showAnalysis(on) {
   analysisView.hidden = !on;
   pdfContainer.classList.toggle("is-covered", on);
-  document.querySelectorAll("[data-nav-analysis]").forEach(btn => btn.classList.toggle("active", on));
+  document.querySelectorAll("[data-nav-analysis]").forEach(btn => { btn.classList.toggle("active", on); btn.setAttribute("aria-pressed", String(on)); });
 }
 
 function openAnalysis(week) {
   currentWeekId = null;
-  document.querySelectorAll("[data-nav-week-id], [data-rail-week-id]").forEach(btn => btn.classList.remove("active"));
-  openSplitView();
+  markOpen(null);
+  if (!appViewport.classList.contains("state-split")) openSplitView();
   showAnalysis(true);
+  setAddress(`?view=analysis${Number(week) ? `&week=${Number(week)}` : ""}`);
+  document.title = `Question Analysis | ${COURSE} | IITM Scholar Hub`;
   analysisReady ??= Promise.all([
     new Promise((done, fail) => document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: `analysis.css?v=${ANALYSIS_VERSION}`, onload: done, onerror: fail }))),
     import(`./analysis.js?v=${ANALYSIS_VERSION}`)
-  ]).then(([, page]) => page.createAnalysis(analysisView, { openQuestions: (weekId, topic) => selectWeek(weekId, { view: "topics", topic }), goHome: returnToCenter }));
+  ]).then(([, page]) => page.createAnalysis(analysisView, { course: COURSE, openWeeks: () => toggleDrawer(false), openQuestions: (weekId, topic) => selectWeek(weekId, { view: "topics", topic }), goHome: returnToCenter }));
   analysisReady.then(page => page.show(week === undefined ? undefined : Number(week) || 0)).catch(() => {
     analysisReady = null;
-    analysisView.textContent = "The analysis could not be loaded. Please check the connection and open it again.";
+    analysisView.innerHTML = `<div class="analysis-failed" role="alert"><p>The analysis could not be loaded. Please check the connection.</p><button type="button" class="button">Try again</button></div>`;
+    analysisView.querySelector("button").addEventListener("click", () => openAnalysis(week));
   });
 }
 
@@ -430,7 +462,12 @@ function toggleDrawer(forceCollapse) {
     isDrawerCollapsed = !isDrawerCollapsed;
   }
 
+  const wasOpen = !leftDrawer.classList.contains("collapsed");
   leftDrawer.classList.toggle("collapsed", isDrawerCollapsed);
+  rightStage.inert = isSmall() && !isDrawerCollapsed;     // behind the open list on a small screen
+  if (!isSmall() || wasOpen === !isDrawerCollapsed) return;
+  if (!isDrawerCollapsed) (drawerWeeksList.querySelector(".active") ?? btnCollapseDrawer).focus();
+  else (analysisView.hidden ? pdfFrame : analysisView.querySelector("button"))?.focus?.();
 }
 
 /**
@@ -443,48 +480,30 @@ function returnToCenter() {
   readerWeekId = null;
   readerView = { view: "", topic: "" };
   showAnalysis(false);
+  rightStage.inert = false;
+  if (pdfFrame.dataset.src) openFrame("about:blank");      // stops the reader and its downloads
   pdfFrame.removeAttribute("src");
   delete pdfFrame.dataset.src;
   stopPdfLoading();
-
-  // Reset active classes
-  document.querySelectorAll("[data-nav-week-id]").forEach(btn => btn.classList.remove("active"));
-  document.querySelectorAll("[data-rail-week-id]").forEach(btn => btn.classList.remove("active"));
+  markOpen(null);
+  setAddress("");
+  document.title = HOME_TITLE;
 }
 
 /**
  * Attach UI Event Listeners
  */
 function attachEventListeners() {
-  const scrollSubjects = direction => {
-    if (!subjectLinks) return;
-    const distance = Math.max(240, Math.round(subjectLinks.clientWidth * 0.72));
-    subjectLinks.scrollBy({ left: direction * distance, behavior: "smooth" });
-  };
-
-  subjectScrollPrev?.addEventListener("click", () => scrollSubjects(-1));
-  subjectScrollNext?.addEventListener("click", () => scrollSubjects(1));
-
-  // Disable the carousel arrows when there is nothing more to scroll to.
-  const syncSubjectArrows = () => {
-    if (!subjectLinks) return;
-    const max = subjectLinks.scrollWidth - subjectLinks.clientWidth - 2;
-    if (subjectScrollPrev) subjectScrollPrev.disabled = subjectLinks.scrollLeft <= 2;
-    if (subjectScrollNext) subjectScrollNext.disabled = subjectLinks.scrollLeft >= max;
-  };
-  subjectLinks?.addEventListener("scroll", syncSubjectArrows, { passive: true });
-  window.addEventListener("resize", syncSubjectArrows);
-  syncSubjectArrows();
-
-  // Collapse button inside drawer
   if (btnCollapseDrawer) {
     btnCollapseDrawer.addEventListener("click", () => toggleDrawer(true));
   }
 
-  // Top header button to return home
-  if (btnHeaderHome) {
-    btnHeaderHome.addEventListener("click", returnToCenter);
-  }
+  document.getElementById("drawerBackdrop")?.addEventListener("click", () => toggleDrawer(true));
+  document.getElementById("btnDrawerHome")?.addEventListener("click", event => {
+    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    returnToCenter();
+  });
 
   // PDF toolbar buttons
   if (btnPdfHome) {
@@ -522,7 +541,8 @@ function attachEventListeners() {
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (appViewport.classList.contains("state-split")) {
-        returnToCenter();
+        if (isSmall() && !isDrawerCollapsed) toggleDrawer(true);
+        else returnToCenter();
       }
     }
     if (e.key === "[") {
@@ -537,9 +557,9 @@ function attachEventListeners() {
 document.addEventListener("DOMContentLoaded", init);
 
 // The PDF reader's library is fetched quietly while a week is being chosen, so the week opens sooner.
-// Not when the browser asks to save data.
+// Not when the browser asks to save data or the connection is very slow.
 function warmReader() {
-  if (!USE_SCRATCH_READER || navigator.connection?.saveData || pdfFrame.dataset.src) return;
+  if (!USE_SCRATCH_READER || navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType ?? "") || pdfFrame.dataset.src) return;
   for (const file of ["pdf.min.mjs", "pdf.worker.min.mjs"]) {
     fetch(`https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/${file}`, { priority: "low" }).then(answer => answer.blob()).catch(() => {});
   }

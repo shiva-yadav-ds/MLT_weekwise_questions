@@ -26,7 +26,7 @@ Keep only the preferred live domain indexed; use redirects from an old domain wh
 
 ## Topic filter and question analysis
 
-The reader has a "Filter questions by" menu. *Default* shows the weekly PDF as it is. *Topic-wise* shows the same questions grouped by topic, and one topic can be picked. *Question Analysis* (under Week-12 in the sidebar) counts the questions by week and topic. Direct links: `index.html?week=6&view=topics&topic=ridge` and `index.html?view=analysis&week=6`.
+The reader has a "Questions" menu. *Exam order* shows the weekly PDF as it is. *Topic-wise* shows the same questions grouped by topic, and one topic can be picked. *Question Analysis* (under Week-12 in the sidebar) counts the questions by week and topic. Direct links: `index.html?week=6&view=topics&topic=ridge` and `index.html?view=analysis&week=6`.
 
 `source/topics.json` holds the topic list and, for every question, a stable id, one main topic and optional further topics (`also`). A question is matched by a fingerprint of its text.
 
@@ -61,3 +61,7 @@ python3 -m http.server 8000
 Open http://localhost:8000/ to check the homepage, week guides and PDF reader. No external fonts or runtime libraries are required.
 
 Curated by Shiva (25f1000035). This resource is not affiliated with IIT Madras.
+
+## Shared design
+
+`styles.css`, `analysis.css`, `analysis.js`, `site.js` and `scripts/portal_page.py` are the same in all nine week-wise portals and follow the design of IITM Scholar Hub. Copy a change in one of them to the other portals. Scholar Hub also serves this portal at `/notes/`; this address keeps working.

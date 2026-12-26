@@ -8,7 +8,7 @@
   <meta name="description" content="Practice IITM Machine Learning Techniques (MLT) with week wise questions and PYQ PDFs for Weeks 1–12. Includes answer keys for IIT Madras BS Data Science revision.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Shiva Yadav">
-  <meta name="theme-color" content="#f9f9f6">
+  <meta name="theme-color" content="#f7f8f5">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://shiva-yadav-ds.github.io/MLT_weekwise_questions/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -28,11 +28,9 @@
   <meta name="twitter:image" content="https://shiva-yadav-ds.github.io/MLT_weekwise_questions/assets/mlt-social.png">
   <meta name="twitter:image:alt" content="IITM MLT Week Wise Questions — Machine Learning Techniques, Weeks 1–12">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap"></noscript>
-  <link rel="stylesheet" href="styles.css?v=scholar-light-5">
+  <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=hub-1">
+  <script src="site.js?v=hub-1" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -141,272 +139,164 @@
         <!-- SEO:HEAD:END -->
 </head>
 <body>
-  <a class="skip-link" href="#centerGallery">Skip to week questions</a>
-
-  <!-- Top Navigation Bar -->
-  <header class="top-header">
-    <div class="brand-section">
-      <a class="brand-badge" href="https://iitm-scholar-hub.pages.dev/" target="_blank" rel="noopener" title="Part of IITM Scholar Hub">IITM Scholar Hub</a>
-      <div class="brand-title">MLT <span>Question Portal</span></div>
-    </div>
-
-    <div class="header-actions">
-      <button id="btnHeaderHome" class="btn-minimal" title="Return to Center Overview">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-          <polyline points="9 22 9 12 15 12 15 22"/>
-        </svg>
-        All Weeks
-      </button>
-      <span class="student-tag">25f1000035</span>
+  <a class="skip-link" href="#weeks">Skip to week questions</a>
+  <header class="site-header">
+    <div class="shell site-header-row">
+      <a class="site-brand" href="https://iitm-scholar-hub.pages.dev/" aria-label="Scholar Hub, home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.500"/></svg><span>Scholar Hub</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="https://iitm-scholar-hub.pages.dev/#weekwise-pyqs" class="is-current">PYQs</a>
+        <a href="https://iitm-scholar-hub.pages.dev/course-resources">Courses</a>
+        <details class="menu" data-menu><summary>Calculators <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <ul>
+            <li><a href="https://iitm-scholar-hub.pages.dev/grade-calculator">Grade Calculator</a></li>
+            <li><a href="https://iitm-scholar-hub.pages.dev/cgpa-calculator">CGPA Calculator</a></li>
+            <li><a href="https://iitm-scholar-hub.pages.dev/endterm-marks-predictor">End-Term Marks Predictor</a></li>
+          </ul>
+        </details>
+        <details class="menu" data-menu><summary>Career <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <ul>
+            <li><a href="https://iitm-scholar-hub.pages.dev/resume-generator">Resume Generator</a></li>
+            <li><a href="https://iitm-scholar-hub.pages.dev/roadmaps">Career Roadmaps</a></li>
+          </ul>
+        </details>
+      </nav>
+      <a class="site-search" href="https://iitm-scholar-hub.pages.dev/#search" aria-label="Search Scholar Hub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.300-4.300"/></svg></a>
+      <details class="menu course-menu" data-menu><summary><span class="sr-only">Change course, now </span>MLT <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <ul aria-label="Week-wise courses">
+          <li><a class="menu-link" href="index.html" aria-current="true">Machine Learning Techniques</a></li>
+          <li><a class="subject-link" href="https://shiva-yadav-ds.github.io/MLP-WeekWise-Pyqs/">Machine Learning Practice</a></li>
+          <li><a class="subject-link" href="https://shiva-yadav-ds.github.io/BDM-WeekWise-Pyqs/">Business Data Management</a></li>
+          <li><a class="subject-link" href="https://shiva-yadav-ds.github.io/WeekWise-BusinessAnalytics-Questions/">Business Analytics</a></li>
+          <li><a class="subject-link" href="https://shiva-yadav-ds.github.io/intro-dl-and-genai-WeekWise-Pyq/">Intro to DL &amp; GenAI</a></li>
+          <li><a class="subject-link" href="https://shiva-yadav-ds.github.io/Java-WeekWise-Pyqs/">Programming Concepts Using Java</a></li>
+          <li><a class="subject-link" href="https://shiva-yadav-ds.github.io/Mad-1-WeekWise-Pyqs/">Application Development-1</a></li>
+          <li><a class="subject-link" href="https://shiva-yadav-ds.github.io/MAD-2-WeekWise-Pyq/">Application Development-2</a></li>
+          <li><a class="subject-link" href="https://shiva-yadav-ds.github.io/System-Commands-WeekWise-Pyqs/">System Commands</a></li>
+          <li><a class="subject-link" href="https://23f3004032.github.io/MLF/" target="_blank" rel="noopener">Machine Learning Foundations<span class="menu-by">by 23f3004032</span></a></li>
+          <li><a class="subject-link" href="https://drive.google.com/drive/folders/16rXtil7VPZmqKIHI9Njrr5WKjwjy8Cyd" target="_blank" rel="noopener">Database Management Systems<span class="menu-by">by Preethy, on Google Drive</span></a></li>
+        </ul>
+      </details>
     </div>
   </header>
 
-  <!-- Main Viewport -->
   <main id="appViewport" class="app-viewport">
 
-    <!-- Mode 1: Central Gallery (open rhga to, mid mein rhega wo slide) -->
-    <section id="centerGallery" class="center-gallery-view">
-      <div class="gallery-container">
-        <!-- Hero wrapper that fills the viewport so footer requires scroll -->
-        <div class="gallery-hero">
-          <div class="gallery-header">
-            <div class="gallery-eyebrow">BS in Data Science & Applications</div>
-            <h1 class="gallery-title">Machine Learning Techniques (MLT)</h1>
-          </div>
-
-          <nav class="subject-strip" aria-label="More week-wise subject portals">
-            <button id="subjectScrollPrev" class="subject-scroll-btn" type="button" aria-label="Show previous subjects" title="Previous subjects">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-            </button>
-            <div id="subjectLinks" class="subject-links" tabindex="0" aria-label="Other subjects; scroll horizontally">
-              <a class="subject-link" href="https://shiva-yadav-ds.github.io/WeekWise-BusinessAnalytics-Questions/" target="_blank" rel="noopener">
-                <span class="subject-icon" aria-hidden="true">BA</span><span>Business Analytics</span><span class="subject-external" aria-hidden="true">↗</span>
-              </a>
-              <a class="subject-link" href="https://shiva-yadav-ds.github.io/MAD-2-WeekWise-Pyq/" target="_blank" rel="noopener">
-                <span class="subject-icon" aria-hidden="true">AD2</span><span>Application Development-2</span><span class="subject-external" aria-hidden="true">↗</span>
-              </a>
-              <a class="subject-link" href="https://shiva-yadav-ds.github.io/MLP-WeekWise-Pyqs/" target="_blank" rel="noopener">
-                <span class="subject-icon" aria-hidden="true">MLP</span><span>Machine Learning Practice</span><span class="subject-external" aria-hidden="true">↗</span>
-              </a>
-              <a class="subject-link" href="https://shiva-yadav-ds.github.io/intro-dl-and-genai-WeekWise-Pyq/" target="_blank" rel="noopener">
-                <span class="subject-icon" aria-hidden="true">GAI</span><span>Intro to DL &amp; GenAI</span><span class="subject-external" aria-hidden="true">↗</span>
-              </a>
-              <a class="subject-link" href="https://shiva-yadav-ds.github.io/Mad-1-WeekWise-Pyqs/" target="_blank" rel="noopener">
-                <span class="subject-icon" aria-hidden="true">AD1</span><span>Application Development-1</span><span class="subject-external" aria-hidden="true">↗</span>
-              </a>
-              <a class="subject-link" href="https://shiva-yadav-ds.github.io/Java-WeekWise-Pyqs/" target="_blank" rel="noopener">
-                <span class="subject-icon" aria-hidden="true">JV</span><span>Programming Concepts Using Java</span><span class="subject-external" aria-hidden="true">↗</span>
-              </a>
-              <a class="subject-link" href="https://shiva-yadav-ds.github.io/System-Commands-WeekWise-Pyqs/" target="_blank" rel="noopener">
-                <span class="subject-icon" aria-hidden="true">SC</span><span>System Commands</span><span class="subject-external" aria-hidden="true">↗</span>
-              </a>
-              <a class="subject-link" href="https://shiva-yadav-ds.github.io/BDM-WeekWise-Pyqs/" target="_blank" rel="noopener">
-                <span class="subject-icon" aria-hidden="true">BDM</span><span>Business Data Management</span><span class="subject-external" aria-hidden="true">↗</span>
-              </a>
-              <a class="subject-link" href="https://23f3004032.github.io/MLF/" target="_blank" rel="noopener">
-                <span class="subject-icon" aria-hidden="true">MLF</span><span>Machine Learning Foundations</span><span class="subject-external" aria-hidden="true">↗</span>
-              </a>
-              <a class="subject-link" href="https://drive.google.com/drive/folders/16rXtil7VPZmqKIHI9Njrr5WKjwjy8Cyd" target="_blank" rel="noopener">
-                <span class="subject-icon" aria-hidden="true">DBMS</span><span>Database Management Systems</span><span class="subject-external" aria-hidden="true">↗</span>
-              </a>
-            </div>
-            <button id="subjectScrollNext" class="subject-scroll-btn" type="button" aria-label="Show next subjects" title="Next subjects">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </button>
-          </nav>
-
-          <!-- Dynamic Weeks Grid -->
-          <div id="weeksGrid" class="weeks-grid">
-            <!-- SEO:CARDS:START -->
-            <a class="week-card" data-week-id="1" href="week-1.html" aria-label="IITM MLT Week 1 questions: Principal Component Analysis (PCA)">
-              <span class="week-card-left"><span class="week-index">01</span><span class="week-label">Week-1</span></span>
-              <span class="week-card-right"><span class="card-format-tag">PDF</span><span class="week-open-arrow" aria-hidden="true">→</span></span>
-            </a>
-            <a class="week-card" data-week-id="2" href="week-2.html" aria-label="IITM MLT Week 2 questions: Kernels and Kernel PCA">
-              <span class="week-card-left"><span class="week-index">02</span><span class="week-label">Week-2</span></span>
-              <span class="week-card-right"><span class="card-format-tag">PDF</span><span class="week-open-arrow" aria-hidden="true">→</span></span>
-            </a>
-            <a class="week-card" data-week-id="3" href="week-3.html" aria-label="IITM MLT Week 3 questions: K-means Clustering">
-              <span class="week-card-left"><span class="week-index">03</span><span class="week-label">Week-3</span></span>
-              <span class="week-card-right"><span class="card-format-tag">PDF</span><span class="week-open-arrow" aria-hidden="true">→</span></span>
-            </a>
-            <a class="week-card" data-week-id="4" href="week-4.html" aria-label="IITM MLT Week 4 questions: Maximum Likelihood and MAP Estimation">
-              <span class="week-card-left"><span class="week-index">04</span><span class="week-label">Week-4</span></span>
-              <span class="week-card-right"><span class="card-format-tag">PDF</span><span class="week-open-arrow" aria-hidden="true">→</span></span>
-            </a>
-            <a class="week-card" data-week-id="5" href="week-5.html" aria-label="IITM MLT Week 5 questions: Linear and Kernel Regression">
-              <span class="week-card-left"><span class="week-index">05</span><span class="week-label">Week-5</span></span>
-              <span class="week-card-right"><span class="card-format-tag">PDF</span><span class="week-open-arrow" aria-hidden="true">→</span></span>
-            </a>
-            <a class="week-card" data-week-id="6" href="week-6.html" aria-label="IITM MLT Week 6 questions: Ridge Regression and Model Selection">
-              <span class="week-card-left"><span class="week-index">06</span><span class="week-label">Week-6</span></span>
-              <span class="week-card-right"><span class="card-format-tag">PDF</span><span class="week-open-arrow" aria-hidden="true">→</span></span>
-            </a>
-            <a class="week-card" data-week-id="7" href="week-7.html" aria-label="IITM MLT Week 7 questions: K-nearest Neighbors and Decision Trees">
-              <span class="week-card-left"><span class="week-index">07</span><span class="week-label">Week-7</span></span>
-              <span class="week-card-right"><span class="card-format-tag">PDF</span><span class="week-open-arrow" aria-hidden="true">→</span></span>
-            </a>
-            <a class="week-card" data-week-id="8" href="week-8.html" aria-label="IITM MLT Week 8 questions: Naive Bayes Classification">
-              <span class="week-card-left"><span class="week-index">08</span><span class="week-label">Week-8</span></span>
-              <span class="week-card-right"><span class="card-format-tag">PDF</span><span class="week-open-arrow" aria-hidden="true">→</span></span>
-            </a>
-            <a class="week-card" data-week-id="9" href="week-9.html" aria-label="IITM MLT Week 9 questions: Perceptron and Logistic Regression">
-              <span class="week-card-left"><span class="week-index">09</span><span class="week-label">Week-9</span></span>
-              <span class="week-card-right"><span class="card-format-tag">PDF</span><span class="week-open-arrow" aria-hidden="true">→</span></span>
-            </a>
-            <a class="week-card" data-week-id="10" href="week-10.html" aria-label="IITM MLT Week 10 questions: Support Vector Machines (Hard and Soft Margin)">
-              <span class="week-card-left"><span class="week-index">10</span><span class="week-label">Week-10</span></span>
-              <span class="week-card-right"><span class="card-format-tag">PDF</span><span class="week-open-arrow" aria-hidden="true">→</span></span>
-            </a>
-            <a class="week-card" data-week-id="11" href="week-11.html" aria-label="IITM MLT Week 11 questions: Ensemble Learning: Bagging and Boosting">
-              <span class="week-card-left"><span class="week-index">11</span><span class="week-label">Week-11</span></span>
-              <span class="week-card-right"><span class="card-format-tag">PDF</span><span class="week-open-arrow" aria-hidden="true">→</span></span>
-            </a>
-            <a class="week-card" data-week-id="12" href="week-12.html" aria-label="IITM MLT Week 12 questions: Neural Networks and Loss Functions">
-              <span class="week-card-left"><span class="week-index">12</span><span class="week-label">Week-12</span></span>
-              <span class="week-card-right"><span class="card-format-tag">PDF</span><span class="week-open-arrow" aria-hidden="true">→</span></span>
-            </a>
-        <!-- SEO:CARDS:END -->
-          </div>
+    <!-- The course and its weeks -->
+    <div id="centerGallery" class="shell course-page">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="https://iitm-scholar-hub.pages.dev/">Home</a></li>
+          <li><a href="https://iitm-scholar-hub.pages.dev/#weekwise-pyqs">Week-wise PYQs</a></li>
+          <li aria-current="page">MLT</li>
+        </ol>
+      </nav>
+      <div class="course-head">
+        <div>
+          <h1>Machine Learning Techniques</h1>
+          <p>MLT previous year questions, Weeks 1–12. Choose a week to read its questions.</p>
         </div>
-
-        <!-- Footer with Disclaimer & Profile Links -->
-        <footer class="gallery-footer">
-          <div class="footer-profile-row">
-            <span class="footer-author-badge">Curated by Shiva (25f1000035)</span>
-            <div class="footer-social-links">
-              <a href="https://shiva-yadav-ds.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-social-btn">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-                Portfolio
-              </a>
-              <a href="https://github.com/shiva-yadav-ds" target="_blank" rel="noopener noreferrer" class="footer-social-btn">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                GitHub
-              </a>
-              <a href="https://www.linkedin.com/in/shiva-yadav-4043912b9/" target="_blank" rel="noopener noreferrer" class="footer-social-btn">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-                LinkedIn
-              </a>
-            </div>
-          </div>
-
-          <!-- Scholar Hub bar with description and square link button -->
-          <!-- Whole Scholar Hub bar as clickable link with unified hover -->
-          <a href="https://iitm-scholar-hub.pages.dev/" target="_blank" rel="noopener noreferrer" class="footer-scholar-bar" title="Open IITM Scholar Hub">
-            <div class="footer-scholar-left">
-              <span class="footer-scholar-brand">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
-                IITM Scholar Hub
-              </span>
-              <span class="footer-scholar-desc">Useful tools: CGPA calculator, Grade calculator, ET marks predictor &amp; other subject resources</span>
-            </div>
-            <span class="footer-scholar-square-btn">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                <polyline points="15 3 21 3 21 9"/>
-                <line x1="10" x2="21" y1="14" y2="3"/>
-              </svg>
-            </span>
-          </a>
-
-          <p class="footer-disclaimer-text">
-            <strong>Disclaimer:</strong> Unofficial student-created repository for study &amp; revision. Not affiliated with IIT Madras.
-          </p>
-        </footer>
+        <a class="button" href="index.html?view=analysis" data-open-analysis><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17V5"/></svg> Question Analysis</a>
       </div>
-    </section>
+      <div id="weeks">
+        <ol id="weeksGrid" class="week-list">
+            <!-- SEO:CARDS:START -->
+            <li><a class="week-row" data-week-id="1" href="week-1.html">
+              <span class="week-row-name">Week 1</span><span class="week-row-topic">Principal Component Analysis (PCA)</span><span class="week-row-count">66 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a></li>
+            <li><a class="week-row" data-week-id="2" href="week-2.html">
+              <span class="week-row-name">Week 2</span><span class="week-row-topic">Kernels and Kernel PCA</span><span class="week-row-count">48 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a></li>
+            <li><a class="week-row" data-week-id="3" href="week-3.html">
+              <span class="week-row-name">Week 3</span><span class="week-row-topic">K-means Clustering</span><span class="week-row-count">55 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a></li>
+            <li><a class="week-row" data-week-id="4" href="week-4.html">
+              <span class="week-row-name">Week 4</span><span class="week-row-topic">Maximum Likelihood and MAP Estimation</span><span class="week-row-count">55 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a></li>
+            <li><a class="week-row" data-week-id="5" href="week-5.html">
+              <span class="week-row-name">Week 5</span><span class="week-row-topic">Linear and Kernel Regression</span><span class="week-row-count">57 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a></li>
+            <li><a class="week-row" data-week-id="6" href="week-6.html">
+              <span class="week-row-name">Week 6</span><span class="week-row-topic">Ridge Regression and Model Selection</span><span class="week-row-count">54 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a></li>
+            <li><a class="week-row" data-week-id="7" href="week-7.html">
+              <span class="week-row-name">Week 7</span><span class="week-row-topic">K-nearest Neighbors and Decision Trees</span><span class="week-row-count">60 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a></li>
+            <li><a class="week-row" data-week-id="8" href="week-8.html">
+              <span class="week-row-name">Week 8</span><span class="week-row-topic">Naive Bayes Classification</span><span class="week-row-count">47 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a></li>
+            <li><a class="week-row" data-week-id="9" href="week-9.html">
+              <span class="week-row-name">Week 9</span><span class="week-row-topic">Perceptron and Logistic Regression</span><span class="week-row-count">60 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a></li>
+            <li><a class="week-row" data-week-id="10" href="week-10.html">
+              <span class="week-row-name">Week 10</span><span class="week-row-topic">Support Vector Machines (Hard and Soft Margin)</span><span class="week-row-count">58 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a></li>
+            <li><a class="week-row" data-week-id="11" href="week-11.html">
+              <span class="week-row-name">Week 11</span><span class="week-row-topic">Ensemble Learning: Bagging and Boosting</span><span class="week-row-count">24 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a></li>
+            <li><a class="week-row" data-week-id="12" href="week-12.html">
+              <span class="week-row-name">Week 12</span><span class="week-row-topic">Neural Networks and Loss Functions</span><span class="week-row-count">25 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a></li>
+        <!-- SEO:CARDS:END -->
+        </ol>
+      </div>
+    </div>
 
-    <!-- Mode 2: Split View (Slide to Left, PDF to Right) -->
-    <section id="splitView" class="split-view">
+    <!-- Reading: the weeks on the left, the questions or their analysis on the right -->
+    <div id="splitView" class="split-view">
 
-      <!-- Left Drawer / Slide -->
-      <aside id="leftDrawer" class="left-drawer">
-        
-        <!-- Collapsed Rail Elements (visible when collapsed to slim 5-space strip) -->
-        <div id="collapsedRailItems" class="collapsed-rail-items">
-          <!-- Populated by app.js -->
-        </div>
-
-        <!-- Full Drawer Header -->
+      <aside id="leftDrawer" class="left-drawer" aria-label="Weeks">
+        <div id="collapsedRailItems" class="collapsed-rail-items"></div>
         <div class="drawer-header">
-          <div class="drawer-header-title">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="18" height="18" x="3" y="3" rx="2"/>
-              <path d="M9 3v18"/>
-            </svg>
-            <span>Weeks</span>
-          </div>
-          <div class="drawer-header-actions">
-            <button id="btnCollapseDrawer" class="btn-icon" title="Collapse weeks sidebar" aria-label="Collapse weeks sidebar">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="18" height="18" x="3" y="3" rx="2"/>
-                <path d="M9 3v18"/>
-                <path d="m15 9-3 3 3 3"/>
-              </svg>
-            </button>
-          </div>
+          <a id="btnDrawerHome" href="index.html">MLT weeks</a>
+          <button id="btnCollapseDrawer" class="btn-icon" type="button" title="Close the week list" aria-label="Close the week list">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 9-3 3 3 3"/></svg>
+          </button>
         </div>
-
-        <!-- Simple Clean Weeks List (no clutter, no question details) -->
-        <div class="drawer-content">
-          <div id="drawerWeeksList" class="drawer-weeks-list">
-            <!-- Populated by app.js: Week-1, Week-2, ..., Week-7 -->
-          </div>
-        </div>
+        <nav class="drawer-content" aria-label="Weeks">
+          <div id="drawerWeeksList" class="drawer-weeks-list"></div>
+        </nav>
       </aside>
+      <div id="drawerBackdrop" class="drawer-backdrop"></div>
 
-      <!-- Right Stage: High-Fidelity PDF Viewer -->
-      <section id="rightStage" class="right-stage">
-        
-        <!-- Slim Unified PDF Top Bar -->
+      <div id="rightStage" class="right-stage">
+
+        <!-- Only for the browser's own PDF viewer (USE_SCRATCH_READER in app.js): the reader has its own bar -->
         <div class="pdf-toolbar">
           <div class="pdf-info">
-            <button id="btnPdfHome" class="btn-minimal" title="Return to All Weeks Overview">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                <polyline points="9 22 9 12 15 12 15 22"/>
-              </svg>
-              <span>All Weeks</span>
-            </button>
-            <span id="currentWeekTitle" class="pdf-current-title">Week-1</span>
+            <button id="btnPdfHome" class="button" type="button">All weeks</button>
+            <span id="currentWeekTitle">Week-1</span>
           </div>
-
           <div class="pdf-controls">
-            <button id="btnDownloadPdf" class="btn-minimal" title="Download PDF document">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" x2="12" y1="15" y2="3"/>
-              </svg>
-              <span>Download</span>
-            </button>
-            <button id="btnFullscreenPdf" class="btn-primary" title="Toggle Fullscreen">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
-                <path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
-                <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
-                <path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
-              </svg>
-              <span>Fullscreen</span>
-            </button>
-            <span class="student-tag">25f1000035</span>
+            <button id="btnDownloadPdf" class="button" type="button">Download</button>
+            <button id="btnFullscreenPdf" class="button" type="button">Fullscreen</button>
           </div>
         </div>
 
-        <!-- PDF Embed Container -->
         <div id="pdfContainer" class="pdf-container">
           <iframe id="pdfFrame" class="pdf-frame" title="IITM MLT week question PDF" type="application/pdf"></iframe>
         </div>
 
         <!-- Question Analysis: filled by analysis.js -->
         <section id="analysisView" class="analysis-view" aria-label="Question Analysis" hidden></section>
-      </section>
-
-    </section>
-
+      </div>
+    </div>
   </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <nav aria-label="Scholar Hub">
+        <a href="https://iitm-scholar-hub.pages.dev/#weekwise-pyqs">Week-wise PYQs</a>
+        <a href="https://iitm-scholar-hub.pages.dev/course-resources">Courses</a>
+        <a href="https://iitm-scholar-hub.pages.dev/grade-calculator">Grade Calculator</a>
+        <a href="https://iitm-scholar-hub.pages.dev/cgpa-calculator">CGPA Calculator</a>
+        <a href="https://iitm-scholar-hub.pages.dev/endterm-marks-predictor">End-Term Marks Predictor</a>
+        <a href="https://iitm-scholar-hub.pages.dev/resume-generator">Resume Generator</a>
+        <a href="https://iitm-scholar-hub.pages.dev/roadmaps">Career Roadmaps</a>
+      </nav>
+      <p>Curated by Shiva (25f1000035): <a href="https://shiva-yadav-ds.vercel.app/" target="_blank" rel="noopener">Portfolio</a>, <a href="https://github.com/shiva-yadav-ds" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.linkedin.com/in/shiva-yadav-4043912b9/" target="_blank" rel="noopener">LinkedIn</a></p>
+      <p>Unofficial student-created resource for study and revision. Not affiliated with IIT Madras.</p>
+    </div>
+  </footer>
 
-  <script src="app.js?v=scholar-light-7"></script>
+  <script src="app.js?v=hub-1"></script>
 </body>
 </html>

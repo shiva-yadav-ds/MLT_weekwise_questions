@@ -18,6 +18,10 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const percent = (n, all) => `${(all ? n / all * 100 : 0).toFixed(1)}%`;
 
 /** Counting: one pass over the questions, nothing stored anywhere else */
+const OLDER = 13;                   // only BDM has a week 13: the case studies of the older syllabus
+const weekName = week => (week === OLDER ? "Older Syllabus" : `Week ${week}`);
+const weekMark = week => (week === OLDER ? "Old" : `W${week}`);
+
 export function countQuestions({ topics, weeks, questions }) {
   const names = new Map(topics.map(t => [t.id, t.name])), order = new Map(topics.map((t, i) => [t.id, i]));
   const seen = new Map();           // question id -> question: an id is never counted twice
@@ -47,7 +51,7 @@ export function countQuestions({ topics, weeks, questions }) {
   };
 }
 
-export async function createAnalysis(root, { openQuestions, goHome }) {
+export async function createAnalysis(root, { course, openQuestions, goHome, openWeeks }) {
   const answer = await fetch(INDEX, { cache: "no-cache" });
   if (!answer.ok) throw new Error(`HTTP ${answer.status}`);
   const data = countQuestions(await answer.json());
@@ -87,11 +91,12 @@ export async function createAnalysis(root, { openQuestions, goHome }) {
   }
 
   function card(title, note, ...children) {
-    return el("section", { className: "qa-card" }, el("h3", { textContent: title }), note ? el("p", { className: "qa-note", textContent: note }) : null, ...children);
+    return el("section", { className: "qa-card" }, el("h2", { textContent: title }), note ? el("p", { className: "qa-note", textContent: note }) : null, ...children);
   }
 
   const tile = (label, value, note) => el("div", { className: "qa-tile" },
-    el("span", { className: "qa-tile-label", textContent: label }), el("strong", { textContent: value }), note ? el("span", { className: "qa-tile-note", textContent: note }) : null);
+    el("dt", { textContent: label }), el("dd", {}, String(value)), note ? el("dd", { className: "qa-tile-note", textContent: note }) : null);
+  const tiles = (...list) => el("dl", { className: "qa-tiles" }, ...list);
 
   // topic, bar, count and share; `whole` is what the shares are taken of
   function topicBars(topics, whole, scopeName, chips) {
@@ -99,11 +104,11 @@ export async function createAnalysis(root, { openQuestions, goHome }) {
     return el("ul", { className: "qa-bars" }, ...topics.map(t => {
       const weeks = [...t.weeks];
       const only = weeks.length === 1 ? weeks[0][0] : null;
-      const label = `${t.name}: ${plural(t.count, "question")}${only ? ` in Week-${only}` : ""}, open them`;
+      const label = `${t.name}: ${plural(t.count, "question")}${only ? ` in ${weekName(only)}` : ""}, open them`;
       const row = el("li", {},
         el("span", { className: "qa-name" },
           only ? questionsLink(only, t.id, t.name, label) : el("span", { textContent: t.name }),
-          ...(chips ? weeks.map(([w, n]) => questionsLink(w, t.id, only ? `W${w}` : `W${w}: ${n}`, `${t.name}, Week-${w}: ${plural(n, "question")}, open them`, "qa-chip")) : [])),
+          ...(chips ? weeks.map(([w, n]) => questionsLink(w, t.id, only ? weekMark(w) : `${weekMark(w)}: ${n}`, `${t.name}, ${weekName(w)}: ${plural(n, "question")}, open them`, "qa-chip")) : [])),
         el("span", { className: "qa-track", ariaHidden: "true" }, el("i", { style: `width:${t.count / most * 100}%` })),
         only ? questionsLink(only, t.id, String(t.count), label, "qa-count") : el("span", { className: "qa-count", textContent: t.count }),
         el("span", { className: "qa-share", textContent: percent(t.count, whole) }));
@@ -115,15 +120,16 @@ export async function createAnalysis(root, { openQuestions, goHome }) {
 
   function weekColumns() {
     const most = Math.max(...data.weeks.map(w => w.total));
-    return el("div", { className: "qa-columns" }, ...data.weeks.map(w => {
+    const columns = el("div", { className: "qa-columns", style: `--weeks:${data.weeks.length}` }, ...data.weeks.map(w => {
       const button = el("button", { type: "button" },
         el("span", { className: "qa-cap", textContent: w.total }),
-        el("i", { style: `height:${w.total / most * 160}px` }),
-        el("span", { className: "qa-tick" }, el("span", { textContent: "W" }), String(w.week)));
-      button.setAttribute("aria-label", `Week-${w.week}: ${plural(w.total, "question")}, ${percent(w.total, data.total)}. Show this week`);
-      button.addEventListener("click", () => show(w.week));
-      return explain(button, plural(w.total, "question"), `Week-${w.week} · ${percent(w.total, data.total)} of all questions`);
+        el("i", { style: `height:${Math.max(2, w.total / most * 180)}px` }),
+        el("span", { className: "qa-tick", textContent: w.week === OLDER ? "Old" : String(w.week) }));
+      button.setAttribute("aria-label", `${weekName(w.week)}: ${plural(w.total, "question")}, ${percent(w.total, data.total)}. Show this week`);
+      button.addEventListener("click", () => { show(w.week); select.focus({ preventScroll: true }); });
+      return explain(button, plural(w.total, "question"), `${weekName(w.week)} · ${percent(w.total, data.total)} of all questions`);
     }));
+    return el("div", { className: "qa-chart" }, el("p", { className: "qa-axis", ariaHidden: "true", textContent: "Number of questions" }), columns, el("p", { className: "qa-axis qa-axis-x", ariaHidden: "true", textContent: "Week" }));
   }
 
   function countTable(weeks) {
@@ -134,9 +140,9 @@ export async function createAnalysis(root, { openQuestions, goHome }) {
       el("thead", {}, el("tr", {}, ...head.map((text, i) => el("th", { scope: "col", textContent: text, className: i > 1 ? "num" : "" })))),
       ...weeks.map(w => el("tbody", {},
         ...w.inOrder.map((t, i) => el("tr", {},
-          i ? null : el("th", { scope: "rowgroup", rowSpan: w.topics.length + (one ? 0 : 1) }, questionsLink(w.week, "", `Week-${w.week}`, `Open Week-${w.week} topic-wise`)),
+          i ? null : el("th", { scope: "rowgroup", rowSpan: w.topics.length + (one ? 0 : 1) }, questionsLink(w.week, "", weekName(w.week), `Open ${weekName(w.week)} topic-wise`)),
           cell(questionsLink(w.week, t.id, t.name)),
-          cell(questionsLink(w.week, t.id, String(t.count), `${plural(t.count, "question")} on ${t.name} in Week-${w.week}, open them`), { className: "num" }),
+          cell(questionsLink(w.week, t.id, String(t.count), `${plural(t.count, "question")} on ${t.name} in ${weekName(w.week)}, open them`), { className: "num" }),
           cell(percent(t.count, w.total), { className: "num" }),
           cell(percent(t.count, data.total), { className: "num" }))),
         one ? null : el("tr", { className: "qa-sum" }, cell(`${plural(w.topics.length, "topic")}`), cell(String(w.total), { className: "num" }), cell("100%", { className: "num" }), cell(percent(w.total, data.total), { className: "num" })))),
@@ -145,45 +151,50 @@ export async function createAnalysis(root, { openQuestions, goHome }) {
 
   /* ---------- the page ---------- */
 
-  const select = el("select", { id: "qaWeek" }, new Option("All Weeks", "0"), ...data.weeks.map(w => new Option(`Week-${w.week}`, String(w.week))));
+  const select = el("select", { id: "qaWeek", ariaLabel: "Show week" }, new Option("All weeks", "0"), ...data.weeks.map(w => new Option(weekName(w.week), String(w.week))));
   select.addEventListener("change", () => show(Number(select.value)));
-  const home = el("button", { type: "button", className: "btn-minimal", title: "All weeks", innerHTML: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>All Weeks</span>' });
-  home.setAttribute("aria-label", "All weeks");
+  const icon = paths => `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  const weeksButton = el("button", { type: "button", className: "qa-weeks", title: "Weeks", innerHTML: icon('<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>') });
+  weeksButton.setAttribute("aria-label", "Weeks");
+  weeksButton.addEventListener("click", openWeeks);
+  const home = el("button", { type: "button", className: "qa-home", title: `All ${course} weeks`, innerHTML: icon('<path d="m15 18-6-6 6-6"/>') }, course);
+  home.setAttribute("aria-label", `All ${course} weeks`);
   home.addEventListener("click", goHome);
   const body = el("div", { className: "qa-body" });
   root.replaceChildren(
-    el("header", { className: "qa-bar" }, home, el("h2", { textContent: "Question Analysis" }), el("label", { htmlFor: "qaWeek", textContent: "Show" }), select),
+    el("header", { className: "qa-bar" }, weeksButton, home, el("h1", { textContent: "Question analysis" }), el("label", { htmlFor: "qaWeek", textContent: "Show" }), select),
     body, tip);
   root.addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
 
-  const caution = "Counts show how often a topic appears in this collection. They are not the official marks weightage of the exam.";
+  const warning = () => el("p", { className: "qa-warning", textContent: "These are counts of past questions in this collection. They are not a prediction of what a future exam will ask, and not the official marks weightage." });
 
   function allWeeks() {
     const shown = everyTopic ? data.topics : data.topics.slice(0, TOP);
-    const more = el("button", { type: "button", className: "btn-minimal", textContent: everyTopic ? `Show the top ${TOP} only` : `Show all ${data.topics.length} topics` });
+    const more = el("button", { type: "button", className: "button", textContent: everyTopic ? `Show the top ${TOP} only` : `Show all ${data.topics.length} topics` });
     more.setAttribute("aria-expanded", String(everyTopic));
     more.addEventListener("click", () => { everyTopic = !everyTopic; const top = root.scrollTop; draw(); root.scrollTop = top; body.querySelector(".qa-more button").focus({ preventScroll: true }); });
     return [
-      el("div", { className: "qa-tiles" },
-        tile("Weeks", data.weeks.length),
+      el("div", { className: "qa-top" }, tiles(
+        tile("Weeks", data.weeks.filter(w => w.week !== OLDER).length, data.weeks.some(w => w.week === OLDER) ? "and the Older Syllabus" : ""),
         tile("Unique questions", data.total, data.numbered < data.total ? `${data.numbered} numbered questions, counting each part of a question on its own` : ""),
-        tile("Unique topics", data.topics.length)),
+        tile("Unique topics", data.topics.length)), warning()),
       card("Questions in each week", "Choose a week to see its topics.", weekColumns()),
       card("Most asked topics", `Share of all ${data.total} questions. Choose a topic or a week to open its questions.`, barsHead(), topicBars(shown, data.total, "all questions", true), el("p", { className: "qa-more" }, more)),
-      el("section", {}, el("h3", { className: "qa-title", textContent: "Topics in each week" }), el("div", { className: "qa-grid" }, ...data.weeks.map(w =>
-        el("section", { className: "qa-card" }, el("h4", {}, questionsLink(w.week, "", `Week-${w.week}`, `Open Week-${w.week} topic-wise`), el("span", { textContent: plural(w.total, "question") })), topicBars(w.topics, w.total, `Week-${w.week}`, false))))),
-      card("All counts by week and topic", "Topics are in learning order, as in the topic menu.", countTable(data.weeks))
+      card("Topics in each week", "", el("div", { className: "qa-weeklist" }, ...data.weeks.map(w =>
+        el("details", {}, el("summary", {}, weekName(w.week), el("span", { textContent: plural(w.topics.length, "topic") }), el("span", { textContent: plural(w.total, "question") })),
+          el("div", { className: "qa-inside" }, topicBars(w.topics, w.total, weekName(w.week), false), questionsLink(w.week, "", `Open ${weekName(w.week)} topic-wise`)))))),
+      card("All counts", "Topics are in learning order, as in the topic menu.", el("details", { className: "qa-table" }, el("summary", { textContent: "Show the table by week and topic" }), countTable(data.weeks)))
     ];
   }
 
   function oneWeek(w) {
     const top = w.topics.filter(t => t.count === w.topics[0].count);
     return [
-      el("div", { className: "qa-tiles" },
-        tile(`Questions in Week-${w.week}`, w.total, `${percent(w.total, data.total)} of all ${data.total} questions`),
-        tile(`Topics in Week-${w.week}`, w.topics.length),
-        tile("Most asked topic", String(top[0].count), top.map(t => t.name).join(", "))),
-      card(`Topics in Week-${w.week}`, `Share of the ${w.total} questions in this week. Choose a topic to open its questions.`, barsHead(), topicBars(w.topics, w.total, `Week-${w.week}`, false)),
+      el("div", { className: "qa-top" }, tiles(
+        tile(`Questions in ${weekName(w.week)}`, w.total, `${percent(w.total, data.total)} of all ${data.total} questions`),
+        tile(`Topics in ${weekName(w.week)}`, w.topics.length),
+        tile("Most asked topic", String(top[0].count), top.map(t => t.name).join(", "))), warning()),
+      card(`Topics in ${weekName(w.week)}`, `Share of the ${w.total} questions in this week. Choose a topic to open its questions.`, barsHead(), topicBars(w.topics, w.total, weekName(w.week), false)),
       card("Counts by topic", "Topics are in learning order, as in the topic menu.", countTable([w]))
     ];
   }
@@ -193,7 +204,7 @@ export async function createAnalysis(root, { openQuestions, goHome }) {
     const week = data.weeks.find(w => w.week === scope);
     select.value = String(scope);
     body.replaceChildren(...(week ? oneWeek(week) : allWeeks()),
-      el("p", { className: "qa-caution", textContent: `Every question is counted once, under its main topic. ${data.numbered < data.total ? "In a question with several parts, each part is counted once and the shared text is not counted. " : ""}${!week && data.repeats ? `${plural(data.repeats, "question")} came word for word in two papers; each paper's question is counted. ` : ""}${caution}` }));
+      el("p", { className: "qa-caution", textContent: `Every question is counted once, under its main topic. ${data.numbered < data.total ? "In a question with several parts, each part is counted once and the shared text is not counted. " : ""}${!week && data.repeats ? `${plural(data.repeats, "question")} came word for word in two papers; each paper's question is counted. ` : ""}` }));
   }
 
   function show(week) {             // without a week the page stays as it was left
