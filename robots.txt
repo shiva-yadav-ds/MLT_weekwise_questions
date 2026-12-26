@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shiva-yadav-ds.github.io/MLT_weekwise_questions/sitemap.xml
+Sitemap: https://iitm-scholar-hub.pages.dev/notes/weekwise-MLT/sitemap.xml
