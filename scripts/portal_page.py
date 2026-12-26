@@ -9,7 +9,7 @@ from urllib.parse import quote
 esc = html.escape
 HUB = 'https://iitm-scholar-hub.pages.dev/'
 HOST = 'https://shiva-yadav-ds.github.io/'
-STYLE_VERSION = 'hub-2'
+STYLE_VERSION = 'hub-3'
 SUPPORT = 'scholarhubdssupport@gmail.com'
 # the page with the syllabus, notes and videos of each course on Scholar Hub
 COURSE_PAGE = {'MLT': 'mlt', 'MLP': 'mlp', 'BDM': 'bdm', 'BA': 'ba', 'GenAI': 'gen-ai', 'Java': 'java',

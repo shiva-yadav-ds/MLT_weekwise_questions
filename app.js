@@ -22,6 +22,8 @@ const pdfUrl = week => `${week.pdf}?v=${PDF_VERSION}`;
 const ANALYSIS_VERSION = "3";
 const ANALYSIS_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17V5"/></svg>`;
 const COURSE = "MLT";
+const WEEKS_CLOSED = "mlt-weeks-closed";      // the week list beside the reader, on wide screens
+const weeksWereClosed = () => { try { return localStorage.getItem(WEEKS_CLOSED) === "1"; } catch { return false; } };
 const weekLabel = week => week.name.replace("-", " ");      // "Week 3"
 
 // App State
@@ -413,7 +415,7 @@ function openSplitView() {
 
   // On a small screen the questions come first; the weeks open over them
   if (isSmall()) toggleDrawer(true);
-  else if (isDrawerCollapsed) toggleDrawer(false);
+  else toggleDrawer(weeksWereClosed());
 }
 
 /**
@@ -485,6 +487,7 @@ function toggleDrawer(forceCollapse) {
   const wasOpen = !leftDrawer.classList.contains("collapsed");
   leftDrawer.classList.toggle("collapsed", isDrawerCollapsed);
   rightStage.inert = isSmall() && !isDrawerCollapsed;     // behind the open list on a small screen
+  if (!isSmall()) try { localStorage.setItem(WEEKS_CLOSED, isDrawerCollapsed ? "1" : ""); } catch { /* storage is off */ }
   if (!isSmall() || wasOpen === !isDrawerCollapsed) return;
   if (!isDrawerCollapsed) (drawerWeeksList.querySelector(".active") ?? btnCollapseDrawer).focus();
   else (analysisView.hidden ? pdfFrame : analysisView.querySelector("button"))?.focus?.();

@@ -970,12 +970,15 @@
         if (doc.fullscreenElement) doc.exitFullscreen();
         else box.requestFullscreen().catch(() => toast("This browser did not allow fullscreen."));
       });
-      doc.addEventListener("fullscreenchange", () => {
+      const onFull = () => {
         const on = !!doc.fullscreenElement;
         $("full").classList.toggle("on", on);
         $("full").title = on ? "Exit fullscreen" : "Fullscreen";
         $("full").setAttribute("aria-label", $("full").title);
-      });
+      };
+      doc.addEventListener("fullscreenchange", onFull);
+      window.addEventListener("pagehide", () => doc.removeEventListener("fullscreenchange", onFull));     // or every week read stays in memory
+      window.addEventListener("pageshow", () => doc.addEventListener("fullscreenchange", onFull));        // back from the browser's page cache
     }
     $("weeksBtn").addEventListener("click", () => host.toggleDrawer(false));
     const showMore = on => { $("more").classList.toggle("open", on); $("moreBtn").setAttribute("aria-expanded", String(on)); };
