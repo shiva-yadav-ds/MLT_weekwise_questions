@@ -19,7 +19,7 @@ const WEEKS_DATA = [
 ];
 const PDF_VERSION = "b6b6eb385a05";
 const pdfUrl = week => `${week.pdf}?v=${PDF_VERSION}`;
-const ANALYSIS_VERSION = "3";
+const ANALYSIS_VERSION = "4";
 const ANALYSIS_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17V5"/></svg>`;
 const COURSE = "MLT";
 const WEEKS_CLOSED = "mlt-weeks-closed";      // the week list beside the reader, on wide screens
@@ -240,6 +240,10 @@ const btnFullscreenPdf = document.getElementById("btnFullscreenPdf");
  * Initialize Portal
  */
 function init() {
+  // The links in the HTML say index.html?week=3, and one may be clicked before this file is here: the address stays ./?week=3
+  const address = window.location.href, clean = address.replace(/^(https?:[^?#]*\/)index\.html(?=[?#]|$)/, "$1");
+  if (clean !== address) window.history.replaceState(null, "", clean);
+
   renderCenterGallery();
   renderDrawerWeeksList();
   renderCollapsedRail();

@@ -48,7 +48,7 @@ def head(title, description, path, graph, kind='website', extra=None):
   <meta name="description" content="{esc(description, quote=True)}">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Shiva Yadav">
-  <meta name="theme-color" content="#f7f8f5">
+  <meta name="theme-color" content="#fafaf7">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="{esc(canonical, quote=True)}">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">

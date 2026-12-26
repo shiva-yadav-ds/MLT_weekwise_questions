@@ -7,52 +7,47 @@
   <title>MLT questions, PDF reader</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <script src="theme.js?v=hub-4"></script>
   <style>
     /* The same colours, radii and font as styles.css. */
     @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-    :root { color-scheme: light; --surface: #fff; --on-primary: #fff; --primary-hover: #17475e; --shadow: rgb(24 37 45 / .3); --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2318252d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); --page: #f7f8f5; --desk: #e1e6e7; --ink: #18252d; --ink-2: #58656e; --border: #d7dde0; --field: #7f8c94; --primary: #205c78; --selected: #ddeef6; --hover: #eef1f1; --bar: 48px; --row: 44px; --row2: 0px; --row3: 0px; --head: calc(var(--bar) + var(--row2) + var(--row3)); --gap: 10px; }
-    /* Dark: theme.js sets data-theme. The paper is turned dark as well, colours keeping their hue, unless data-paper says otherwise. */
-    :root[data-theme="dark"] { color-scheme: dark; --desk: #0a1013; --page: #10181c; --surface: #172026; --hover: #222e35; --ink: #e4eaed; --ink-2: #a1aeb5; --border: #323f48; --field: #697a86; --primary: #87c6e3; --primary-hover: #a5d5ec; --on-primary: #0f1c24; --selected: #1c3745; --selected-strong: #295265; --shadow: rgb(0 0 0 / .5); --link-line: rgb(135 198 227 / .45); --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23e4eaed' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
-    [data-theme="dark"]:not([data-paper="white"]) :is(.page, .swatch) { filter: invert(.9) hue-rotate(180deg); }
-    [data-theme="dark"]:not([data-paper="white"]) .page { box-shadow: none; }
-    [data-theme="dark"]:not([data-paper="white"]) .swatch { border-color: #fff; box-shadow: 0 0 0 1px #7f8c94; }
-    [data-theme="dark"]:not([data-paper="white"]) .swatch[aria-checked="true"] { box-shadow: 0 0 0 2px #18252d; }
-    [data-theme="dark"] .page > .wait { color: #58656e; }
-    [data-theme="dark"] #themeBtn svg:first-child, [data-theme="light"] #themeBtn svg:last-child, [data-theme="light"] #paperBtn { display: none; }
+    @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/plus-jakarta-sans-latin-variable.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+    @font-face { font-family: "JetBrains Mono Variable"; src: url("assets/fonts/jetbrains-mono-latin-variable.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+    :root { color-scheme: only light; --page: #fafaf7; --surface: #fff; --desk: #ebebe6; --hover: #f0f0eb; --ink: #182027; --ink-2: #4a545b; --border: #353a40; --line: #dcded9; --field: #868c91; --primary: #2563d6; --selected: #bce3f5; --selected-strong: #9ed5ef; --done: #b3e5be; --error: #fde4e2; --mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Consolas, Menlo, monospace; --shadow: rgb(24 32 39 / .14); --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23182027' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); --bar: 48px; --row: 44px; --row2: 0px; --row3: 0px; --head: calc(var(--bar) + var(--row2) + var(--row3)); --gap: 10px; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body { font: 500 13px/1.4 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--desk); }
     [hidden] { display: none !important; }
+    noscript a { color: inherit; }
     svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
     /* one bar: navigation, study, view, export */
     .bar { position: fixed; inset: 0 0 auto; height: var(--head); z-index: 10; display: flex; align-items: center; gap: 14px; padding: 0 10px calc(var(--row2) + var(--row3)); background: var(--page); border-bottom: 1px solid var(--border); }
     .group { display: flex; align-items: center; gap: 2px; min-width: 0; }
-    .group + .group:not(.study), .more > .group { padding-left: 14px; box-shadow: -1px 0 0 var(--border); }
+    .group + .group:not(.study), .more > .group { padding-left: 14px; box-shadow: -1px 0 0 var(--line); }
     .nav { flex: none; }
     .study { flex: 1 1 auto; gap: 6px; }
-    .btn { flex: none; font: inherit; color: var(--ink); background: none; border: 1px solid transparent; border-radius: 8px; min-width: 34px; height: 34px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; white-space: nowrap; text-decoration: none; }
+    .btn { flex: none; font: inherit; color: var(--ink); background: none; border: 1px solid transparent; border-radius: 10px; min-width: 34px; height: 34px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; white-space: nowrap; text-decoration: none; }
     .btn:hover:not(:disabled) { background: var(--hover); }
     .btn:disabled { color: var(--ink-2); opacity: .55; cursor: default; }
     .btn.icon { padding: 0; width: 34px; }
-    .btn[aria-pressed="true"], .btn[aria-checked="true"], .btn.on { color: var(--primary); background: var(--selected); }
-    #toggleAll { color: var(--primary); font-weight: 600; background: var(--surface); border-color: var(--primary); }
+    .btn[aria-pressed="true"], .btn[aria-checked="true"], .btn.on { background: var(--selected); border-color: var(--border); }
+    #toggleAll { font-weight: 600; background: var(--surface); border-color: var(--border); }
     #toggleAll[aria-pressed="true"], #toggleAll:hover:not(:disabled) { background: var(--selected); }
     #weeksBtn, #moreBtn { display: none; }
     .weeks-hidden #weeksBtn { display: inline-flex; }      /* the portal has no room for its week list */
     .weeks-hidden #home { display: none; }
     .week { margin: 0 8px 0 4px; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .jump { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .jump input { font: inherit; width: 38px; height: 30px; text-align: center; color: inherit; background: var(--surface); border: 1px solid var(--field); border-radius: 6px; }
+    #pageNo, #pageCount, #zoomFit { font-family: var(--mono); letter-spacing: -.03em; }
+    .jump input { font: inherit; width: 38px; height: 30px; text-align: center; color: inherit; background: var(--surface); border: 1px solid var(--field); border-radius: 8px; }
     #zoomFit { min-width: 50px; padding: 0 4px; font-variant-numeric: tabular-nums; }
     :is(.btn, .swatch, input, select, .cover, a, button):focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
-    .cover:focus-visible { outline: 3px solid #f0a500; }
+    .cover:focus-visible { outline-width: 3px; }
 
     /* the question filter: exam order, or grouped by topic */
     .filter { display: flex; align-items: center; gap: 6px; min-width: 0; }
     .filter label { white-space: nowrap; color: var(--ink-2); }
-    .filter select { font: inherit; color: var(--ink); height: 34px; min-width: 0; padding: 0 28px 0 10px; border: 1px solid var(--field); border-radius: 8px; cursor: pointer; text-overflow: ellipsis; appearance: none; -webkit-appearance: none; background: var(--surface) var(--arrow) no-repeat right 9px center; }
+    .filter select { font: inherit; color: var(--ink); height: 34px; min-width: 0; padding: 0 28px 0 10px; border: 1px solid var(--field); border-radius: 10px; cursor: pointer; text-overflow: ellipsis; appearance: none; -webkit-appearance: none; background: var(--surface) var(--arrow) no-repeat right 9px center; }
     .filter select:hover:not(:disabled) { border-color: var(--ink); }
     .filter select:disabled { opacity: .55; cursor: default; }
     #view { flex: none; }
@@ -62,9 +57,9 @@
     /* writing tools: a row of their own under the bar, so the page starts below them */
     .tools { margin-left: auto; }
     .tools-docked { --row3: 48px; }
-    .panel { position: fixed; left: 0; right: 0; top: calc(var(--bar) + var(--row2)); height: var(--row3); border-top: 1px solid var(--border); }
+    .panel { position: fixed; left: 0; right: 0; top: calc(var(--bar) + var(--row2)); height: var(--row3); border-top: 1px solid var(--line); }
     .panel > div { height: 100%; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 6px; }
-    .panel i { width: 1px; height: 20px; background: var(--border); margin: 0 6px; }
+    .panel i { width: 1px; height: 20px; background: var(--line); margin: 0 6px; }
     .swatch { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--page); box-shadow: 0 0 0 1px var(--field); background: var(--c); cursor: pointer; }
     .swatch[aria-checked="true"] { box-shadow: 0 0 0 2px var(--ink); }
 
@@ -72,19 +67,19 @@
     .more { display: flex; align-items: center; gap: 14px; }
 
     #pages { padding: calc(var(--head) + var(--gap)) var(--gap) var(--gap); width: max-content; min-width: 100%; outline: none; }
-    .page { position: relative; margin: 0 0 var(--gap); background: #fff; box-shadow: 0 1px 3px rgb(24 37 45 / .25); overflow: hidden; isolation: isolate; }
+    .page { position: relative; margin: 0 0 var(--gap); background: #fff; box-shadow: 0 0 0 1px var(--border); overflow: hidden; isolation: isolate; }
 
     /* the words of the page, invisible over its picture (PDF.js text layer) */
     .textLayer { position: absolute; inset: 0; z-index: 1; overflow: clip; line-height: 1; text-align: initial; text-size-adjust: none; -webkit-text-size-adjust: none; forced-color-adjust: none; }
     .textLayer :is(span, br) { position: absolute; color: transparent; white-space: pre; cursor: text; transform-origin: 0 0; }
-    .textLayer ::selection { background: rgb(32 92 120 / .3); }
+    .textLayer ::selection { background: rgb(37 99 214 / .3); }
     .textLayer .veil { display: none; }
     .show-all .textLayer .veil { display: inline; }
     body:not([data-tool="move"]) .textLayer { pointer-events: none; }
     .page > canvas.sheet, .page > canvas.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
     .page > canvas.detail { position: absolute; }
     .page > canvas.ink { z-index: 3; pointer-events: none; mix-blend-mode: multiply; }
-    .page > .note { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-2); }
+    .page > .note { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); background: var(--error); }
     .cover { position: absolute; z-index: 2; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
     /* fingers: an invisible edge around each cover that also starts a scratch */
     @media (pointer: coarse) { .cover { box-sizing: content-box; border: 10px solid transparent; margin: -10px; } }
@@ -95,27 +90,28 @@
     body:not([data-tool="move"]) .cover { pointer-events: none; }
 
     #message { position: fixed; inset: var(--head) 0 0; display: grid; place-content: start center; justify-items: center; padding: 24px 16px; font-size: 15px; background: var(--desk); }
-    .card { width: min(440px, calc(100vw - 32px)); padding: 20px; color: var(--ink-2); font-weight: 400; line-height: 1.5; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+    .card { width: min(440px, calc(100vw - 32px)); padding: 20px; color: var(--ink-2); font-weight: 400; line-height: 1.5; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; }
     .loading .card { animation: appear 0s .2s both; }      /* a week that opens at once shows no card */
     @keyframes appear { from { visibility: hidden; } to { visibility: visible; } }
-    .card h1 { font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--ink); }
-    .card .track { height: 6px; margin: 14px 0 8px; background: var(--border); border-radius: 3px; overflow: hidden; }
-    .card .track i { display: block; height: 100%; width: 0; background: var(--primary); transition: width .2s linear; }
+    #message:not(.loading) .card { background: var(--error); }      /* something went wrong */
+    .card h1 { font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif; font-size: 17px; font-weight: 700; word-spacing: .06em; line-height: 1.4; color: var(--ink); }
+    .card .track { height: 10px; margin: 12px 0 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .card .track i { display: block; height: 100%; width: 0; background: var(--done); transition: width .2s linear; }
     .card .count { font-size: 14px; font-variant-numeric: tabular-nums; }
     .card .hint { margin-top: 4px; font-size: 14px; }
     .card .choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .card :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; font: 500 15px/1.2 "Inter", system-ui, sans-serif; color: var(--ink); background: var(--surface); border: 1px solid var(--field); border-radius: 8px; text-decoration: none; cursor: pointer; }
+    .card :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; font: 500 15px/1.2 "Inter", system-ui, sans-serif; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; text-decoration: none; cursor: pointer; }
     .card :is(a, button):hover { background: var(--hover); }
-    .card .first { color: var(--on-primary); background: var(--primary); border-color: var(--primary); }
-    .card .first:hover { background: var(--primary-hover); }
+    .card .first { background: var(--selected); }
+    .card .first:hover { background: var(--selected-strong); }
     .page > .wait { position: absolute; left: 0; right: 0; text-align: center; color: var(--ink-2); }
 
-    #openPdf, #report, #paperBtn { padding: 0; width: 34px; }
+    #openPdf, #report { padding: 0; width: 34px; }
     #toast button { margin-left: 6px; padding: 4px 6px; font: inherit; color: inherit; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-    #toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 11; max-width: calc(100vw - 24px); padding: 10px 16px; color: var(--page); background: var(--ink); border-radius: 8px; }
+    #toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 11; max-width: calc(100vw - 24px); padding: 10px 16px; color: var(--page); background: var(--ink); border-radius: 10px; }
 
     /* less room: Download loses its word, then the filter gets a row of its own, then view and export go behind the dots */
-    @media (max-width: 1360px) { .l2, .filter label { display: none; } #download, #openPdf, #report, #paperBtn { padding: 0; width: 34px; } }
+    @media (max-width: 1360px) { .l2, .filter label { display: none; } #download, #openPdf, #report { padding: 0; width: 34px; } }
     @media (max-width: 1000px) {
       :root { --row2: var(--row); }
       .filter { position: absolute; left: 0; right: 0; top: var(--bar); height: var(--row2); padding: 0 10px 8px; }
@@ -151,14 +147,13 @@
       .panel i { display: none; }
       .panel .btn.icon { min-width: 30px; width: 36px; }
       #moreBtn { display: inline-flex; }
-      .more { display: none; position: absolute; top: calc(var(--bar) - 2px); right: 6px; z-index: 2; flex-direction: column; align-items: stretch; gap: 4px; padding: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 10px 24px -6px var(--shadow); }
+      .more { display: none; position: absolute; top: calc(var(--bar) - 2px); right: 6px; z-index: 2; flex-direction: column; align-items: stretch; gap: 4px; padding: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 10px 24px -6px var(--shadow); }
       .more.open { display: flex; }
       .more > .group { padding: 0; box-shadow: none; }
       .more .l2, .more .l3 { display: inline !important; }
       .more .btn:not(.icon) { width: auto !important; padding: 0 12px !important; }
-      .more .export { flex-direction: column; align-items: stretch; border-top: 1px solid var(--border); padding-top: 4px; }
+      .more .export { flex-direction: column; align-items: stretch; border-top: 1px solid var(--line); padding-top: 4px; }
       .more .export .btn { justify-content: flex-start; }
-      #themeBtn .l3 { display: none !important; }
     }
     .l3 { display: none; }
     @media (max-width: 430px) {
@@ -206,8 +201,6 @@
         <button id="zoomOut" class="btn icon" type="button" aria-label="Zoom out" title="Zoom out" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
         <button id="zoomFit" class="btn" type="button" aria-label="100%, fit page width" title="Fit page width" disabled>100%</button>
         <button id="zoomIn" class="btn icon" type="button" aria-label="Zoom in" title="Zoom in" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
-        <button id="themeBtn" class="btn icon" type="button" data-theme-toggle aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.930 4.930 1.410 1.410"/><path d="m17.660 17.660 1.410 1.410"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.340 17.660-1.410 1.410"/><path d="m19.070 4.930-1.410 1.410"/></svg></button>
-        <button id="paperBtn" class="btn" type="button" aria-pressed="false" title="Show the pages as printed, on white paper" aria-label="White paper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h6"/></svg><span class="l3">White paper</span></button>
         <button id="full" class="btn icon" type="button" title="Fullscreen" aria-label="Fullscreen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
       </div>
       <div class="group export" role="group" aria-label="Export">
@@ -225,6 +218,7 @@
     addEventListener("load", function () {
       if (window.readerRuns) return;
       var card = document.querySelector("#message .card"), week = (/[?&]week=(\d+)/.exec(location.search) || [])[1];
+      document.getElementById('message').className = '';
       card.innerHTML = '<h1>This browser cannot show the reader</h1><p class="hint">Open or download the PDF from the week page instead. A current version of Chrome, Edge, Firefox or Safari shows it here.</p><p class="choices"><a class="first" target="_parent" href="' + (week ? "week-" + week + ".html" : "index.html") + '">Go to the week page</a></p>';
     });
   </script>
@@ -583,7 +577,7 @@
       const paint = () => parts.forEach((c, i) => {
         const g = c.getContext("2d", { willReadFrequently: true });
         g.globalCompositeOperation = "source-over";
-        g.fillStyle = "#18252d";
+        g.fillStyle = "#182027";
         g.fillRect(0, 0, c.width, c.height);
         const labels = answer.note ? ["Note: opens with the answer"] : ["Tap or scratch to reveal answer", "Reveal answer", "Reveal"];
         g.font = `600 ${Math.round(answer.note ? 8 * detail : c.height * .52)}px "Inter", "Segoe UI", system-ui, sans-serif`;
@@ -1094,11 +1088,6 @@
       get(key) { try { return localStorage.getItem(key); } catch { return null; } },
       set(key, value) { try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, value); return true; } catch { return false; } }
     };
-    // On a dark screen the pages are dark too. Photos and coloured plots can be easier to judge on white.
-    const PAPER = "scholarHub.paper.v1";
-    const paper = white => { white ? document.documentElement.dataset.paper = "white" : delete document.documentElement.dataset.paper; $("paperBtn").setAttribute("aria-pressed", String(white)); };
-    paper(memory.get(PAPER) === "white");
-    $("paperBtn").addEventListener("click", () => { const white = !document.documentElement.dataset.paper; paper(white); memory.set(PAPER, white ? "white" : null); });
     const picked = { pen: 0, marker: 0 };
     let tool = "move", writer = "pen", notesKey = "", saveTimer = null;
     const history = [], future = [];            // undo and redo steps: [[page, its strokes before], ...]

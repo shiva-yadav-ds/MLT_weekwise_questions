@@ -64,4 +64,4 @@ Curated by Shiva (25f1000035). This resource is not affiliated with IIT Madras.
 
 ## Shared design
 
-`styles.css`, `analysis.css`, `analysis.js`, `site.js`, `theme.js`, `moved.js` and `scripts/portal_page.py` are the same in all nine week-wise portals and follow the design of IITM Scholar Hub. Copy a change in one of them to the other portals. Scholar Hub also serves this portal at `/notes/`; this address keeps working.
+`styles.css`, `analysis.css`, `analysis.js`, `site.js`, `moved.js` and `scripts/portal_page.py` are the same in all nine week-wise portals and follow the design of IITM Scholar Hub. Copy a change in one of them to the other portals. Scholar Hub also serves this portal at `/notes/`; this address keeps working.
