@@ -5,7 +5,7 @@
 .qa-weeks { display: none !important; }
 .qa-bar h1 { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .qa-bar label { font-size: 13px; color: var(--text-2); }
-.qa-bar select { height: 34px; padding: 0 28px 0 10px; font-size: 13px; font-weight: 500; border: 1px solid var(--field); border-radius: 8px; cursor: pointer; appearance: none; -webkit-appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2318252d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center; }
+.qa-bar select { height: 34px; padding: 0 28px 0 10px; font-size: 13px; font-weight: 500; border: 1px solid var(--field); border-radius: 8px; cursor: pointer; appearance: none; -webkit-appearance: none; background: var(--surface) var(--arrow) no-repeat right 9px center; }
 .qa-bar select:hover { border-color: var(--text); }
 
 .qa-body { max-width: 960px; margin: 0 auto; padding: 24px 24px 56px; display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
@@ -13,7 +13,7 @@
 .qa-note { margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--text-2); }
 .qa-caution { font-size: 14px; line-height: 1.55; color: var(--text-2); }
 .qa-top { display: grid; gap: 16px; }
-.qa-warning { padding: 10px 14px; font-size: 14px; line-height: 1.5; background: #fdf2cb; border-radius: 8px; }
+.qa-warning { padding: 10px 14px; font-size: 14px; line-height: 1.5; background: var(--notice); border-radius: 8px; }
 
 /* the totals: one line of facts, not three boxes */
 .qa-tiles { display: flex; flex-wrap: wrap; gap: 14px 40px; }
@@ -50,7 +50,7 @@
 .qa-share { font-size: 14px; color: var(--text-2); }
 .qa-track { height: 12px; background: var(--row); border-radius: 0 3px 3px 0; }
 .qa-track i { display: block; height: 100%; min-width: 2px; background: var(--primary); border-radius: 0 3px 3px 0; }
-.qa-body a { color: var(--text); text-decoration: underline; text-decoration-color: rgb(88 101 110 / .45); text-underline-offset: 3px; }
+.qa-body a { color: var(--text); text-decoration: underline; text-decoration-color: var(--field); text-underline-offset: 3px; }
 .qa-body a:hover { color: var(--primary); text-decoration-color: currentColor; }
 .qa-chip { display: inline-block; margin-left: 6px; padding: 2px 6px; font-size: 12.5px; line-height: 20px; white-space: nowrap; color: var(--text-2); background: var(--surface); border-radius: 6px; }
 .qa-body a.qa-chip { color: var(--primary); text-decoration: none; background: var(--selected); }
@@ -81,7 +81,7 @@
 .qa-scroll tfoot :is(th, td) { font-weight: 600; border-bottom: 0; }
 .qa-table > summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--primary); font-size: 15px; font-weight: 500; }
 
-.qa-tip { position: fixed; z-index: 4; max-width: 280px; padding: 8px 12px; display: grid; gap: 1px; color: #fff; background: var(--text); border-radius: 8px; font-size: 13px; line-height: 1.45; pointer-events: none; }
+.qa-tip { position: fixed; z-index: 4; max-width: 280px; padding: 8px 12px; display: grid; gap: 1px; color: var(--page); background: var(--text); border-radius: 8px; font-size: 13px; line-height: 1.45; pointer-events: none; }
 .qa-tip[hidden] { display: none; }
 
 /* narrow: the topic name goes above its bar */

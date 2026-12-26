@@ -9,7 +9,7 @@ from urllib.parse import quote
 esc = html.escape
 HUB = 'https://iitm-scholar-hub.pages.dev/'
 HOST = 'https://shiva-yadav-ds.github.io/'
-STYLE_VERSION = 'hub-3'
+STYLE_VERSION = 'hub-4'
 SUPPORT = 'scholarhubdssupport@gmail.com'
 # the page with the syllabus, notes and videos of each course on Scholar Hub
 COURSE_PAGE = {'MLT': 'mlt', 'MLP': 'mlp', 'BDM': 'bdm', 'BA': 'ba', 'GenAI': 'gen-ai', 'Java': 'java',
@@ -46,12 +46,15 @@ RIGHT = icon('<path d="m9 18 6-6-6-6"/>')
 CHART = icon('<path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17V5"/>')
 CAP = icon('<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/>'
            '<path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.500"/>', 24)
+MOON = icon('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9"/>', 18)
+SUN = icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.930 4.930 1.410 1.410"/><path d="m17.660 17.660 1.410 1.410"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.340 17.660-1.410 1.410"/><path d="m19.070 4.930-1.410 1.410"/>', 18)
 FIND = icon('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.300-4.300"/>', 18)
 
 
 def style_links():
     """Inter is served from this site; the stylesheet names it."""
-    return ('<link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>\n'
+    return (f'<script src="theme.js?v={STYLE_VERSION}"></script>\n'
+            '  <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'  <link rel="stylesheet" href="styles.css?v={STYLE_VERSION}">\n'
             f'  <script src="site.js?v={STYLE_VERSION}" defer></script>\n'
             f'  <script src="moved.js?v={STYLE_VERSION}" async></script>')
@@ -87,6 +90,7 @@ def site_header(short):
         </details>
       </nav>
       <a class="site-search" href="{HUB}#search" aria-label="Search Scholar Hub">{FIND}</a>
+      <button class="site-search theme-toggle" type="button" data-theme-toggle aria-label="Dark mode">{MOON}{SUN}</button>
       <details class="menu course-menu" data-menu><summary><span class="sr-only">Change course, now </span>{shown} {CHEVRON}</summary>
         <ul aria-label="Week-wise courses">
           {courses}
