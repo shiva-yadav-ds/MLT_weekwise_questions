@@ -22,6 +22,10 @@
 .qa-tile dd { font-size: 28px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .qa-tile .qa-tile-note { margin-top: 2px; font-size: 13px; font-weight: 400; line-height: 1.45; letter-spacing: 0; color: var(--text-2); }
 
+/* the topic is the answer, so its name is the large text */
+.qa-lead { max-width: 440px; }
+.qa-lead dd:not(.qa-tile-note) { font-size: 22px; line-height: 1.3; letter-spacing: -.01em; }
+
 /* columns: questions in each week */
 .qa-chart { margin-top: 18px; }
 .qa-axis { font-size: 13px; color: var(--text-2); }
@@ -44,11 +48,12 @@
 .qa-name { font-size: 14px; line-height: 1.4; }
 .qa-count { font-size: 14px; font-weight: 600; }
 .qa-share { font-size: 14px; color: var(--text-2); }
-.qa-track { height: 12px; }
+.qa-track { height: 12px; background: var(--row); border-radius: 0 3px 3px 0; }
 .qa-track i { display: block; height: 100%; min-width: 2px; background: var(--primary); border-radius: 0 3px 3px 0; }
 .qa-body a { color: var(--text); text-decoration: underline; text-decoration-color: rgb(88 101 110 / .45); text-underline-offset: 3px; }
 .qa-body a:hover { color: var(--primary); text-decoration-color: currentColor; }
-.qa-body a.qa-chip { display: inline-block; margin-left: 6px; padding: 2px 6px; font-size: 12.5px; line-height: 20px; white-space: nowrap; color: var(--primary); text-decoration: none; background: var(--selected); border-radius: 6px; }
+.qa-chip { display: inline-block; margin-left: 6px; padding: 2px 6px; font-size: 12.5px; line-height: 20px; white-space: nowrap; color: var(--text-2); background: var(--surface); border-radius: 6px; }
+.qa-body a.qa-chip { color: var(--primary); text-decoration: none; background: var(--selected); }
 .qa-body a.qa-chip:hover { background: var(--selected-strong); }
 .qa-more { margin-top: 14px; }
 

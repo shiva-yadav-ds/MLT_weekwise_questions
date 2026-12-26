@@ -4,11 +4,16 @@ scripts/build-seo.py calls these. The same file is used in every portal, so copy
 """
 import html
 import re
+from urllib.parse import quote
 
 esc = html.escape
 HUB = 'https://iitm-scholar-hub.pages.dev/'
 HOST = 'https://shiva-yadav-ds.github.io/'
-STYLE_VERSION = 'hub-1'
+STYLE_VERSION = 'hub-2'
+SUPPORT = 'scholarhubdssupport@gmail.com'
+# the page with the syllabus, notes and videos of each course on Scholar Hub
+COURSE_PAGE = {'MLT': 'mlt', 'MLP': 'mlp', 'BDM': 'bdm', 'BA': 'ba', 'GenAI': 'gen-ai', 'Java': 'java',
+               'MAD-1': 'mad-1', 'MAD-2': 'mad-2', 'SC': 'system-commands'}
 
 # (short name, course, address, who runs it when it is not one of these portals)
 COURSES = [
@@ -48,7 +53,8 @@ def style_links():
     """Inter is served from this site; the stylesheet names it."""
     return ('<link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'  <link rel="stylesheet" href="styles.css?v={STYLE_VERSION}">\n'
-            f'  <script src="site.js?v={STYLE_VERSION}" defer></script>')
+            f'  <script src="site.js?v={STYLE_VERSION}" defer></script>\n'
+            f'  <script src="moved.js?v={STYLE_VERSION}" async></script>')
 
 
 def site_header(short):
@@ -122,9 +128,20 @@ def site_footer():
 
 def week_rows(weeks):
     """weeks: dicts with id, label ("Week 1"), topic and count ("55 questions")."""
-    return '\n'.join(f'''            <li><a class="week-row" data-week-id="{w['id']}" href="week-{w['id']}.html">
+    return '\n'.join(f'''            <li class="week-item"><a class="week-row" data-week-id="{w['id']}" href="index.html?week={w['id']}">
               <span class="week-row-name">{esc(w['label'])}</span><span class="week-row-topic">{esc(w['topic'])}</span><span class="week-row-count">{esc(w['count'])}</span>{RIGHT}
-            </a></li>''' for w in weeks)
+            </a><a class="week-tips" href="week-{w['id']}.html">Topics and tips<span class="sr-only"> for {esc(w['label'])}</span></a></li>''' for w in weeks)
+
+
+def course_page_link(short, text):
+    return f'<a class="text-link" href="{HUB}course-resources/{COURSE_PAGE[short]}">{esc(text)}</a>'
+
+
+def report_link(short, label):
+    """Opens an email that already names the course and the week."""
+    subject = quote(f'Mistake in {short} {label} questions')
+    body = quote('Question number or exam date:\n\nWhat is wrong:\n')
+    return f'<a class="text-link" href="mailto:{SUPPORT}?subject={subject}&amp;body={body}">Report a mistake</a>'
 
 
 def week_page(short, course, week, weeks, meta, summary, pdf, note, topics, guide, approach):
@@ -177,6 +194,8 @@ def week_page(short, course, week, weeks, meta, summary, pdf, note, topics, guid
           {others}
       </ol>
       <a class="text-link" href="index.html?view=analysis&amp;week={week['id']}">{esc(label)} question analysis</a>
+      {course_page_link(short, f'{short} syllabus and notes')}
+      {report_link(short, label)}
     </nav>
   </main>
   {site_footer()}

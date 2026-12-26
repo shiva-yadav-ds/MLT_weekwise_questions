@@ -29,8 +29,9 @@
   <meta name="twitter:image:alt" content="IITM MLT Week Wise Questions — Machine Learning Techniques, Weeks 1–12">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=hub-1">
-  <script src="site.js?v=hub-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=hub-2">
+  <script src="site.js?v=hub-2" defer></script>
+  <script src="moved.js?v=hub-2" async></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -193,49 +194,53 @@
       <div class="course-head">
         <div>
           <h1>Machine Learning Techniques</h1>
-          <p>MLT previous year questions, Weeks 1–12. Choose a week to read its questions.</p>
+          <p>MLT previous year questions, Weeks 1–12. Choose a week to read its questions. Answers stay hidden until you reveal them.</p>
         </div>
-        <a class="button" href="index.html?view=analysis" data-open-analysis><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17V5"/></svg> Question Analysis</a>
+        <div class="course-actions">
+          <a class="button" href="index.html?view=analysis" data-open-analysis><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17V5"/></svg> Question Analysis</a>
+          <a class="text-link" href="https://iitm-scholar-hub.pages.dev/course-resources/mlt">Syllabus and notes</a>
+        </div>
       </div>
+      <p id="continueReading" class="continue" hidden></p>
       <div id="weeks">
         <ol id="weeksGrid" class="week-list">
             <!-- SEO:CARDS:START -->
-            <li><a class="week-row" data-week-id="1" href="week-1.html">
+            <li class="week-item"><a class="week-row" data-week-id="1" href="index.html?week=1">
               <span class="week-row-name">Week 1</span><span class="week-row-topic">Principal Component Analysis (PCA)</span><span class="week-row-count">66 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </a></li>
-            <li><a class="week-row" data-week-id="2" href="week-2.html">
+            </a><a class="week-tips" href="week-1.html">Topics and tips<span class="sr-only"> for Week 1</span></a></li>
+            <li class="week-item"><a class="week-row" data-week-id="2" href="index.html?week=2">
               <span class="week-row-name">Week 2</span><span class="week-row-topic">Kernels and Kernel PCA</span><span class="week-row-count">48 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </a></li>
-            <li><a class="week-row" data-week-id="3" href="week-3.html">
+            </a><a class="week-tips" href="week-2.html">Topics and tips<span class="sr-only"> for Week 2</span></a></li>
+            <li class="week-item"><a class="week-row" data-week-id="3" href="index.html?week=3">
               <span class="week-row-name">Week 3</span><span class="week-row-topic">K-means Clustering</span><span class="week-row-count">55 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </a></li>
-            <li><a class="week-row" data-week-id="4" href="week-4.html">
+            </a><a class="week-tips" href="week-3.html">Topics and tips<span class="sr-only"> for Week 3</span></a></li>
+            <li class="week-item"><a class="week-row" data-week-id="4" href="index.html?week=4">
               <span class="week-row-name">Week 4</span><span class="week-row-topic">Maximum Likelihood and MAP Estimation</span><span class="week-row-count">55 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </a></li>
-            <li><a class="week-row" data-week-id="5" href="week-5.html">
+            </a><a class="week-tips" href="week-4.html">Topics and tips<span class="sr-only"> for Week 4</span></a></li>
+            <li class="week-item"><a class="week-row" data-week-id="5" href="index.html?week=5">
               <span class="week-row-name">Week 5</span><span class="week-row-topic">Linear and Kernel Regression</span><span class="week-row-count">57 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </a></li>
-            <li><a class="week-row" data-week-id="6" href="week-6.html">
+            </a><a class="week-tips" href="week-5.html">Topics and tips<span class="sr-only"> for Week 5</span></a></li>
+            <li class="week-item"><a class="week-row" data-week-id="6" href="index.html?week=6">
               <span class="week-row-name">Week 6</span><span class="week-row-topic">Ridge Regression and Model Selection</span><span class="week-row-count">54 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </a></li>
-            <li><a class="week-row" data-week-id="7" href="week-7.html">
+            </a><a class="week-tips" href="week-6.html">Topics and tips<span class="sr-only"> for Week 6</span></a></li>
+            <li class="week-item"><a class="week-row" data-week-id="7" href="index.html?week=7">
               <span class="week-row-name">Week 7</span><span class="week-row-topic">K-nearest Neighbors and Decision Trees</span><span class="week-row-count">60 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </a></li>
-            <li><a class="week-row" data-week-id="8" href="week-8.html">
+            </a><a class="week-tips" href="week-7.html">Topics and tips<span class="sr-only"> for Week 7</span></a></li>
+            <li class="week-item"><a class="week-row" data-week-id="8" href="index.html?week=8">
               <span class="week-row-name">Week 8</span><span class="week-row-topic">Naive Bayes Classification</span><span class="week-row-count">47 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </a></li>
-            <li><a class="week-row" data-week-id="9" href="week-9.html">
+            </a><a class="week-tips" href="week-8.html">Topics and tips<span class="sr-only"> for Week 8</span></a></li>
+            <li class="week-item"><a class="week-row" data-week-id="9" href="index.html?week=9">
               <span class="week-row-name">Week 9</span><span class="week-row-topic">Perceptron and Logistic Regression</span><span class="week-row-count">60 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </a></li>
-            <li><a class="week-row" data-week-id="10" href="week-10.html">
+            </a><a class="week-tips" href="week-9.html">Topics and tips<span class="sr-only"> for Week 9</span></a></li>
+            <li class="week-item"><a class="week-row" data-week-id="10" href="index.html?week=10">
               <span class="week-row-name">Week 10</span><span class="week-row-topic">Support Vector Machines (Hard and Soft Margin)</span><span class="week-row-count">58 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </a></li>
-            <li><a class="week-row" data-week-id="11" href="week-11.html">
+            </a><a class="week-tips" href="week-10.html">Topics and tips<span class="sr-only"> for Week 10</span></a></li>
+            <li class="week-item"><a class="week-row" data-week-id="11" href="index.html?week=11">
               <span class="week-row-name">Week 11</span><span class="week-row-topic">Ensemble Learning: Bagging and Boosting</span><span class="week-row-count">24 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </a></li>
-            <li><a class="week-row" data-week-id="12" href="week-12.html">
+            </a><a class="week-tips" href="week-11.html">Topics and tips<span class="sr-only"> for Week 11</span></a></li>
+            <li class="week-item"><a class="week-row" data-week-id="12" href="index.html?week=12">
               <span class="week-row-name">Week 12</span><span class="week-row-topic">Neural Networks and Loss Functions</span><span class="week-row-count">25 question groups</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </a></li>
+            </a><a class="week-tips" href="week-12.html">Topics and tips<span class="sr-only"> for Week 12</span></a></li>
         <!-- SEO:CARDS:END -->
         </ol>
       </div>
@@ -297,6 +302,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=hub-1"></script>
+  <script src="app.js?v=hub-2"></script>
 </body>
 </html>

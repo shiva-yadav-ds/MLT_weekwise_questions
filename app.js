@@ -19,7 +19,7 @@ const WEEKS_DATA = [
 ];
 const PDF_VERSION = "b6b6eb385a05";
 const pdfUrl = week => `${week.pdf}?v=${PDF_VERSION}`;
-const ANALYSIS_VERSION = "2";
+const ANALYSIS_VERSION = "3";
 const ANALYSIS_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17V5"/></svg>`;
 const COURSE = "MLT";
 const weekLabel = week => week.name.replace("-", " ");      // "Week 3"
@@ -243,8 +243,27 @@ function init() {
   renderCollapsedRail();
   attachEventListeners();
 
+  showContinue();
   followAddress();
   window.addEventListener("popstate", followAddress);
+}
+
+/**
+ * The way back to the page that was read last. The reader keeps it in this browser.
+ */
+function showContinue() {
+  const line = document.getElementById("continueReading");
+  let place = null;
+  try { place = JSON.parse(localStorage.getItem("mlt-reading")); } catch { /* storage is off, or the value is broken */ }
+  const week = WEEKS_DATA.find(w => w.id === place?.week);
+  line.hidden = !week;
+  if (!week) return;
+  const link = document.createElement("a");
+  const topic = place.view === "topics" && /^[a-z0-9-]+$/.test(place.topic ?? "") ? place.topic : "";
+  link.href = `?week=${week.id}${place.view === "topics" ? "&view=topics" : ""}${topic ? `&topic=${topic}` : ""}`;
+  link.className = "text-link";
+  link.textContent = `Continue ${weekLabel(week)}${place.view === "topics" ? ", topic-wise" : ""}${place.page > 1 ? `, page ${Number(place.page)}` : ""}`;
+  line.replaceChildren("You were reading here. ", link);
 }
 
 /**
@@ -441,6 +460,7 @@ function openAnalysis(week) {
   showAnalysis(true);
   setAddress(`?view=analysis${Number(week) ? `&week=${Number(week)}` : ""}`);
   document.title = `Question Analysis | ${COURSE} | IITM Scholar Hub`;
+  if (!analysisReady) analysisView.innerHTML = `<p class="analysis-failed" role="status">Counting the questions…</p>`;
   analysisReady ??= Promise.all([
     new Promise((done, fail) => document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: `analysis.css?v=${ANALYSIS_VERSION}`, onload: done, onerror: fail }))),
     import(`./analysis.js?v=${ANALYSIS_VERSION}`)
@@ -487,6 +507,7 @@ function returnToCenter() {
   stopPdfLoading();
   markOpen(null);
   setAddress("");
+  showContinue();
   document.title = HOME_TITLE;
 }
 

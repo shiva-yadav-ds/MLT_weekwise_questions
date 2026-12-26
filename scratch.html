@@ -10,7 +10,7 @@
   <style>
     /* The same colours, radii and font as styles.css. */
     @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-    :root { color-scheme: light only; --page: #f7f8f5; --desk: #e1e6e7; --ink: #18252d; --ink-2: #58656e; --border: #d7dde0; --field: #7f8c94; --primary: #205c78; --selected: #ddeef6; --hover: #eef1f1; --bar: 48px; --row: 44px; --row2: 0px; --head: calc(var(--bar) + var(--row2)); --gap: 10px; }
+    :root { color-scheme: light only; --page: #f7f8f5; --desk: #e1e6e7; --ink: #18252d; --ink-2: #58656e; --border: #d7dde0; --field: #7f8c94; --primary: #205c78; --selected: #ddeef6; --hover: #eef1f1; --bar: 48px; --row: 44px; --row2: 0px; --row3: 0px; --head: calc(var(--bar) + var(--row2) + var(--row3)); --gap: 10px; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body { font: 500 13px/1.4 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--desk); }
@@ -18,7 +18,7 @@
     svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
     /* one bar: navigation, study, view, export */
-    .bar { position: fixed; inset: 0 0 auto; height: var(--head); z-index: 10; display: flex; align-items: center; gap: 14px; padding: 0 10px var(--row2); background: var(--page); border-bottom: 1px solid var(--border); }
+    .bar { position: fixed; inset: 0 0 auto; height: var(--head); z-index: 10; display: flex; align-items: center; gap: 14px; padding: 0 10px calc(var(--row2) + var(--row3)); background: var(--page); border-bottom: 1px solid var(--border); }
     .group { display: flex; align-items: center; gap: 2px; min-width: 0; }
     .group + .group:not(.study), .more > .group { padding-left: 14px; box-shadow: -1px 0 0 var(--border); }
     .nav { flex: none; }
@@ -50,12 +50,13 @@
     #topic { flex: 0 1 280px; width: 280px; }
     [data-view="topics"] .filter { flex: 0 1 auto; }
 
-    /* writing tools: open on hover, stay open after a click */
-    .tools { position: relative; margin-left: auto; }
-    .panel { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: 8px; }
-    .panel > div { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 6px; background: #fff; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 10px 24px -6px rgb(24 37 45 / .25); }
-    .panel i { width: 1px; height: 20px; background: var(--border); margin: 0 3px; }
-    .swatch { width: 26px; height: 26px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--field); background: var(--c); cursor: pointer; }
+    /* writing tools: a row of their own under the bar, so the page starts below them */
+    .tools { margin-left: auto; }
+    .tools-docked { --row3: 48px; }
+    .panel { position: fixed; left: 0; right: 0; top: calc(var(--bar) + var(--row2)); height: var(--row3); border-top: 1px solid var(--border); }
+    .panel > div { height: 100%; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 6px; }
+    .panel i { width: 1px; height: 20px; background: var(--border); margin: 0 6px; }
+    .swatch { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--page); box-shadow: 0 0 0 1px var(--field); background: var(--c); cursor: pointer; }
     .swatch[aria-checked="true"] { box-shadow: 0 0 0 2px var(--ink); }
 
     /* view and export controls: in the bar, or behind the three dots on a small screen */
@@ -63,6 +64,14 @@
 
     #pages { padding: calc(var(--head) + var(--gap)) var(--gap) var(--gap); width: max-content; min-width: 100%; outline: none; }
     .page { position: relative; margin: 0 0 var(--gap); background: #fff; box-shadow: 0 1px 3px rgb(24 37 45 / .25); overflow: hidden; isolation: isolate; }
+
+    /* the words of the page, invisible over its picture (PDF.js text layer) */
+    .textLayer { position: absolute; inset: 0; z-index: 1; overflow: clip; line-height: 1; text-align: initial; text-size-adjust: none; -webkit-text-size-adjust: none; forced-color-adjust: none; }
+    .textLayer :is(span, br) { position: absolute; color: transparent; white-space: pre; cursor: text; transform-origin: 0 0; }
+    .textLayer ::selection { background: rgb(32 92 120 / .3); }
+    .textLayer .veil { display: none; }
+    .show-all .textLayer .veil { display: inline; }
+    body:not([data-tool="move"]) .textLayer { pointer-events: none; }
     .page > canvas.sheet, .page > canvas.ink { position: absolute; inset: 0; width: 100%; height: 100%; }
     .page > canvas.detail { position: absolute; }
     .page > canvas.ink { z-index: 3; pointer-events: none; mix-blend-mode: multiply; }
@@ -92,16 +101,17 @@
     .card .first:hover { background: #17475e; }
     .page > .wait { position: absolute; left: 0; right: 0; text-align: center; color: var(--ink-2); }
 
+    #openPdf, #report { padding: 0; width: 34px; }
+    #toast button { margin-left: 6px; padding: 4px 6px; font: inherit; color: #b9dff0; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
     #toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 11; max-width: calc(100vw - 24px); padding: 10px 16px; color: #fff; background: var(--ink); border-radius: 8px; }
 
     /* less room: Download loses its word, then the filter gets a row of its own, then view and export go behind the dots */
-    @media (max-width: 1360px) { .l2, .filter label { display: none; } #download { padding: 0; width: 34px; } }
+    @media (max-width: 1360px) { .l2, .filter label { display: none; } #download, #openPdf, #report { padding: 0; width: 34px; } }
     @media (max-width: 1000px) {
       :root { --row2: var(--row); }
       .filter { position: absolute; left: 0; right: 0; top: var(--bar); height: var(--row2); padding: 0 10px 8px; }
       .filter label { display: block; }
       #topic { flex: 1 1 0; width: 0; max-width: 460px; }
-      .panel { top: calc(100% + var(--row2)); }
       .study { flex: 1 0 auto; }
       .nav { flex: none; }
     }
@@ -110,13 +120,12 @@
       [data-view="topics"] .filter { position: absolute; left: 0; right: 0; top: var(--bar); height: var(--row2); padding: 0 10px 8px; }
       [data-view="topics"] .filter label { display: block; }
       [data-view="topics"] #topic { flex: 1 1 0; width: 0; max-width: 460px; }
-      [data-view="topics"] .panel { top: calc(100% + var(--row2)); }
       [data-view="topics"] .study { flex: 1 0 auto; }
       [data-view="topics"] .nav { flex: none; }
     }
     @media (max-width: 880px) { #tools .l1 { display: none; } }
     @media (max-width: 820px) {
-      .bar { gap: 8px; padding: 0 6px var(--row2); }
+      .bar { gap: 8px; padding: 0 6px calc(var(--row2) + var(--row3)); }
       .bar .btn { min-width: 40px; height: 40px; }
       .bar .btn.icon { width: 40px; }
       .group + .group:not(.study) { padding-left: 0; box-shadow: none; }
@@ -128,10 +137,8 @@
       .filter select { height: 38px; }
       #view { flex: 0 1 auto; }
       .study .btn { height: 38px; }
-      .tools { position: static; }
       #tools .l1 { display: none !important; }
-      .panel { top: 100%; left: 4px; right: 4px; transform: none; }
-      .panel > div { justify-content: space-between; gap: 2px; padding: 5px; }
+      .panel > div { justify-content: space-between; gap: 2px; }
       .panel i { display: none; }
       .panel .btn.icon { min-width: 30px; width: 36px; }
       #moreBtn { display: inline-flex; }
@@ -140,7 +147,8 @@
       .more > .group { padding: 0; box-shadow: none; }
       .more .l2, .more .l3 { display: inline !important; }
       .more .btn:not(.icon) { width: auto !important; padding: 0 12px !important; }
-      .more .export { border-top: 1px solid var(--border); padding-top: 4px; }
+      .more .export { flex-direction: column; align-items: stretch; border-top: 1px solid var(--border); padding-top: 4px; }
+      .more .export .btn { justify-content: flex-start; }
     }
     .l3 { display: none; }
     @media (max-width: 430px) {
@@ -150,6 +158,7 @@
       [data-view="topics"] #view { flex: 0 0 110px; }
     }
     @media (max-width: 340px) { .bar { gap: 2px; padding-inline: 3px; } .nav .btn { min-width: 34px; width: 34px; } .week { font-size: 13px; } }
+    @media (max-width: 400px) { .panel > div { gap: 0; padding: 0 3px; } .panel .btn.icon { min-width: 30px; width: 32px; } .panel .swatch { width: 24px; height: 24px; } }
   </style>
 </head>
 <body data-tool="move">
@@ -167,7 +176,7 @@
         <select id="topic" title="Topic" aria-label="Topic" hidden disabled><option value="">All topics</option></select>
       </div>
       <div id="tools" class="tools">
-        <button id="toolsBtn" class="btn" type="button" aria-expanded="false" aria-controls="panel" title="Write, highlight and erase (click to keep open)" aria-label="Writing tools" disabled><span id="toolIcon" style="display:contents"></span><span class="l1">Tools</span></button>
+        <button id="toolsBtn" class="btn" type="button" aria-expanded="false" aria-controls="panel" title="Write, highlight and erase" aria-label="Tools for writing" disabled><span id="toolIcon" style="display:contents"></span><span class="l1">Tools</span></button>
       <div id="panel" class="panel" hidden><div role="group" aria-label="Writing tools">
         <button class="btn icon" type="button" data-pick="move" title="Move and scroll (V)" aria-label="Move and scroll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.500V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.800 0-4.500-.860-5.990-2.340l-3.600-3.600a2 2 0 0 1 2.830-2.820L7 15"/></svg></button>
         <button class="btn icon" type="button" data-pick="pen" title="Pen (P)" aria-label="Pen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.500 3.500a2.120 2.120 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
@@ -175,6 +184,7 @@
         <button class="btn icon" type="button" data-pick="eraser" title="Eraser: rubs out answer covers and your writing (E)" aria-label="Eraser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 21-4.300-4.300a2 2 0 0 1 0-2.800l9.600-9.600a2 2 0 0 1 2.800 0l5.600 5.600a2 2 0 0 1 0 2.800L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg></button>
         <i></i><button class="swatch" type="button" role="radio" aria-checked="false" data-color="0"></button><button class="swatch" type="button" role="radio" aria-checked="false" data-color="1"></button><button class="swatch" type="button" role="radio" aria-checked="false" data-color="2"></button><button class="swatch" type="button" role="radio" aria-checked="false" data-color="3"></button><i></i>
         <button id="undo" class="btn icon" type="button" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.500a5.500 5.500 0 0 1 0 11H11"/></svg></button>
+        <button id="redo" class="btn icon" type="button" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.500a5.500 5.500 0 0 0 0 11H13"/></svg></button>
         <button id="wipe" class="btn icon" type="button" title="Clear all my writing in this week" aria-label="Clear all my writing" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
       </div></div>
       </div>
@@ -189,8 +199,9 @@
         <button id="full" class="btn icon" type="button" title="Fullscreen" aria-label="Fullscreen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
       </div>
       <div class="group export" role="group" aria-label="Export">
-        <a id="download" class="btn" title="Download PDF" aria-label="Download PDF" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span class="l2">Download</span></a>
-        <a id="openPdf" class="btn icon" target="_blank" rel="noopener" title="Open the original PDF" aria-label="Open the original PDF" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+        <a id="download" class="btn" title="Download week PDF" aria-label="Download week PDF" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span class="l2">Download week</span></a>
+        <a id="openPdf" class="btn" target="_blank" rel="noopener" title="Open original PDF in a new tab" aria-label="Open original PDF in a new tab" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="l3">Open original PDF</span></a>
+        <a id="report" class="btn" href="mailto:scholarhubdssupport@gmail.com" title="Report a mistake by email" aria-label="Report a mistake by email" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .400-.800A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.800A1 1 0 0 1 20 4v10a1 1 0 0 1-.400.800A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg><span class="l3">Report a mistake</span></a>
       </div>
     </div>
   </header>
@@ -400,7 +411,7 @@
         const size = sum(parts, "size");
         p.wait.shown = Math.max(p.wait.shown, size ? Math.min(99, Math.floor(sum(parts, "got") / size * 100)) : 0);
         p.wait.note ??= p.el.appendChild(Object.assign(document.createElement("p"), { className: "wait" }));
-        p.wait.note.textContent = lost ? `Page ${pages.indexOf(p) + 1}: the connection was lost. Trying again…` : `Loading page ${pages.indexOf(p) + 1}…${size ? ` ${p.wait.shown}%` : ""}`;
+        p.wait.note.textContent = lost ? `Page ${pages.indexOf(p) + 1}: the connection was lost. Trying again…` : size && sum(parts, "got") < size ? `Loading page ${pages.indexOf(p) + 1}… ${p.wait.shown}%` : `Drawing page ${pages.indexOf(p) + 1}…`;
         p.wait.note.style.top = `${Math.min(r.height - 40, Math.max(20, window.innerHeight / 2 - r.top))}px`;
       }
     }
@@ -436,7 +447,7 @@
             if (it.str) spans.push({ from: text.length, to: text.length + it.str.length, it, style: styles[it.fontName] });
             text += it.str + (it.hasEOL ? "\n" : "");
           }
-          return { text, spans, page };
+          return { text, spans, page, content: { items, styles, lang: null } };
         })());
       }
       return textCache.get(n);
@@ -530,7 +541,7 @@
           const x = Math.min(...boxes.map(b => b.x)), y = Math.min(...boxes.map(b => b.y));
           boxes = [{ x, y, w: Math.max(...boxes.map(b => b.x + b.w)) - x, h: Math.max(...boxes.map(b => b.y + b.h)) - y }];
         }
-        return { rest: r.rest, note: r.note, boxes };
+        return { rest: r.rest, note: r.note, from: r.from, to: r.to, boxes };
       }).filter(a => a.boxes.length);
     }
 
@@ -545,7 +556,7 @@
         if (i === 0) {
           c.tabIndex = 0;
           c.setAttribute("role", "button");
-          c.setAttribute("aria-label", answer.note ? "Hidden note about the answer. It opens with the answer." : "Hidden answer. Scratch it, or press Enter to show it.");
+          c.setAttribute("aria-label", answer.note ? "Hidden note about the answer. It opens with the answer." : "Reveal answer");
         }
         return c;
       });
@@ -560,35 +571,37 @@
       const paint = () => parts.forEach((c, i) => {
         const g = c.getContext("2d", { willReadFrequently: true });
         g.globalCompositeOperation = "source-over";
-        g.fillStyle = "#000";
+        g.fillStyle = "#18252d";
         g.fillRect(0, 0, c.width, c.height);
-        const label = answer.note ? "Note: opens with the answer" : "Scratch here";
+        const labels = answer.note ? ["Note: opens with the answer"] : ["Tap or scratch to reveal answer", "Reveal answer", "Reveal"];
         g.font = `600 ${Math.round(answer.note ? 8 * detail : c.height * .52)}px "Inter", "Segoe UI", system-ui, sans-serif`;
-        if (i || g.measureText(label).width > c.width - 12) return;
-        g.fillStyle = "#cfd6dd";
+        const label = labels.find(text => g.measureText(text).width <= c.width - 4 * detail);
+        if (i || !label) return;
+        g.fillStyle = "#fff";
         g.textAlign = "center";
         g.textBaseline = "middle";
         g.fillText(label, c.width / 2, c.height / 2 + 1);
       });
       const cover = {
-        rest: answer.rest, parts, done: false, touched: false,
+        rest: answer.rest, parts, done: false, touched: false, from: answer.from, to: answer.to, words: [],
         sharp(scale) {              // match the zoom, unless the reader is already scratching here
           const d = Math.min(9, Math.max(3, Math.ceil(scale)));
           if (d === detail || cover.touched) return;
           resize(d);
           paint();
         },
-        hide() { paint(); cover.done = cover.touched = false; parts.forEach(c => { c.hidden = false; }); },
+        hide() { paint(); cover.done = cover.touched = false; parts.forEach(c => { c.hidden = false; }); cover.words.forEach(word => word.classList.add("veil")); },
         reveal() {
           const focused = parts.includes(document.activeElement);
           cover.done = true;
           parts.forEach(c => { c.hidden = true; });
+          cover.words.forEach(word => word.classList.remove("veil"));
           if (focused) root.focus({ preventScroll: true });
           cover.then?.reveal();       // the source note under this answer
         }
       };
 
-      let last = null, checked = 0;
+      let last = null, checked = 0, tap = null;   // tap: where the pointer went down, until it moves
       const erased = () => {
         let clear = 0, all = 0;
         for (const c of parts) {
@@ -631,15 +644,20 @@
           e.preventDefault();
           try { c.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
           last = null;
+          tap = { x: e.clientX, y: e.clientY, at: e.timeStamp };
           scratch(e.clientX, e.clientY);
         });
         c.addEventListener("pointermove", e => {
           if (!last || cover.done) return;
+          if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 6) tap = null;
           for (const m of e.getCoalescedEvents?.() ?? []) scratch(m.clientX, m.clientY);
           scratch(e.clientX, e.clientY);
           if (e.timeStamp - checked > 60) { checked = e.timeStamp; finish(); }
         });
-        for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) c.addEventListener(type, () => { finish(); last = null; });
+        for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) c.addEventListener(type, e => {
+          if (type === "pointerup" && tap && e.timeStamp - tap.at < 600 && !cover.done) cover.reveal(); else finish();
+          last = tap = null;
+        });
         c.addEventListener("keydown", e => {
           if (e.key !== "Enter" && e.key !== " ") return;
           e.preventDefault();
@@ -652,11 +670,36 @@
       p.covers.push(cover);
     }
 
+    // invisible words over the picture of the page, from PDF.js
+    async function addWords(p) {
+      if (p.words || !pdfjs.TextLayer) return;
+      const box = p.words = Object.assign(document.createElement("div"), { className: "textLayer" });
+      try {
+        const { content } = await pageText(p.n);
+        const layer = new pdfjs.TextLayer({ textContentSource: content, container: box, viewport: p.page.getViewport({ scale: 1 }) });
+        await layer.render();
+        if (p.words !== box) return;
+        let at = 0;
+        content.items.forEach((item, i) => {
+          const from = at, to = at += item.str.length, word = layer.textDivs[i];
+          if (item.hasEOL) at++;
+          if (word) for (const cover of p.covers) if (from < cover.to && to > cover.from) { cover.words.push(word); word.classList.toggle("veil", !cover.done); }
+        });
+        p.sheet?.after(box);
+      } catch (error) { console.error(error); }     // the page can be read without it
+    }
+    function dropWords(p) {
+      p.words?.remove();
+      p.words = null;
+      p.covers?.forEach(cover => { cover.words = []; });
+    }
+
     /* ---------- drawing pages ---------- */
 
     function size(p) {
       const w = snap(p.w * fitScale * zoom);
       p.el.style.width = `${w}px`;
+      p.el.style.setProperty("--scale-factor", w / p.w);
       p.el.style.height = `${snap(p.h * fitScale * zoom)}px`;
       p.el.style.marginLeft = `${snap(Math.max(0, (scroller.clientWidth - 2 * snap(10) - w) / 2))}px`;
     }
@@ -811,6 +854,7 @@
         closeCard();
         paintInk(p);
         drawDetail(p);
+        addWords(p);
       } catch (error) {
         if (error?.name === "RenderingCancelledException" || stale()) return;
         console.error(error);
@@ -838,7 +882,7 @@
         if (p.near === e.isIntersecting) continue;
         p.near = e.isIntersecting;
         if (p.near) draw(p);
-        else { p.job = null; p.task?.cancel(); p.task = null; free(p); endWait(p); if (p.page) pdf.getPage(p.n).then(page => { if (!p.near) page.cleanup(); }); }
+        else { p.job = null; p.task?.cancel(); p.task = null; free(p); dropWords(p); endWait(p); if (p.page) pdf.getPage(p.n).then(page => { if (!p.near) page.cleanup(); }); }
       }
       nudge();
     }
@@ -862,6 +906,7 @@
       if (document.activeElement !== $("pageNo")) $("pageNo").value = lo + 1;
       $("prevPage").disabled = lo === 0;
       $("nextPage").disabled = lo === pages.length - 1;
+      placeSoon();
     }
 
     let redrawTimer = null;
@@ -898,10 +943,17 @@
       scroller.scrollBy({ top: p.el.getBoundingClientRect().top - document.querySelector(".bar").getBoundingClientRect().height - snap(10), behavior: "instant" });
     }
 
+    function nameDownload() {
+      const topic = $("view").value && $("topic").value;
+      $("download").querySelector("span").textContent = topic ? "Download topic" : "Download week";
+      $("download").title = topic ? "Download topic PDF" : $("view").value ? "Download week PDF, sorted by topic" : "Download week PDF";
+      $("download").setAttribute("aria-label", $("download").title);
+      $("download").hidden = false;
+    }
     function offerDownload(url, name = url.split("/").pop().split("?")[0]) {
       $("download").href = url;
       $("download").download = name;
-      $("download").hidden = false;
+      nameDownload();
     }
 
     function setUpBar(week) {
@@ -963,7 +1015,7 @@
       const show = () => {
         const topic = entry.topics.find(t => t.id === $("topic").value);
         finish();
-        history.length = 0;         // undo stays within the pages on show
+        history.length = future.length = 0;   // undo stays within the pages on show
         pages = topic ? everyPage.slice(topic.pages[0] - 1, topic.pages[1]) : everyPage;
         everyPage.forEach(p => { p.el.hidden = !pages.includes(p); });
         pages.forEach((p, i) => { size(p); p.el.setAttribute("aria-label", `Page ${i + 1}`); });
@@ -981,12 +1033,38 @@
       show();
     }
 
+    /* The last week, page and zoom, kept in this browser. Scholar Hub's home page reads LAST_READING to offer the way back. */
+    const PLACE = "mlt-reading", LAST_READING = "scholarHub.lastReading.v1";
+    const stored = key => { try { return JSON.parse(memory.get(key)) ?? {}; } catch { return {}; } };
+    const placeNow = () => ({ week: Number(new URLSearchParams(location.search).get("week")), view: $("view").value, topic: $("view").value ? $("topic").value : "", page: current + 1, zoom, id: pdf.fingerprints[0] });
+    let placeTimer = null;
+    function keepPlace() {
+      clearTimeout(placeTimer);
+      placeTimer = null;
+      if (!notesKey) return;
+      const place = placeNow();
+      memory.set(PLACE, JSON.stringify(place));
+      memory.set(LAST_READING, JSON.stringify({ course: "MLT", path: location.pathname.replace(/[^/]*$/, ""), week: place.week, name: $("weekName").textContent, view: place.view, topic: place.topic, page: place.page, at: Date.now() }));
+    }
+    const placeSoon = () => { if (notesKey) placeTimer ??= setTimeout(keepPlace, 800); };
+    function backToPlace(old) {     // only in the same document: page numbers of an updated PDF can differ
+      const now = placeNow();
+      if (!["week", "view", "topic", "id"].every(key => old[key] === now[key]) || !(old.page > 1 && old.page <= pages.length)) return;
+      goTo(old.page);
+      toast(`Page ${old.page}, where you stopped. `, "Go to page 1", () => goTo(1));
+    }
+
     let toastTimer = null;
-    function toast(text) {
+    function toast(text, action, act) {
       $("toast").textContent = text;
+      if (action) {
+        const button = choice("button", action, { type: "button" });
+        button.addEventListener("click", () => { act(); $("toast").hidden = true; });
+        $("toast").append(button);
+      }
       $("toast").hidden = false;
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { $("toast").hidden = true; }, 3500);
+      toastTimer = setTimeout(() => { $("toast").hidden = true; }, action ? 7000 : 3500);
     }
 
     /* ---------- writing, highlighting, erasing ---------- */
@@ -1003,7 +1081,7 @@
     };
     const picked = { pen: 0, marker: 0 };
     let tool = "move", writer = "pen", notesKey = "", saveTimer = null;
-    const history = [];                         // undo steps: [[page, its strokes before], ...]
+    const history = [], future = [];            // undo and redo steps: [[page, its strokes before], ...]
 
     function trace(g, s, k) {                   // draw one stroke, k canvas pixels per PDF point
       const p = s.p, n = p.length / 2;
@@ -1040,20 +1118,26 @@
     }
 
     function changed(step) {
+      future.length = 0;
       history.push(step);
       if (history.length > 100) history.shift();
       sync();
     }
     function sync() {
       $("undo").disabled = !history.length;
+      $("redo").disabled = !future.length;
       $("wipe").disabled = !pages.some(p => p.notes.length);
       clearTimeout(saveTimer);
       saveTimer = setTimeout(save, 400);
     }
-    function undo() {
-      for (const [p, before] of history.pop() ?? []) { p.notes = before; paintInk(p); }
+    function swap(from, to) {
+      const step = from.pop();
+      if (!step) return;
+      to.push(step.map(([p]) => [p, p.notes]));
+      for (const [p, notes] of step) { p.notes = notes; paintInk(p); }
       sync();
     }
+    const undo = () => swap(history, future), redo = () => swap(future, history);
 
     // kept in this browser only: points in tenths of a PDF point, each as the step from the one before
     function save() {
@@ -1206,15 +1290,24 @@
     }
 
     function setUpTools() {
-      let pinned = memory.get("mlt-tools-open") === "1", timer = null;
-      const open = on => { $("panel").hidden = !on; $("toolsBtn").setAttribute("aria-expanded", String(on)); };
-      const pin = on => { pinned = on; open(on); memory.set("mlt-tools-open", on ? "1" : null); };
-      $("tools").addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && !$("toolsBtn").disabled) { clearTimeout(timer); open(true); } });
-      $("tools").addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { clearTimeout(timer); timer = setTimeout(() => open(pinned), 250); } });
-      $("toolsBtn").addEventListener("click", () => pin(!pinned));
+      let docked = memory.get("mlt-tools-open") === "1";
+      // The tools get a row of their own under the bar, so they never cover a question.
+      const dock = on => {
+        docked = on;
+        $("panel").hidden = !on;
+        $("toolsBtn").setAttribute("aria-expanded", String(on));
+        document.documentElement.classList.toggle("tools-docked", on);
+        showPageNumber();
+      };
+      $("toolsBtn").addEventListener("click", () => {
+        dock(!docked);
+        if (!docked) pick("move");
+        memory.set("mlt-tools-open", docked ? "1" : null);
+      });
       document.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => pick(b.dataset.pick)));
       document.querySelectorAll(".swatch").forEach((b, i) => b.addEventListener("click", () => { picked[writer] = i; pick(writer); }));
       $("undo").addEventListener("click", undo);
+      $("redo").addEventListener("click", redo);
       $("wipe").addEventListener("click", () => {
         const step = pages.filter(p => p.notes.length).map(p => [p, p.notes]);
         step.forEach(([p]) => { p.notes = []; paintInk(p); });
@@ -1224,15 +1317,15 @@
       window.addEventListener("keydown", e => {
         if (e.target.matches?.("input, select") || e.altKey) return;
         const key = e.key.toLowerCase();
-        if ((e.ctrlKey || e.metaKey) && key === "z" && !e.shiftKey) { e.preventDefault(); undo(); return; }
+        if ((e.ctrlKey || e.metaKey) && (key === "z" || key === "y")) { e.preventDefault(); key === "y" || e.shiftKey ? redo() : undo(); return; }
         if (e.ctrlKey || e.metaKey) return;
         const name = { v: "move", escape: "move", p: "pen", h: "marker", e: "eraser" }[key];
         if (name) pick(name);
         else if (key === "[") host?.toggleDrawer?.();
       });
-      window.addEventListener("pagehide", () => { if (saveTimer) save(); });
+      window.addEventListener("pagehide", () => { if (saveTimer) save(); if (placeTimer) keepPlace(); });
       $("toolsBtn").disabled = false;
-      open(pinned);
+      dock(docked);
       pick("move");
       sync();
     }
@@ -1278,6 +1371,7 @@
         const doc = await task.promise;
         const first = (await doc.getPage(1)).getViewport({ scale: 1 });
         pdf = doc;
+        zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Number(stored(PLACE).zoom) || 1));
         for (let n = 1; n <= doc.numPages; n++) {
           const el = document.createElement("section");
           el.className = "page";
@@ -1298,9 +1392,17 @@
         return;
       }
       notesKey = `mlt-notes-${asked}-${pdf.fingerprints[0]}`;
+      const old = stored(PLACE);
       restore();
       setUpTools();
       if (index) setUpTopics(index, Number(asked), params.get("topic"));
+      $("report").hidden = false;
+      $("report").addEventListener("click", () => {
+        const subject = `Mistake in MLT ${$("weekName").textContent} questions`, body = `Page ${current + 1}${$("view").value ? ", topic-wise view" : ""}\nQuestion number or exam date:\n\nWhat is wrong:\n`;
+        $("report").href = `mailto:scholarhubdssupport@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+      setZoom(zoom);
+      backToPlace(old);
       watchPages();
       $("pageCount").textContent = `/ ${pages.length}`;
       showPageNumber();
